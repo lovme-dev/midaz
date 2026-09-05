@@ -1,0 +1,1 @@
+COMMENT ON TABLE public.uc_packages IS 'UC packages catalog';

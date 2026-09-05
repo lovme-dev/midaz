@@ -145,22 +145,43 @@ export type Database = {
       }
       analytics: {
         Row: {
+          created_at: string | null
           date: string
           id: string
           ip_address: string
+          page_views: number | null
+          path: string | null
+          session_id: string | null
+          user_agent: string | null
+          user_id: string | null
           visit_time: string
+          visitors: number | null
         }
         Insert: {
+          created_at?: string | null
           date?: string
           id?: string
           ip_address: string
+          page_views?: number | null
+          path?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+          user_id?: string | null
           visit_time?: string
+          visitors?: number | null
         }
         Update: {
+          created_at?: string | null
           date?: string
           id?: string
           ip_address?: string
+          page_views?: number | null
+          path?: string | null
+          session_id?: string | null
+          user_agent?: string | null
+          user_id?: string | null
           visit_time?: string
+          visitors?: number | null
         }
         Relationships: []
       }
@@ -238,26 +259,44 @@ export type Database = {
       }
       content_blocks: {
         Row: {
+          block_key: string | null
           content: string | null
           content_key: string
           created_at: string
+          data: Json | null
           id: string
+          image_url: string | null
+          is_active: boolean | null
+          page_name: string | null
+          sort_order: number | null
           title: string | null
           updated_at: string
         }
         Insert: {
+          block_key?: string | null
           content?: string | null
           content_key: string
           created_at?: string
+          data?: Json | null
           id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          page_name?: string | null
+          sort_order?: number | null
           title?: string | null
           updated_at?: string
         }
         Update: {
+          block_key?: string | null
           content?: string | null
           content_key?: string
           created_at?: string
+          data?: Json | null
           id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          page_name?: string | null
+          sort_order?: number | null
           title?: string | null
           updated_at?: string
         }
@@ -396,29 +435,41 @@ export type Database = {
       }
       inquiry_email_log: {
         Row: {
+          body: string | null
+          created_at: string | null
           customer_email: string
           id: string
           inquiry_id: string | null
+          recipient_email: string | null
           sent_at: string
           sent_by: string | null
+          status: string | null
           subject: string | null
           template_type: string | null
         }
         Insert: {
+          body?: string | null
+          created_at?: string | null
           customer_email: string
           id?: string
           inquiry_id?: string | null
+          recipient_email?: string | null
           sent_at?: string
           sent_by?: string | null
+          status?: string | null
           subject?: string | null
           template_type?: string | null
         }
         Update: {
+          body?: string | null
+          created_at?: string | null
           customer_email?: string
           id?: string
           inquiry_id?: string | null
+          recipient_email?: string | null
           sent_at?: string
           sent_by?: string | null
+          status?: string | null
           subject?: string | null
           template_type?: string | null
         }
@@ -428,6 +479,8 @@ export type Database = {
         Row: {
           created_at: string
           id: string
+          ip_address: string | null
+          is_active: boolean | null
           last_seen: string
           path: string
           session_id: string
@@ -437,6 +490,8 @@ export type Database = {
         Insert: {
           created_at?: string
           id?: string
+          ip_address?: string | null
+          is_active?: boolean | null
           last_seen?: string
           path: string
           session_id: string
@@ -446,6 +501,8 @@ export type Database = {
         Update: {
           created_at?: string
           id?: string
+          ip_address?: string | null
+          is_active?: boolean | null
           last_seen?: string
           path?: string
           session_id?: string
@@ -457,10 +514,14 @@ export type Database = {
       notifications: {
         Row: {
           action_url: string | null
+          body: string | null
           created_at: string
+          data: Json | null
           icon_url: string | null
           id: string
+          is_read: boolean | null
           message: string
+          read: boolean | null
           sent_at: string
           sent_by: string | null
           title: string
@@ -468,10 +529,14 @@ export type Database = {
         }
         Insert: {
           action_url?: string | null
+          body?: string | null
           created_at?: string
+          data?: Json | null
           icon_url?: string | null
           id?: string
+          is_read?: boolean | null
           message: string
+          read?: boolean | null
           sent_at?: string
           sent_by?: string | null
           title: string
@@ -479,10 +544,14 @@ export type Database = {
         }
         Update: {
           action_url?: string | null
+          body?: string | null
           created_at?: string
+          data?: Json | null
           icon_url?: string | null
           id?: string
+          is_read?: boolean | null
           message?: string
+          read?: boolean | null
           sent_at?: string
           sent_by?: string | null
           title?: string
@@ -498,19 +567,29 @@ export type Database = {
           customer_email: string | null
           customer_name: string | null
           email_sent_at: string | null
+          exchange_rate: number | null
           gateway_order_id: string | null
           gateway_payment_id: string | null
           id: string
           package_id: string | null
           payment_method: string | null
           payment_return_token_hash: string | null
+          payment_screenshot_url: string | null
+          pkr_amount: number | null
           player_id: string | null
           price: number
+          product_amount: string | null
+          product_code: string | null
+          product_name: string | null
+          product_type: string | null
+          refund_reason: string | null
+          refund_status: string | null
           server_name: string | null
           status: string
           transaction_id: string | null
           updated_at: string
           user_id: string
+          username: string | null
         }
         Insert: {
           amount: number
@@ -519,19 +598,29 @@ export type Database = {
           customer_email?: string | null
           customer_name?: string | null
           email_sent_at?: string | null
+          exchange_rate?: number | null
           gateway_order_id?: string | null
           gateway_payment_id?: string | null
           id?: string
           package_id?: string | null
           payment_method?: string | null
           payment_return_token_hash?: string | null
+          payment_screenshot_url?: string | null
+          pkr_amount?: number | null
           player_id?: string | null
           price: number
+          product_amount?: string | null
+          product_code?: string | null
+          product_name?: string | null
+          product_type?: string | null
+          refund_reason?: string | null
+          refund_status?: string | null
           server_name?: string | null
           status?: string
           transaction_id?: string | null
           updated_at?: string
           user_id: string
+          username?: string | null
         }
         Update: {
           amount?: number
@@ -540,19 +629,29 @@ export type Database = {
           customer_email?: string | null
           customer_name?: string | null
           email_sent_at?: string | null
+          exchange_rate?: number | null
           gateway_order_id?: string | null
           gateway_payment_id?: string | null
           id?: string
           package_id?: string | null
           payment_method?: string | null
           payment_return_token_hash?: string | null
+          payment_screenshot_url?: string | null
+          pkr_amount?: number | null
           player_id?: string | null
           price?: number
+          product_amount?: string | null
+          product_code?: string | null
+          product_name?: string | null
+          product_type?: string | null
+          refund_reason?: string | null
+          refund_status?: string | null
           server_name?: string | null
           status?: string
           transaction_id?: string | null
           updated_at?: string
           user_id?: string
+          username?: string | null
         }
         Relationships: [
           {
@@ -591,6 +690,7 @@ export type Database = {
           status: string | null
           transaction_id: string | null
           user_id: string
+          username: string | null
         }
         Insert: {
           archived_at?: string
@@ -618,6 +718,7 @@ export type Database = {
           status?: string | null
           transaction_id?: string | null
           user_id: string
+          username?: string | null
         }
         Update: {
           archived_at?: string
@@ -645,6 +746,7 @@ export type Database = {
           status?: string | null
           transaction_id?: string | null
           user_id?: string
+          username?: string | null
         }
         Relationships: []
       }
@@ -657,6 +759,7 @@ export type Database = {
           keywords: string | null
           og_image_url: string | null
           page_id: string
+          page_name: string | null
           path: string | null
           title: string | null
           updated_at: string | null
@@ -669,6 +772,7 @@ export type Database = {
           keywords?: string | null
           og_image_url?: string | null
           page_id: string
+          page_name?: string | null
           path?: string | null
           title?: string | null
           updated_at?: string | null
@@ -681,6 +785,7 @@ export type Database = {
           keywords?: string | null
           og_image_url?: string | null
           page_id?: string
+          page_name?: string | null
           path?: string | null
           title?: string | null
           updated_at?: string | null
@@ -728,25 +833,40 @@ export type Database = {
       }
       payment_credentials: {
         Row: {
+          account_number: string | null
+          account_title: string | null
           created_at: string
           id: string
+          instructions: string | null
+          is_active: boolean | null
           method: string
+          method_key: string | null
           name: string
           updated_at: string
           value: string
         }
         Insert: {
+          account_number?: string | null
+          account_title?: string | null
           created_at?: string
           id?: string
+          instructions?: string | null
+          is_active?: boolean | null
           method: string
+          method_key?: string | null
           name: string
           updated_at?: string
           value: string
         }
         Update: {
+          account_number?: string | null
+          account_title?: string | null
           created_at?: string
           id?: string
+          instructions?: string | null
+          is_active?: boolean | null
           method?: string
+          method_key?: string | null
           name?: string
           updated_at?: string
           value?: string
@@ -856,27 +976,33 @@ export type Database = {
         Row: {
           account_id: string
           created_at: string
+          email: string | null
           id: string
           login_email: string | null
           login_password: string | null
+          password: string | null
           recovery_info: string | null
           updated_at: string
         }
         Insert: {
           account_id: string
           created_at?: string
+          email?: string | null
           id?: string
           login_email?: string | null
           login_password?: string | null
+          password?: string | null
           recovery_info?: string | null
           updated_at?: string
         }
         Update: {
           account_id?: string
           created_at?: string
+          email?: string | null
           id?: string
           login_email?: string | null
           login_password?: string | null
+          password?: string | null
           recovery_info?: string | null
           updated_at?: string
         }
@@ -957,6 +1083,7 @@ export type Database = {
           description: string | null
           discount: number | null
           id: string
+          is_active: boolean | null
           login_email: string | null
           login_password: string | null
           price: number
@@ -973,6 +1100,7 @@ export type Database = {
           description?: string | null
           discount?: number | null
           id?: string
+          is_active?: boolean | null
           login_email?: string | null
           login_password?: string | null
           price: number
@@ -989,6 +1117,7 @@ export type Database = {
           description?: string | null
           discount?: number | null
           id?: string
+          is_active?: boolean | null
           login_email?: string | null
           login_password?: string | null
           price?: number
@@ -1056,7 +1185,10 @@ export type Database = {
           created_at: string | null
           endpoint: string
           id: string
+          is_active: boolean | null
           p256dh: string
+          updated_at: string | null
+          user_agent: string | null
           user_id: string
         }
         Insert: {
@@ -1064,7 +1196,10 @@ export type Database = {
           created_at?: string | null
           endpoint: string
           id?: string
+          is_active?: boolean | null
           p256dh: string
+          updated_at?: string | null
+          user_agent?: string | null
           user_id: string
         }
         Update: {
@@ -1072,46 +1207,61 @@ export type Database = {
           created_at?: string | null
           endpoint?: string
           id?: string
+          is_active?: boolean | null
           p256dh?: string
+          updated_at?: string | null
+          user_agent?: string | null
           user_id?: string
         }
         Relationships: []
       }
       redeem_codes: {
         Row: {
+          code: string | null
           created_at: string
           id: string
           notes: string | null
+          order_id: string | null
           player_id: string
           redeem_code: string
           reviewed_at: string | null
           reviewed_by: string | null
           status: string
           updated_at: string
+          used_at: string | null
+          user_id: string | null
           username: string | null
         }
         Insert: {
+          code?: string | null
           created_at?: string
           id?: string
           notes?: string | null
+          order_id?: string | null
           player_id: string
           redeem_code: string
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
           updated_at?: string
+          used_at?: string | null
+          user_id?: string | null
           username?: string | null
         }
         Update: {
+          code?: string | null
           created_at?: string
           id?: string
           notes?: string | null
+          order_id?: string | null
           player_id?: string
           redeem_code?: string
           reviewed_at?: string | null
           reviewed_by?: string | null
           status?: string
           updated_at?: string
+          used_at?: string | null
+          user_id?: string | null
           username?: string | null
         }
         Relationships: []
@@ -1166,6 +1316,8 @@ export type Database = {
       }
       saved_cards: {
         Row: {
+          card_brand: string | null
+          card_holder: string | null
           card_last_four: string
           card_type: string
           cardholder_name: string
@@ -1174,10 +1326,14 @@ export type Database = {
           expiry_year: string
           id: string
           is_default: boolean | null
+          last_four: string | null
+          token: string | null
           updated_at: string
           user_id: string
         }
         Insert: {
+          card_brand?: string | null
+          card_holder?: string | null
           card_last_four: string
           card_type?: string
           cardholder_name: string
@@ -1186,10 +1342,14 @@ export type Database = {
           expiry_year: string
           id?: string
           is_default?: boolean | null
+          last_four?: string | null
+          token?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
+          card_brand?: string | null
+          card_holder?: string | null
           card_last_four?: string
           card_type?: string
           cardholder_name?: string
@@ -1198,6 +1358,8 @@ export type Database = {
           expiry_year?: string
           id?: string
           is_default?: boolean | null
+          last_four?: string | null
+          token?: string | null
           updated_at?: string
           user_id?: string
         }
@@ -1261,7 +1423,14 @@ export type Database = {
         Row: {
           asset_key: string
           created_at: string
+          file_name: string | null
+          file_url: string | null
           id: string
+          is_active: boolean | null
+          mime_type: string | null
+          name: string | null
+          size: number | null
+          type: string | null
           updated_at: string
           updated_by: string | null
           url: string
@@ -1269,7 +1438,14 @@ export type Database = {
         Insert: {
           asset_key: string
           created_at?: string
+          file_name?: string | null
+          file_url?: string | null
           id?: string
+          is_active?: boolean | null
+          mime_type?: string | null
+          name?: string | null
+          size?: number | null
+          type?: string | null
           updated_at?: string
           updated_by?: string | null
           url: string
@@ -1277,7 +1453,14 @@ export type Database = {
         Update: {
           asset_key?: string
           created_at?: string
+          file_name?: string | null
+          file_url?: string | null
           id?: string
+          is_active?: boolean | null
+          mime_type?: string | null
+          name?: string | null
+          size?: number | null
+          type?: string | null
           updated_at?: string
           updated_by?: string | null
           url?: string
@@ -1289,6 +1472,7 @@ export type Database = {
           banner_key: string
           created_at: string
           description: string | null
+          desktop_image_url: string | null
           device_type: string
           display_order: number | null
           id: string
@@ -1298,9 +1482,13 @@ export type Database = {
           light_enabled: boolean | null
           light_intensity: number | null
           light_spread: number | null
+          link_url: string | null
+          mobile_image_url: string | null
           page_name: string
           position_x: number | null
           position_y: number | null
+          sort_order: number | null
+          subtitle: string | null
           title: string
           updated_at: string
           zoom_level: number | null
@@ -1309,6 +1497,7 @@ export type Database = {
           banner_key: string
           created_at?: string
           description?: string | null
+          desktop_image_url?: string | null
           device_type: string
           display_order?: number | null
           id?: string
@@ -1318,9 +1507,13 @@ export type Database = {
           light_enabled?: boolean | null
           light_intensity?: number | null
           light_spread?: number | null
+          link_url?: string | null
+          mobile_image_url?: string | null
           page_name: string
           position_x?: number | null
           position_y?: number | null
+          sort_order?: number | null
+          subtitle?: string | null
           title: string
           updated_at?: string
           zoom_level?: number | null
@@ -1329,6 +1522,7 @@ export type Database = {
           banner_key?: string
           created_at?: string
           description?: string | null
+          desktop_image_url?: string | null
           device_type?: string
           display_order?: number | null
           id?: string
@@ -1338,9 +1532,13 @@ export type Database = {
           light_enabled?: boolean | null
           light_intensity?: number | null
           light_spread?: number | null
+          link_url?: string | null
+          mobile_image_url?: string | null
           page_name?: string
           position_x?: number | null
           position_y?: number | null
+          sort_order?: number | null
+          subtitle?: string | null
           title?: string
           updated_at?: string
           zoom_level?: number | null
@@ -1352,60 +1550,99 @@ export type Database = {
           active: boolean
           amount: number
           created_at: string
+          currency_code: string | null
+          discount_percentage: number | null
           id: string
+          is_active: boolean | null
           name: string
+          popular: boolean | null
           price: number
+          product_type: string | null
+          sort_order: number | null
+          uc_amount: number | null
           updated_at: string
         }
         Insert: {
           active?: boolean
           amount: number
           created_at?: string
+          currency_code?: string | null
+          discount_percentage?: number | null
           id?: string
+          is_active?: boolean | null
           name: string
+          popular?: boolean | null
           price: number
+          product_type?: string | null
+          sort_order?: number | null
+          uc_amount?: number | null
           updated_at?: string
         }
         Update: {
           active?: boolean
           amount?: number
           created_at?: string
+          currency_code?: string | null
+          discount_percentage?: number | null
           id?: string
+          is_active?: boolean | null
           name?: string
+          popular?: boolean | null
           price?: number
+          product_type?: string | null
+          sort_order?: number | null
+          uc_amount?: number | null
           updated_at?: string
         }
         Relationships: []
       }
       user_notifications: {
         Row: {
+          body: string | null
           created_at: string
+          data: Json | null
           delivered: boolean
           delivered_at: string | null
           id: string
+          is_read: boolean | null
+          message: string | null
           notification_id: string
           read: boolean
           read_at: string | null
+          title: string | null
+          type: string | null
           user_id: string
         }
         Insert: {
+          body?: string | null
           created_at?: string
+          data?: Json | null
           delivered?: boolean
           delivered_at?: string | null
           id?: string
+          is_read?: boolean | null
+          message?: string | null
           notification_id: string
           read?: boolean
           read_at?: string | null
+          title?: string | null
+          type?: string | null
           user_id: string
         }
         Update: {
+          body?: string | null
           created_at?: string
+          data?: Json | null
           delivered?: boolean
           delivered_at?: string | null
           id?: string
+          is_read?: boolean | null
+          message?: string | null
           notification_id?: string
           read?: boolean
           read_at?: string | null
+          title?: string | null
+          type?: string | null
           user_id?: string
         }
         Relationships: [
@@ -1610,10 +1847,10 @@ export type Database = {
       }
       grant_role_by_email: {
         Args: {
-          p_email: string
-          p_role: Database["public"]["Enums"]["app_role"]
+          target_role: Database["public"]["Enums"]["app_role"]
+          user_email: string
         }
-        Returns: boolean
+        Returns: Json
       }
       has_role:
         | {
@@ -1668,13 +1905,15 @@ export type Database = {
             }
             Returns: undefined
           }
-      reset_auth_attempts: { Args: { p_user_id: string }; Returns: undefined }
+      reset_auth_attempts:
+        | { Args: { p_user_id: string }; Returns: undefined }
+        | { Args: { user_id: string }; Returns: undefined }
       revoke_role_by_email: {
         Args: {
-          p_email: string
-          p_role: Database["public"]["Enums"]["app_role"]
+          target_role: Database["public"]["Enums"]["app_role"]
+          user_email: string
         }
-        Returns: boolean
+        Returns: Json
       }
       submit_redeem_code: {
         Args: { p_player_id: string; p_redeem_code: string; p_username: string }
