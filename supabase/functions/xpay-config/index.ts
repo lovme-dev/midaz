@@ -13,7 +13,7 @@ serve(async (req) => {
 
   try {
     // XPay's browser element currently requires this gateway configuration.
-    const publishableKey = Deno.env.get('XPAY_PUBLIC_KEY');
+    const publishableKey = Deno.env.get('XPAY_PUBLISHABLE_KEY') || Deno.env.get('XPAY_PUBLIC_KEY');
     const accountId = Deno.env.get('XPAY_ACCOUNT_ID');
     const hmacSecret = Deno.env.get('XPAY_API_SIGNATURE_SECRET');
 
