@@ -1548,7 +1548,7 @@ export type Database = {
       uc_packages: {
         Row: {
           active: boolean
-          amount: number
+          amount: number | null
           created_at: string
           currency_code: string | null
           discount_percentage: number | null
@@ -1564,7 +1564,7 @@ export type Database = {
         }
         Insert: {
           active?: boolean
-          amount: number
+          amount?: number | null
           created_at?: string
           currency_code?: string | null
           discount_percentage?: number | null
@@ -1580,7 +1580,7 @@ export type Database = {
         }
         Update: {
           active?: boolean
-          amount?: number
+          amount?: number | null
           created_at?: string
           currency_code?: string | null
           discount_percentage?: number | null
