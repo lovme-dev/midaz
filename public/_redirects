@@ -1,0 +1,22 @@
+# Force HTTPS and www (canonical domain)
+http://midasbuy.com.pk/* https://www.midasbuy.com.pk/:splat 301!
+https://midasbuy.com.pk/* https://www.midasbuy.com.pk/:splat 301!
+
+# Serve prerendered country HTML files (build-time generated for SEO)
+# These MUST be matched BEFORE the SPA fallback so Googlebot gets unique HTML
+/midasbuy/:cc/buy/:game    /midasbuy/:cc/buy/:game/index.html   200
+/midasbuy/:cc              /midasbuy/:cc/index.html             200
+
+# Static info pages (prerendered)
+/countries                 /countries/index.html                200
+/about-midasbuy            /about-midasbuy/index.html           200
+/cookie-policy             /cookie-policy/index.html            200
+/customer-reviews          /customer-reviews/index.html         200
+/help-center               /help-center/index.html              200
+/privacy-policy            /privacy-policy/index.html           200
+/security                  /security/index.html                 200
+/pubg-accounts             /pubg-accounts/index.html            200
+
+
+# SPA fallback - must be last
+/*    /index.html   200
