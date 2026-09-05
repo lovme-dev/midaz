@@ -313,6 +313,8 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
         cachePayload.mobileBanner = mobileBannerData.image_url;
         cachePayload.mobileBannerStyle = mbs;
         cachePayload.lightEffect = le;
+      } else {
+        setMobileBanner(null);
       }
       if (desktopBannerData?.image_url) {
         setDesktopBanner(desktopBannerData.image_url);
@@ -324,6 +326,8 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
         setDesktopBannerStyle(dbs);
         cachePayload.desktopBanner = desktopBannerData.image_url;
         cachePayload.desktopBannerStyle = dbs;
+      } else {
+        setDesktopBanner(null);
       }
       if (charactersData?.image_url) {
         setCharactersImage(charactersData.image_url);
@@ -335,6 +339,8 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
         setCharactersStyle(cs);
         cachePayload.charactersImage = charactersData.image_url;
         cachePayload.charactersStyle = cs;
+      } else {
+        setCharactersImage(null);
       }
 
       try {
