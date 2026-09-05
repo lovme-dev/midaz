@@ -9,6 +9,7 @@ import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { Upload, Monitor, Smartphone, Image, ArrowUp, ArrowDown, ArrowLeft, ArrowRight, ZoomIn, ZoomOut, RotateCcw, Sun, Palette } from 'lucide-react';
 import { Slider } from '@/components/ui/slider';
+import { getStoredFileUrl } from '@/lib/storageUrl';
 
 interface FreeFireBanner {
   id: string;
@@ -79,11 +80,7 @@ export default function FreeFireBannersManagement() {
       return null;
     }
 
-    const { data: { publicUrl } } = supabase.storage
-      .from('site-assets')
-      .getPublicUrl(fileName);
-
-    return publicUrl;
+    return await getStoredFileUrl('site-assets', fileName);
   };
 
   const handleFileUpload = async (bannerKey: string, file: File) => {

@@ -7,6 +7,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import SEOHelmet from '@/components/SEO/SEOHelmet';
 import { PushNotificationSettings } from '@/components/PushNotificationSettings';
+import { getStoredFileUrl } from '@/lib/storageUrl';
 
 interface UserProfile {
   name: string;
@@ -124,9 +125,7 @@ export default function ProfilePage() {
         throw uploadError;
       }
 
-      const { data: { publicUrl } } = supabase.storage
-        .from('site-assets')
-        .getPublicUrl(filePath);
+      const publicUrl = await getStoredFileUrl('site-assets', filePath);
 
       setFormState(prev => ({ ...prev, avatarUrl: publicUrl }));
       toast.success('Photo uploaded!');

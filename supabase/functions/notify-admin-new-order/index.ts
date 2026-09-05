@@ -326,10 +326,15 @@ Deno.serve(async (req) => {
         title = '❌ Order Cancelled';
         body = `Customer cancelled: ${packageName} | ${priceDisplay} | Player: ${playerId}`;
         break;
+      case 'order_refund_review':
+        title = '💸 Refund Review';
+        body = `Refund review: ${packageName} | ${priceDisplay} | Player: ${playerId}`;
+        break;
       case 'order_failed':
         title = '⚠️ Payment Failed';
         body = `Payment failed: ${packageName} | ${priceDisplay} | Player: ${playerId}`;
         break;
+
       case 'order_completed':
         // Don't send push notification for completed orders
         console.log('[NotifyAdminNewOrder] Skipping push for completed order');

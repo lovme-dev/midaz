@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { Switch } from '@/components/ui/switch';
 import { toast } from 'sonner';
 import { Upload, Video, Image as ImageIcon, Trash2, Edit, Eye, EyeOff } from 'lucide-react';
+import { getStoredFileUrl } from '@/lib/storageUrl';
 
 interface PubgAccount {
   id: string;
@@ -115,11 +116,7 @@ export function PubgAccountsManagement() {
 
     if (error) throw error;
     
-    const { data: { publicUrl } } = supabase.storage
-      .from(bucket)
-      .getPublicUrl(fileName);
-    
-    return publicUrl;
+    return await getStoredFileUrl(bucket, fileName);
   };
 
   const getVideoDuration = (file: File): Promise<number> => {
