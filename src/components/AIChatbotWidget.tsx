@@ -10,9 +10,6 @@ import { useToast } from './ui/use-toast';
 import chatLogo from '../assets/chat-logo.png';
 import botIcon from '../assets/bot-icon.png';
 import miraIconAsset from '../assets/mira-icon.gif.asset.json';
-import mira1Asset from '../assets/mira-1.webm.asset.json';
-import miraSleepyAsset from '../assets/mira-sleepy.webm.asset.json';
-import miraWiggleAsset from '../assets/mira-wiggle.webm.asset.json';
 
 const miraIcon = miraIconAsset.url;
 import miraProfile from '../assets/mira-profile.jpeg';
@@ -31,22 +28,13 @@ interface QuickAction {
   action: () => void;
 }
 
-// Transparent idle animations.
-// Safari/iOS supports HEVC-alpha MP4; Chrome/Android needs VP9-alpha WebM.
-const MIRA_VIDEOS_MP4 = [
-  'https://pagedoo.midasbuy.com/videos/124e405a86965a1909f203469c794801-standing_idle_1_alpha.mp4',
-  'https://pagedoo.midasbuy.com/videos/124e405a86965a1909f203469c794801-standing_idle_sleepy_alpha.mp4',
-  'https://pagedoo.midasbuy.com/videos/124e405a86965a1909f203469c794801-standing_idle_wiggle_alpha.mp4',
+// Transparent idle animations, served from our own /public/videos/mira folder.
+// Safari/iOS plays the HEVC-alpha MP4, Chrome/Android plays the VP9-alpha WebM.
+const MIRA_VIDEOS = [
+  { webm: '/videos/mira/mira-1.webm', mp4: '/videos/mira/mira-1.mp4' },
+  { webm: '/videos/mira/mira-sleepy.webm', mp4: '/videos/mira/mira-sleepy.mp4' },
+  { webm: '/videos/mira/mira-wiggle.webm', mp4: '/videos/mira/mira-wiggle.mp4' },
 ];
-const MIRA_VIDEOS_WEBM = [mira1Asset.url, miraSleepyAsset.url, miraWiggleAsset.url];
-
-const isAppleWebkit = () => {
-  if (typeof navigator === 'undefined') return false;
-  const ua = navigator.userAgent;
-  return /Safari/.test(ua) && !/Chrome|Chromium|Android|CriOS|FxiOS|Edg/.test(ua);
-};
-
-const MIRA_VIDEOS = isAppleWebkit() ? MIRA_VIDEOS_MP4 : MIRA_VIDEOS_WEBM;
 const MIRA_MIC_ICON = 'https://pagedoo.midasbuy.com/images/613cf0aa8de4bde4a960d3d4c3805ca2-mic-icon.png';
 
 
