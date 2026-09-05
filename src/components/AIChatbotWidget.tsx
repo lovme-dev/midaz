@@ -720,17 +720,26 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
           className="relative w-[92px] h-[92px] md:w-[120px] md:h-[120px] pointer-events-auto cursor-pointer"
           onClick={() => setIsOpen(true)}
         >
-          {MIRA_VIDEOS.map((src, i) => (
+          {MIRA_VIDEOS.map((clip, i) => (
             <video
-              key={src}
-              src={src}
+              key={clip.webm}
               autoPlay={i === 0}
               muted
               playsInline
               preload="auto"
               disablePictureInPicture
               onCanPlay={() => i === 0 && setVideoReady(true)}
-              onEnded={() => setMiraVideoIndex((prev) => (prev + 1) % MIRA_VIDEOS.length)}
+              onTimeUpdate={(e) => {
+                // Start the next clip slightly before this one ends -> seamless loop
+                const el = e.currentTarget;
+                if (i !== miraVideoIndex || !el.duration) return;
+                if (el.duration - el.currentTime <= 0.35) {
+                  setMiraVideoIndex((prev) => (prev === i ? (i + 1) % MIRA_VIDEOS.length : prev));
+                }
+              }}
+              onEnded={() =>
+                setMiraVideoIndex((prev) => (prev === i ? (i + 1) % MIRA_VIDEOS.length : prev))
+              }
               ref={(el) => {
                 if (el && i === miraVideoIndex && el.paused) {
                   el.currentTime = 0;
@@ -743,7 +752,12 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
                 opacity: videoReady && i === miraVideoIndex ? 1 : 0,
                 mixBlendMode: 'normal',
               }}
-            />
+            >
+              {/* Chrome / Android: VP9 with alpha */}
+              <source src={clip.webm} type="video/webm" />
+              {/* Safari / iOS: HEVC with alpha */}
+              <source src={clip.mp4} type='video/mp4; codecs="hvc1"' />
+            </video>
           ))}
         </div>
 
