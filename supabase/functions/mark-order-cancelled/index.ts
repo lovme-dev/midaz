@@ -83,7 +83,7 @@ serve(async (req) => {
     }
 
     const moveToRefundReviewAfterDelay = async (orderId: string) => {
-      await delay(30_000);
+      await delay(5_000);
       const { error } = await supabase
         .from("orders")
         .update({ status: "refund_review", updated_at: new Date().toISOString() })

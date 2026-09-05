@@ -99,7 +99,7 @@ serve(async (req) => {
 
   try {
     const now = new Date().toISOString();
-    const refundReviewCutoff = new Date(Date.now() - 30 * 1000).toISOString();
+    const refundReviewCutoff = new Date(Date.now() - 5 * 1000).toISOString();
     // Pending orders stay visible in the admin panel for 24h. A card charge that
     // succeeds at the gateway but never reaches our thank-you page must never be
     // silently deleted after 30 minutes.

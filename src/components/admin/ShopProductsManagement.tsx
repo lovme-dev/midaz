@@ -24,6 +24,7 @@ import {
 import { Loader2, Plus, Pencil, Trash2, Upload, ShoppingBag } from 'lucide-react';
 import { staticShopImages } from '@/data/shopProducts';
 import type { ShopProductRow } from '@/hooks/useShopProducts';
+import { getStoredFileUrl } from '@/lib/storageUrl';
 
 const CATEGORIES = [
   { id: 'rp', label: 'RP (Royal Pass)' },
@@ -114,8 +115,8 @@ export default function ShopProductsManagement() {
         .from('site-assets')
         .upload(path, file, { cacheControl: '3600', upsert: true });
       if (upErr) throw upErr;
-      const { data } = supabase.storage.from('site-assets').getPublicUrl(path);
-      setForm((f) => ({ ...f, image_url: data.publicUrl }));
+      const uploadedUrl = await getStoredFileUrl('site-assets', path);
+      setForm((f) => ({ ...f, image_url: uploadedUrl }));
       toast({ title: 'Image uploaded', description: 'Save karne par live ho jayegi.' });
     } catch (e: any) {
       toast({ title: 'Upload failed', description: e.message, variant: 'destructive' });
