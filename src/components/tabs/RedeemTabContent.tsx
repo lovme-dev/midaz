@@ -291,7 +291,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                         setErrorMessage("");
                         setSuccessMessage("");
                       }}
-                      maxLength={20}
+                      maxLength={24}
                       placeholder={t('redeemTab.pleaseEnterRedeemCode', 'Please enter a redeem code')}
                       className="w-full px-3 py-2 bg-[#1a2235] text-white text-xs placeholder-gray-500 focus:outline-none border-t border-gray-600/30"
                     />
