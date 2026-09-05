@@ -17,7 +17,7 @@ const CountriesDirectoryPage = () => {
           name="description"
           content={`Browse Midasbuy top-up stores for ${entries.length} countries: buy PUBG Mobile UC at the best price in your local currency with instant delivery.`}
         />
-        <link rel="canonical" href="https://www.midasbuy.com.pk/countries" />
+        <link rel="canonical" href="https://www.midazbuy.com/countries" />
       </Helmet>
 
       <div className="mx-auto max-w-6xl">

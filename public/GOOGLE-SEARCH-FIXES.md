@@ -10,21 +10,21 @@
 
 **Problem**: 4 pages showing "Page with redirect" errors:
 
-- ❌ http://midasbuy.com.pk/
-- ❌ http://www.midasbuy.com.pk/
-- ❌ https://www.midasbuy.com.pk/
-- ❌ https://midasbuy.com.pk/pubg-mobile
+- ❌ http://midazbuy.com/
+- ❌ http://www.midazbuy.com/
+- ❌ https://www.midazbuy.com/
+- ❌ https://midazbuy.com/pubg-mobile
 
 **Solution**: Added `_redirects` file with proper rules:
 
 ```
 # Force HTTPS and non-www
-http://midasbuy.com.pk/* https://midasbuy.com.pk/:splat 301!
-http://www.midasbuy.com.pk/* https://midasbuy.com.pk/:splat 301!
-https://www.midasbuy.com.pk/* https://midasbuy.com.pk/:splat 301!
+http://midazbuy.com/* https://midazbuy.com/:splat 301!
+http://www.midazbuy.com/* https://midazbuy.com/:splat 301!
+https://www.midazbuy.com/* https://midazbuy.com/:splat 301!
 ```
 
-✅ **Result**: All HTTP and www versions now properly redirect to https://midasbuy.com.pk
+✅ **Result**: All HTTP and www versions now properly redirect to https://midazbuy.com
 
 ---
 
@@ -78,10 +78,10 @@ https://www.midasbuy.com.pk/* https://midasbuy.com.pk/:splat 301!
    - Go to Google Search Console
    - URL Inspection tool
    - Submit these URLs for re-indexing:
-     • https://midasbuy.com.pk/
-     • https://midasbuy.com.pk/pubg-mobile
-     • https://midasbuy.com.pk/free-fire
-     • https://midasbuy.com.pk/bgmi
+     • https://midazbuy.com/
+     • https://midazbuy.com/pubg-mobile
+     • https://midazbuy.com/free-fire
+     • https://midazbuy.com/bgmi
    ```
 
 2. **Submit Updated Sitemap**:
@@ -89,7 +89,7 @@ https://www.midasbuy.com.pk/* https://midasbuy.com.pk/:splat 301!
    ```
    - Go to Sitemaps section
    - Remove old sitemap (if any)
-   - Submit: https://midasbuy.com.pk/sitemap.xml
+   - Submit: https://midazbuy.com/sitemap.xml
    ```
 
 3. **Validate Fixes**:
@@ -256,9 +256,9 @@ Week 2:
    - ☐ Wait 5-10 minutes for deployment
    - ☐ Test redirects manually:
      ```
-     http://www.midasbuy.com.pk → https://www.midasbuy.com.pk ✓
-     http://www.midasbuy.com.pk → https://midasbuy.com.pk ✓
-     https://www.midasbuy.com.pk → https://midasbuy.com.pk ✓
+     http://www.midazbuy.com → https://www.midazbuy.com ✓
+     http://www.midazbuy.com → https://midazbuy.com ✓
+     https://www.midazbuy.com → https://midazbuy.com ✓
      ```
 
 3. **Start Backlink Outreach**:

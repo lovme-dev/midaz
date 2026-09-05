@@ -104,14 +104,14 @@ const BlogsPage = () => {
           "@context": "https://schema.org",
           "@type": "Blog",
           "name": "Midasbuy Pakistan Gaming Blog",
-          "url": "https://www.midasbuy.com.pk/blogs",
+          "url": "https://www.midazbuy.com/blogs",
           "description": "Expert gaming guides, tips and news for PUBG Mobile UC, Free Fire Diamonds, BGMI, Roblox Robux and Valorant Points buyers in Pakistan.",
-          "publisher": { "@type": "Organization", "name": "Midasbuy Pakistan", "url": "https://www.midasbuy.com.pk" },
+          "publisher": { "@type": "Organization", "name": "Midasbuy Pakistan", "url": "https://www.midazbuy.com" },
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midasbuy.com.pk/" },
-              { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "https://www.midasbuy.com.pk/blogs" }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midazbuy.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Blogs", "item": "https://www.midazbuy.com/blogs" }
             ]
           }
         }}

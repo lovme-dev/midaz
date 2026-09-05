@@ -20,14 +20,14 @@ const InternationalSEOHelmet = ({
   description, 
   keywords, 
   canonicalUrl = "/",
-  ogImage = "https://www.midasbuy.com.pk/og-image.png",
+  ogImage = "https://www.midazbuy.com/og-image.png",
   ogType = "website",
   structuredData,
   countryCode,
   pageType = 'homepage'
 }: InternationalSEOHelmetProps) => {
   const params = useParams();
-  const baseUrl = "https://www.midasbuy.com.pk";
+  const baseUrl = "https://www.midazbuy.com";
   
   // Fetch meta data from database
   const { metaData } = usePageMeta(canonicalUrl);
@@ -40,7 +40,7 @@ const InternationalSEOHelmet = ({
   const finalTitle = title || metaData?.meta_title || countrySEOConfig.title;
   const finalDescription = description || metaData?.meta_description || countrySEOConfig.description;
   const finalKeywords = keywords || metaData?.meta_keywords || countrySEOConfig.keywords;
-  const finalOgImage = (ogImage && ogImage !== "/og-image.png" && ogImage !== "https://www.midasbuy.com.pk/og-image.png") ? ogImage : (metaData?.og_image_url || ogImage);
+  const finalOgImage = (ogImage && ogImage !== "/og-image.png" && ogImage !== "https://www.midazbuy.com/og-image.png") ? ogImage : (metaData?.og_image_url || ogImage);
   
   const fullCanonicalUrl = `${baseUrl}${canonicalUrl}`;
   const fullOgImage = finalOgImage.startsWith('http') ? finalOgImage : `${baseUrl}${finalOgImage}`;

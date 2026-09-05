@@ -1,7 +1,7 @@
 // Centralized SEO constants for consistent URL handling
 // IMPORTANT: Always use www. prefix for canonical URLs to avoid duplicate content issues
 
-export const SEO_BASE_URL = "https://www.midasbuy.com.pk";
+export const SEO_BASE_URL = "https://www.midazbuy.com";
 
 // Helper function to generate full URL
 export const getFullUrl = (path: string): string => {

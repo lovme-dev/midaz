@@ -209,9 +209,9 @@ serve(async (req) => {
     const postTransactionUrl = "https://ipg1.apps.net.pk/Ecommerce/api/Transaction/PostTransaction";
     
     const orderDate = new Date().toISOString().split("T")[0]; // YYYY-MM-DD format
-    const successUrl = "https://www.midasbuy.com.pk/payment/success";
-    const failureUrl = "https://www.midasbuy.com.pk/payment/failed";
-    const checkoutUrl = "https://www.midasbuy.com.pk/checkout";
+    const successUrl = "https://www.midazbuy.com/payment/success";
+    const failureUrl = "https://www.midazbuy.com/payment/failed";
+    const checkoutUrl = "https://www.midazbuy.com/checkout";
 
     // Return form data for frontend to submit
     const formData = {

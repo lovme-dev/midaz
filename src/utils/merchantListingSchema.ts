@@ -7,7 +7,7 @@
  *  - Invalid object type for field "audience"
  */
 
-const BASE_URL = "https://www.midasbuy.com.pk";
+const BASE_URL = "https://www.midazbuy.com";
 const SELLER = {
   "@type": "Organization",
   "name": "Midasbuy",

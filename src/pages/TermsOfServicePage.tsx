@@ -27,14 +27,14 @@ const TermsOfServicePage = ({ onLogout }: TermsOfServicePageProps) => {
           "@context": "https://schema.org",
           "@type": "WebPage",
           "name": "Terms of Service - Midasbuy Pakistan",
-          "url": "https://www.midasbuy.com.pk/terms-of-service",
+          "url": "https://www.midazbuy.com/terms-of-service",
           "description": "Official Terms of Service for Midasbuy Pakistan covering PUBG Mobile UC purchases, refund policy, delivery, and user responsibilities.",
-          "publisher": { "@type": "Organization", "name": "Midasbuy Pakistan", "url": "https://www.midasbuy.com.pk" },
+          "publisher": { "@type": "Organization", "name": "Midasbuy Pakistan", "url": "https://www.midazbuy.com" },
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midasbuy.com.pk/" },
-              { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://www.midasbuy.com.pk/terms-of-service" }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midazbuy.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Terms of Service", "item": "https://www.midazbuy.com/terms-of-service" }
             ]
           },
           "dateModified": new Date().toISOString().split('T')[0]
@@ -45,7 +45,7 @@ const TermsOfServicePage = ({ onLogout }: TermsOfServicePageProps) => {
       {/* Crawler-friendly rich content */}
       <div className="sr-only">
         <h2>Midasbuy Pakistan Terms of Service Overview</h2>
-        <p>These Terms of Service govern your use of Midasbuy Pakistan (midasbuy.com.pk), the officially trusted platform for buying PUBG Mobile UC, BGMI UC, Free Fire Diamonds, Roblox Robux, Valorant Points and Honor of Kings tokens in Pakistan. By accessing our website you agree to comply with these terms in accordance with the laws of the Islamic Republic of Pakistan.</p>
+        <p>These Terms of Service govern your use of Midasbuy Pakistan (midazbuy.com), the officially trusted platform for buying PUBG Mobile UC, BGMI UC, Free Fire Diamonds, Roblox Robux, Valorant Points and Honor of Kings tokens in Pakistan. By accessing our website you agree to comply with these terms in accordance with the laws of the Islamic Republic of Pakistan.</p>
         <p>Refunds are eligible only when UC or in-game currency is not delivered within 24 hours of a successful payment via JazzCash, EasyPaisa, Debit/Credit Card, Bank Transfer, USDT (TRC20) or PayPro. Orders with wrong Player ID are non-refundable. All disputes are handled by our Karachi-based support team within 24 business hours.</p>
         <p>Related pages: <a href="/refund-policy">Refund Policy</a>, <a href="/privacy-policy">Privacy Policy</a>, <a href="/cookie-policy">Cookie Policy</a>, <a href="/copyright-notice">Copyright Notice</a>, <a href="/security">Security Center</a>, <a href="/contact">Contact Support</a>.</p>
       </div>

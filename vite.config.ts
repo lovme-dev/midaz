@@ -26,10 +26,10 @@ const asyncCssPlugin = (): Plugin => ({
 // CRITICAL: All redirect URLs must be replaced with their FINAL destination URLs
 const SITEMAP_REPLACEMENTS = [
   // PUBG Mobile - redirect URL to final URL (180+ occurrences per sitemap)
-  { from: 'href="https://www.midasbuy.com.pk/pubg-mobile"', to: 'href="https://www.midasbuy.com.pk/midasbuy/us/buy/pubgm"' },
+  { from: 'href="https://www.midazbuy.com/pubg-mobile"', to: 'href="https://www.midazbuy.com/midasbuy/us/buy/pubgm"' },
   // Home page - root "/" to /midasbuy/us (180+ occurrences)
   // Match x-default with trailing /" to avoid matching country-specific URLs
-  { from: 'hreflang="x-default" href="https://www.midasbuy.com.pk/"', to: 'hreflang="x-default" href="https://www.midasbuy.com.pk/midasbuy/us/buy/pubgm"' }
+  { from: 'hreflang="x-default" href="https://www.midazbuy.com/"', to: 'hreflang="x-default" href="https://www.midazbuy.com/midasbuy/us/buy/pubgm"' }
 ];
 
 const SITEMAP_FILES = [
@@ -229,7 +229,7 @@ const countryPrerenderPlugin = (): Plugin => ({
     if (!fs.existsSync(distIndexPath)) return;
 
     const template = fs.readFileSync(distIndexPath, 'utf8');
-    const baseUrl = 'https://www.midasbuy.com.pk';
+    const baseUrl = 'https://www.midazbuy.com';
     const countryEntries = Object.entries(COUNTRY_DATA);
     const allCodes = countryEntries.map(([code]) => code);
 

@@ -16,17 +16,17 @@ const path = require('path');
 // Redirect URLs → Final destination URLs
 const REPLACEMENTS = [
   // PUBG Mobile
-  { from: 'href="https://www.midasbuy.com.pk/pubg-mobile"', to: 'href="https://www.midasbuy.com.pk/midasbuy/us/buy/pubgm"' },
+  { from: 'href="https://www.midazbuy.com/pubg-mobile"', to: 'href="https://www.midazbuy.com/midasbuy/us/buy/pubgm"' },
   // Free Fire
-  { from: 'href="https://www.midasbuy.com.pk/free-fire"', to: 'href="https://www.midasbuy.com.pk/midasbuy/us/buy/freefire"' },
+  { from: 'href="https://www.midazbuy.com/free-fire"', to: 'href="https://www.midazbuy.com/midasbuy/us/buy/freefire"' },
   // Roblox
-  { from: 'href="https://www.midasbuy.com.pk/roblox"', to: 'href="https://www.midasbuy.com.pk/midasbuy/us/buy/roblox"' },
+  { from: 'href="https://www.midazbuy.com/roblox"', to: 'href="https://www.midazbuy.com/midasbuy/us/buy/roblox"' },
   // Valorant
-  { from: 'href="https://www.midasbuy.com.pk/valorant"', to: 'href="https://www.midasbuy.com.pk/midasbuy/us/buy/valorant"' },
+  { from: 'href="https://www.midazbuy.com/valorant"', to: 'href="https://www.midazbuy.com/midasbuy/us/buy/valorant"' },
   // Car Purchase
-  { from: 'href="https://www.midasbuy.com.pk/car-purchase"', to: 'href="https://www.midasbuy.com.pk/midasbuy/us/buy/car"' },
+  { from: 'href="https://www.midazbuy.com/car-purchase"', to: 'href="https://www.midazbuy.com/midasbuy/us/buy/car"' },
   // Home page
-  { from: 'hreflang="x-default" href="https://www.midasbuy.com.pk/"', to: 'hreflang="x-default" href="https://www.midasbuy.com.pk/midasbuy/us"' }
+  { from: 'hreflang="x-default" href="https://www.midazbuy.com/"', to: 'hreflang="x-default" href="https://www.midazbuy.com/midasbuy/us"' }
 ];
 
 const SITEMAP_FILES = [
