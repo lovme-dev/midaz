@@ -938,7 +938,7 @@ export type Database = {
           email_verified?: boolean | null
           facebook_id?: string | null
           full_name?: string | null
-          id: string
+          id?: string
           last_sign_in?: string | null
           locked_until?: string | null
           phone?: string | null
