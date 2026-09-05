@@ -736,7 +736,8 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
         >
           {MIRA_VIDEOS.map((clip, i) => (
             <video
-              key={clip.webm}
+              key={clip}
+              src={clip}
               autoPlay={i === 0}
               muted
               playsInline
