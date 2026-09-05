@@ -836,7 +836,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
         body: {
           amount: selectedPackage.price,
           item_name: itemName,
-          email_address: emailToUse || 'guest@midasbuy.com.pk',
+          email_address: emailToUse || 'guest@midazbuy.com',
           player_id: userInfo.id,
           username: userInfo.name,
           package_id: String(selectedPackage.id),
@@ -913,7 +913,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
         body: {
           amount: usdPrice,
           item_name: itemName,
-          email_address: emailToUse || 'guest@midasbuy.com.pk',
+          email_address: emailToUse || 'guest@midazbuy.com',
           player_id: userInfo.id,
           username: userInfo.name,
           package_id: String(selectedPackage.id),

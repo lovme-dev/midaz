@@ -1,19 +1,19 @@
 # Security Contact Information for Midasbuy Gaming Store
 
 Contact: mailto:MidasbuyHelpline@Gmail.com
-Contact: https://midasbuy.com.pk/contact
+Contact: https://midazbuy.com/contact
 
 # Preferred Languages
 Preferred-Languages: en, hi, ur, ar
 
 # Canonical URL
-Canonical: https://www.midasbuy.com.pk/.well-known/security.txt
+Canonical: https://www.midazbuy.com/.well-known/security.txt
 
 # Policy
-Policy: https://www.midasbuy.com.pk/privacy-policy
+Policy: https://www.midazbuy.com/privacy-policy
 
 # Acknowledgments
-Acknowledgments: https://www.midasbuy.com.pk/about
+Acknowledgments: https://www.midazbuy.com/about
 
 # Company Information
 # Midasbuy is a legitimate gaming currency store

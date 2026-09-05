@@ -41,7 +41,7 @@ const SEOHelmet = ({
   structuredData,
   noIndex = false
 }: SEOHelmetProps) => {
-  const baseUrl = "https://www.midasbuy.com.pk";
+  const baseUrl = "https://www.midazbuy.com";
   const location = useLocation();
   
   // Use canonicalUrl prop if provided, otherwise use current location pathname

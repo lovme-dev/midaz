@@ -10,12 +10,12 @@
 
 - Click "Add Property"
 - Select "URL prefix"
-- Enter: `https://www.midasbuy.com.pk`
+- Enter: `https://www.midazbuy.com`
 - Verify ownership using HTML file method or DNS
 
 ### 3. SUBMIT SITEMAP
 
-**Sitemap URL to submit:** `https://www.midasbuy.com.pk/sitemap.xml`
+**Sitemap URL to submit:** `https://www.midazbuy.com/sitemap.xml`
 
 **Steps:**
 
@@ -26,7 +26,7 @@
 
 ### 4. ROBOTS.TXT VERIFICATION
 
-**Check robots.txt:** https://www.midasbuy.com.pk/robots.txt
+**Check robots.txt:** https://www.midazbuy.com/robots.txt
 
 - Should be automatically accessible
 - Contains sitemap reference
@@ -38,31 +38,31 @@
 ### HIGH PRIORITY GAMING PAGES
 
 ```
-https://www.midasbuy.com.pk/
-https://www.midasbuy.com.pk/bgmi
-https://www.midasbuy.com.pk/pubg-mobile
-https://www.midasbuy.com.pk/free-fire
-https://www.midasbuy.com.pk/gaming-shop
-https://www.midasbuy.com.pk/pubg-accounts
+https://www.midazbuy.com/
+https://www.midazbuy.com/bgmi
+https://www.midazbuy.com/pubg-mobile
+https://www.midazbuy.com/free-fire
+https://www.midazbuy.com/gaming-shop
+https://www.midazbuy.com/pubg-accounts
 ```
 
 ### SUPPORT & LEGAL PAGES
 
 ```
-https://www.midasbuy.com.pk/help-center
-https://www.midasbuy.com.pk/contact-us
-https://www.midasbuy.com.pk/faqs
-https://www.midasbuy.com.pk/about-midasbuy
-https://www.midasbuy.com.pk/terms-of-service
-https://www.midasbuy.com.pk/refund-policy
+https://www.midazbuy.com/help-center
+https://www.midazbuy.com/contact-us
+https://www.midazbuy.com/faqs
+https://www.midazbuy.com/about-midasbuy
+https://www.midazbuy.com/terms-of-service
+https://www.midazbuy.com/refund-policy
 ```
 
 ### CONTENT PAGES
 
 ```
-https://www.midasbuy.com.pk/blogs
-https://www.midasbuy.com.pk/honor-of-kings
-https://www.midasbuy.com.pk/security
+https://www.midazbuy.com/blogs
+https://www.midazbuy.com/honor-of-kings
+https://www.midazbuy.com/security
 ```
 
 ---
@@ -103,10 +103,10 @@ https://www.midasbuy.com.pk/security
 If expanding to specific countries:
 
 ```
-https://www.midasbuy.com.pk/in/ (India)
-https://www.midasbuy.com.pk/pk/ (Pakistan)
-https://www.midasbuy.com.pk/us/ (United States)
-https://www.midasbuy.com.pk/global/ (Global)
+https://www.midazbuy.com/in/ (India)
+https://www.midazbuy.com/pk/ (Pakistan)
+https://www.midazbuy.com/us/ (United States)
+https://www.midazbuy.com/global/ (Global)
 ```
 
 ### Country-Specific Search Console Properties

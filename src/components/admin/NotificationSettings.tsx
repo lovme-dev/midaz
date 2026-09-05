@@ -381,8 +381,8 @@ function TestEmailCard() {
       <CardHeader>
         <CardTitle>Send Test Email</CardTitle>
         <CardDescription>
-          Verify email delivery from <code>noreply@midasbuy.com.pk</code>. If this fails with a
-          domain error, verify <code>midasbuy.com.pk</code> in your Resend dashboard.
+          Verify email delivery from <code>noreply@midazbuy.com</code>. If this fails with a
+          domain error, verify <code>midazbuy.com</code> in your Resend dashboard.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-3">

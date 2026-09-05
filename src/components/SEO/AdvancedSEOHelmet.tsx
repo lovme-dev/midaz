@@ -21,7 +21,7 @@ const AdvancedSEOHelmet = ({
   description, 
   keywords, 
   canonicalUrl,
-  ogImage = "https://www.midasbuy.com.pk/og-image.png",
+  ogImage = "https://www.midazbuy.com/og-image.png",
   ogType = "website",
   structuredData,
   productStructuredData,
@@ -31,7 +31,7 @@ const AdvancedSEOHelmet = ({
   websiteSchema,
   organizationSchema
 }: AdvancedSEOHelmetProps) => {
-  const baseUrl = "https://www.midasbuy.com.pk";
+  const baseUrl = "https://www.midazbuy.com";
   const fullCanonicalUrl = canonicalUrl ? `${baseUrl}${canonicalUrl}` : baseUrl;
   const fullOgImage = ogImage.startsWith('http') ? ogImage : `${baseUrl}${ogImage}`;
 
@@ -108,7 +108,7 @@ const AdvancedSEOHelmet = ({
       <meta name="summary" content={description} />
       <meta name="Classification" content="Gaming, E-commerce" />
       <meta name="designer" content="Midasbuy Team" />
-      <meta name="reply-to" content="support@midasbuy.com.pk" />
+      <meta name="reply-to" content="support@midazbuy.com" />
       <meta name="owner" content="Midasbuy" />
       <meta name="url" content={fullCanonicalUrl} />
       <meta name="identifier-URL" content={fullCanonicalUrl} />

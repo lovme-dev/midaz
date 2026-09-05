@@ -24,14 +24,14 @@ const SecurityPage = ({ onLogout }: SecurityPageProps) => {
           "@context": "https://schema.org",
           "@type": "WebPage",
           "name": "Security Center - Midasbuy Pakistan",
-          "url": "https://www.midasbuy.com.pk/security",
+          "url": "https://www.midazbuy.com/security",
           "description": "How Midasbuy Pakistan keeps your account and payments safe: TLS encryption, PCI DSS compliance, fraud detection and account protection best practices.",
-          "publisher": { "@type": "Organization", "name": "Midasbuy Pakistan", "url": "https://www.midasbuy.com.pk" },
+          "publisher": { "@type": "Organization", "name": "Midasbuy Pakistan", "url": "https://www.midazbuy.com" },
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midasbuy.com.pk/" },
-              { "@type": "ListItem", "position": 2, "name": "Security", "item": "https://www.midasbuy.com.pk/security" }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midazbuy.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Security", "item": "https://www.midazbuy.com/security" }
             ]
           },
           "dateModified": new Date().toISOString().split('T')[0]
@@ -42,9 +42,9 @@ const SecurityPage = ({ onLogout }: SecurityPageProps) => {
       {/* Crawler-friendly rich content */}
       <div className="sr-only">
         <h2>Why Midasbuy Pakistan is Safe for PUBG Mobile UC Purchases</h2>
-        <p>Midasbuy Pakistan (midasbuy.com.pk) is a Tencent-authorized reseller trusted by millions of gamers across Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta. Every transaction is encrypted with 256-bit TLS and processed through PCI DSS certified gateways including Stripe, PayPro, JazzCash and EasyPaisa. We never store raw card data — payment credentials are tokenised at source.</p>
+        <p>Midasbuy Pakistan (midazbuy.com) is a Tencent-authorized reseller trusted by millions of gamers across Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta. Every transaction is encrypted with 256-bit TLS and processed through PCI DSS certified gateways including Stripe, PayPro, JazzCash and EasyPaisa. We never store raw card data — payment credentials are tokenised at source.</p>
         <p>Our fraud engine monitors chargeback signals, IP reputation and velocity in real time. Two-factor authentication is available on your account. Suspicious sign-ins trigger email alerts. All personal data is stored in accordance with the Prevention of Electronic Crimes Act (PECA) 2016 and international GDPR-equivalent privacy standards.</p>
-        <p>Report security issues to security@midasbuy.com.pk. See also: <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms-of-service">Terms of Service</a>, <a href="/refund-policy">Refund Policy</a>, <a href="/help-center">Help Center</a>, <a href="/contact">Contact Us</a>.</p>
+        <p>Report security issues to security@midazbuy.com. See also: <a href="/privacy-policy">Privacy Policy</a>, <a href="/terms-of-service">Terms of Service</a>, <a href="/refund-policy">Refund Policy</a>, <a href="/help-center">Help Center</a>, <a href="/contact">Contact Us</a>.</p>
       </div>
       
       <div className="container mx-auto px-4 pt-24 pb-16">
@@ -168,7 +168,7 @@ const SecurityPage = ({ onLogout }: SecurityPageProps) => {
                   <CheckCircle2 className="w-5 h-5 text-green-500 mt-0.5 mr-3 flex-shrink-0" />
                   <div>
                     <h3 className="font-medium text-white">Only Use Official Websites and Apps</h3>
-                    <p className="text-sm text-gray-300">Always ensure you're on the official Midasbuy website (midasbuy.com.pk) before entering any personal or payment information.</p>
+                    <p className="text-sm text-gray-300">Always ensure you're on the official Midasbuy website (midazbuy.com) before entering any personal or payment information.</p>
                   </div>
                 </div>
                 
@@ -220,7 +220,7 @@ const SecurityPage = ({ onLogout }: SecurityPageProps) => {
           </div>
           
           <div className="text-center text-sm text-gray-400">
-            <p>For urgent security matters, please contact our security team directly at security@midasbuy.com.pk</p>
+            <p>For urgent security matters, please contact our security team directly at security@midazbuy.com</p>
           </div>
         </motion.div>
       </div>

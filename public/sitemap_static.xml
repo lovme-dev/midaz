@@ -11,14 +11,14 @@
 
   <!-- Homepage - Final Destination URL -->
   <url>
-    <loc>https://www.midasbuy.com.pk/</loc>
+    <loc>https://www.midazbuy.com/</loc>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
 
   <!-- Country directory hub (crawl path into all country stores) -->
   <url>
-    <loc>https://www.midasbuy.com.pk/countries</loc>
+    <loc>https://www.midazbuy.com/countries</loc>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -31,7 +31,7 @@
   
   <!-- PUBG Accounts -->
   <url>
-    <loc>https://www.midasbuy.com.pk/pubg-accounts</loc>
+    <loc>https://www.midazbuy.com/pubg-accounts</loc>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -40,7 +40,7 @@
   
   <!-- Customer Reviews Page -->
   <url>
-    <loc>https://www.midasbuy.com.pk/customer-reviews</loc>
+    <loc>https://www.midazbuy.com/customer-reviews</loc>
     <changefreq>daily</changefreq>
     <priority>0.85</priority>
   </url>
@@ -49,56 +49,56 @@
   
   <!-- Blog -->
   <url>
-    <loc>https://www.midasbuy.com.pk/blogs</loc>
+    <loc>https://www.midazbuy.com/blogs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <!-- About Us -->
   <url>
-    <loc>https://www.midasbuy.com.pk/about-midasbuy</loc>
+    <loc>https://www.midazbuy.com/about-midasbuy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <!-- Help Center -->
   <url>
-    <loc>https://www.midasbuy.com.pk/help-center</loc>
+    <loc>https://www.midazbuy.com/help-center</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <!-- FAQs -->
   <url>
-    <loc>https://www.midasbuy.com.pk/faqs</loc>
+    <loc>https://www.midazbuy.com/faqs</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   
   <!-- Contact Us -->
   <url>
-    <loc>https://www.midasbuy.com.pk/contact-us</loc>
+    <loc>https://www.midazbuy.com/contact-us</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
 
   <!-- Press -->
   <url>
-    <loc>https://www.midasbuy.com.pk/press</loc>
+    <loc>https://www.midazbuy.com/press</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <!-- Careers -->
   <url>
-    <loc>https://www.midasbuy.com.pk/careers</loc>
+    <loc>https://www.midazbuy.com/careers</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <!-- Partners -->
   <url>
-    <loc>https://www.midasbuy.com.pk/partners</loc>
+    <loc>https://www.midazbuy.com/partners</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -107,42 +107,42 @@
   
   <!-- Privacy Policy -->
   <url>
-    <loc>https://www.midasbuy.com.pk/privacy-policy</loc>
+    <loc>https://www.midazbuy.com/privacy-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <!-- Cookie Policy -->
   <url>
-    <loc>https://www.midasbuy.com.pk/cookie-policy</loc>
+    <loc>https://www.midazbuy.com/cookie-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <!-- Terms of Service -->
   <url>
-    <loc>https://www.midasbuy.com.pk/terms-of-service</loc>
+    <loc>https://www.midazbuy.com/terms-of-service</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <!-- Refund Policy -->
   <url>
-    <loc>https://www.midasbuy.com.pk/refund-policy</loc>
+    <loc>https://www.midazbuy.com/refund-policy</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   
   <!-- Security -->
   <url>
-    <loc>https://www.midasbuy.com.pk/security</loc>
+    <loc>https://www.midazbuy.com/security</loc>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
 
   <!-- Copyright Notice -->
   <url>
-    <loc>https://www.midasbuy.com.pk/copyright-notice</loc>
+    <loc>https://www.midazbuy.com/copyright-notice</loc>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

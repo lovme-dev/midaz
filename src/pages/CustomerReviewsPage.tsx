@@ -719,7 +719,7 @@ export default function CustomerReviewsPage({ onLogout }: CustomerReviewsPagePro
           "@context": "https://schema.org",
           "@type": "Product",
           "name": "Midasbuy Pakistan Gaming Currency Store",
-          "url": "https://www.midasbuy.com.pk/customer-reviews",
+          "url": "https://www.midazbuy.com/customer-reviews",
           "description": "Trusted marketplace for PUBG Mobile UC, Free Fire Diamonds, BGMI UC, Roblox Robux and Valorant Points in Pakistan.",
           "brand": { "@type": "Brand", "name": "Midasbuy Pakistan" },
           "aggregateRating": {
@@ -732,8 +732,8 @@ export default function CustomerReviewsPage({ onLogout }: CustomerReviewsPagePro
           "breadcrumb": {
             "@type": "BreadcrumbList",
             "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midasbuy.com.pk/" },
-              { "@type": "ListItem", "position": 2, "name": "Customer Reviews", "item": "https://www.midasbuy.com.pk/customer-reviews" }
+              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.midazbuy.com/" },
+              { "@type": "ListItem", "position": 2, "name": "Customer Reviews", "item": "https://www.midazbuy.com/customer-reviews" }
             ]
           }
         }}

@@ -132,7 +132,7 @@ serve(async (req: Request) => {
       product_type = "pubg_uc",
       product_name,
       product_amount,
-      return_base_url = "https://www.midasbuy.com.pk",
+      return_base_url = "https://www.midazbuy.com",
       currency,
       currency_amount,
       is_converted,

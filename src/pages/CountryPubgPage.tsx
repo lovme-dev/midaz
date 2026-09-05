@@ -29,7 +29,7 @@ const CountryPubgPage = ({ onLogout }: CountryPubgPageProps) => {
   const seoConfig = getGameSEOConfig(upperCountryCode, 'pubgm');
   const countryData = getCountryData(upperCountryCode);
   
-  const baseUrl = "https://www.midasbuy.com.pk";
+  const baseUrl = "https://www.midazbuy.com";
   const validSections = ["wow", "redeem", "shop", "events"] as const;
   const activeSection = (validSections as readonly string[]).includes(section || "")
     ? (section as typeof validSections[number])

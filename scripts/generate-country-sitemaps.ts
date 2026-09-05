@@ -4,7 +4,7 @@ import fs from "fs";
 import path from "path";
 import { COUNTRY_DATA } from "../src/utils/gameSeoConfigs";
 
-const BASE = "https://www.midasbuy.com.pk";
+const BASE = "https://www.midazbuy.com";
 const codes = Object.keys(COUNTRY_DATA).map((c) => c.toLowerCase());
 
 interface Group {
