@@ -122,26 +122,33 @@ export const useCurrencyFormat = (overrideCountry?: { code?: string; currency?: 
   });
 
   // Update when URL country code or override changes
+  const overrideCurrency = overrideCountry?.currency;
   useEffect(() => {
-    // Priority 1: Override country
-    if (overrideCountry?.currency) {
-      setCurrencyInfo({
-        code: overrideCountry.currency,
-        symbol: getCurrencySymbol(overrideCountry.currency),
-        rate: getExchangeRate(overrideCountry.currency),
+    const applyCurrency = (currency: string) => {
+      setCurrencyInfo((prev) => {
+        const next = {
+          code: currency,
+          symbol: getCurrencySymbol(currency),
+          rate: getExchangeRate(currency),
+        };
+        if (prev.code === next.code && prev.symbol === next.symbol && prev.rate === next.rate) {
+          return prev;
+        }
+        return next;
       });
+    };
+
+    // Priority 1: Override country
+    if (overrideCurrency) {
+      applyCurrency(overrideCurrency);
       return;
     }
-    
+
     // Priority 2: URL country code
     const urlCurrency = getCurrencyFromURL(urlCountryCode);
     if (urlCurrency) {
-      setCurrencyInfo({
-        code: urlCurrency,
-        symbol: getCurrencySymbol(urlCurrency),
-        rate: getExchangeRate(urlCurrency),
-      });
-      
+      applyCurrency(urlCurrency);
+
       // Also update localStorage for consistency
       const countryData = {
         code: urlCountryCode?.toLowerCase() || 'pk',
@@ -150,7 +157,7 @@ export const useCurrencyFormat = (overrideCountry?: { code?: string; currency?: 
       localStorage.setItem('selectedCountry', JSON.stringify(countryData));
       return;
     }
-  }, [urlCountryCode, overrideCountry]);
+  }, [urlCountryCode, overrideCurrency]);
 
   // Listen for manual country/currency changes
   useEffect(() => {
