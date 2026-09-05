@@ -90,9 +90,31 @@ serve(async (req) => {
         .eq("id", orderId)
         .eq("status", "cancelled");
 
-      if (error) console.error("refund_review transition failed:", error.message);
-      else console.log("order moved to refund_review:", orderId);
+      if (error) {
+        console.error("refund_review transition failed:", error.message);
+        return;
+      }
+
+      console.log("order moved to refund_review:", orderId);
+
+      try {
+        await supabase.functions.invoke("notify-admin-new-order", {
+          body: {
+            event_type: "order_refund_review",
+            order_details: {
+              order_id: order.id,
+              package_name: order.product_name || "Package",
+              price: order.price || 0,
+              player_id: order.player_id || "N/A",
+              currency_code: order.currency_code || "PKR",
+            },
+          },
+        });
+      } catch (e) {
+        console.error("refund_review push failed:", e);
+      }
     };
+
 
     if (order.status !== "pending") {
       if (order.status === "cancelled") {
