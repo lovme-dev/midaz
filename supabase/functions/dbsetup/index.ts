@@ -1,7 +1,9 @@
 import { SCHEMA_B64 } from "./schema.ts";
 import postgres from "https://deno.land/x/postgresjs@v3.4.4/mod.js";
 
-Deno.serve(async () => {
+Deno.serve(async (req) => {
+  let only: number[] | null = null;
+  try { const b = await req.json(); if (Array.isArray(b?.indices)) only = b.indices; } catch (_) {}
   const stmts: string[] = JSON.parse(
     new TextDecoder().decode(Uint8Array.from(atob(SCHEMA_B64), (c) => c.charCodeAt(0))),
   );
@@ -9,7 +11,8 @@ Deno.serve(async () => {
   const errors: { i: number; stmt: string; error: string }[] = [];
   let ok = 0;
   try {
-    for (let i = 0; i < stmts.length; i++) {
+    const idxs = only ?? stmts.map((_, i) => i);
+    for (const i of idxs) {
       try {
         await sql.unsafe(stmts[i]).simple();
         ok++;
