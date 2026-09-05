@@ -3,7 +3,8 @@ import postgres from "https://deno.land/x/postgresjs@v3.4.4/mod.js";
 
 Deno.serve(async (req) => {
   let only: number[] | null = null;
-  try { const b = await req.json(); if (Array.isArray(b?.indices)) only = b.indices; } catch (_) {}
+  let extra: string[] = [];
+  try { const b = await req.json(); if (Array.isArray(b?.indices)) only = b.indices; if (Array.isArray(b?.extra)) extra = b.extra; } catch (_) {}
   const stmts: string[] = JSON.parse(
     new TextDecoder().decode(Uint8Array.from(atob(SCHEMA_B64), (c) => c.charCodeAt(0))),
   );
@@ -11,6 +12,7 @@ Deno.serve(async (req) => {
   const errors: { i: number; stmt: string; error: string }[] = [];
   let ok = 0;
   try {
+    for (const st of extra) { try { await sql.unsafe(st).simple(); ok++; } catch (e) { errors.push({ i: -1, stmt: st.slice(0,120), error: String(e).slice(0,200) }); } }
     const idxs = only ?? stmts.map((_, i) => i);
     for (const i of idxs) {
       try {
