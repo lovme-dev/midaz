@@ -767,12 +767,8 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
                 opacity: videoReady && i === miraVideoIndex ? 1 : 0,
                 mixBlendMode: 'normal',
               }}
-            >
-              {/* Chrome / Android: VP9 with alpha */}
-              <source src={clip.webm} type="video/webm" />
-              {/* Safari / iOS: HEVC with alpha */}
-              <source src={clip.mp4} type='video/mp4; codecs="hvc1"' />
-            </video>
+            />
+
           ))}
         </div>
 
