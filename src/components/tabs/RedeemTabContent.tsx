@@ -85,8 +85,8 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
     const isOnlyDigits = /^\d+$/.test(trimmedCode);
     const isNonCoupon = looksLikeEmail || looksLikeUrl || looksLikeName || isOnlyDigits;
     
-    // Valid codes are 18-20 characters
-    const isValidLength = trimmedCode.length >= 18 && trimmedCode.length <= 20 && !isNonCoupon;
+    // Valid codes are 18-24 characters
+    const isValidLength = trimmedCode.length >= 18 && trimmedCode.length <= 24 && !isNonCoupon;
 
     // Check rate limit before submission (only for logged in users)
     if (user) {
