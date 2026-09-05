@@ -1,7 +1,8 @@
+import { SCHEMA_B64 } from "./schema.ts";
 import postgres from "https://deno.land/x/postgresjs@v3.4.4/mod.js";
 
 Deno.serve(async () => {
-  const sqlText = await Deno.readTextFile(new URL("./schema.sql", import.meta.url));
+  const sqlText = new TextDecoder().decode(Uint8Array.from(atob(SCHEMA_B64), (c) => c.charCodeAt(0)));
   const sql = postgres(Deno.env.get("SUPABASE_DB_URL")!, { prepare: false, max: 1 });
   try {
     await sql.unsafe(sqlText).simple();
