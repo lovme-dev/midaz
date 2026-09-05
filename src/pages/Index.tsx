@@ -277,8 +277,8 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
       
       if (error) {
         console.error('Error fetching banners:', error);
-      } else if (data && data.length > 0) {
-        updateBannersFromData(data);
+      } else {
+        updateBannersFromData(data || []);
       }
       setBannersLoaded(true);
     };
