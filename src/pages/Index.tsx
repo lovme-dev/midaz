@@ -369,9 +369,7 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
             .eq('page_name', bannerPageName)
             .eq('is_active', true);
           
-          if (data && data.length > 0) {
-            updateBannersFromData(data);
-          }
+          updateBannersFromData(data || []);
         }
       )
       .subscribe();
