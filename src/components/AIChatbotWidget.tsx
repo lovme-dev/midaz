@@ -26,12 +26,29 @@ interface QuickAction {
 }
 
 // Transparent idle animations, served from our own /public/videos/mira folder.
-// Safari/iOS plays the HEVC-alpha MP4, Chrome/Android plays the VP9-alpha WebM.
-const MIRA_VIDEOS = [
-  { webm: '/videos/mira/mira-1.webm', mp4: '/videos/mira/mira-1.mp4' },
-  { webm: '/videos/mira/mira-sleepy.webm', mp4: '/videos/mira/mira-sleepy.mp4' },
-  { webm: '/videos/mira/mira-wiggle.webm', mp4: '/videos/mira/mira-wiggle.mp4' },
+// Apple WebKit plays the HEVC-alpha MP4, everything else plays the VP9-alpha WebM.
+const MIRA_VIDEOS_MP4 = [
+  '/videos/mira/mira-1.mp4',
+  '/videos/mira/mira-sleepy.mp4',
+  '/videos/mira/mira-wiggle.mp4',
 ];
+const MIRA_VIDEOS_WEBM = [
+  '/videos/mira/mira-1.webm',
+  '/videos/mira/mira-sleepy.webm',
+  '/videos/mira/mira-wiggle.webm',
+];
+
+const isAppleWebkit = () => {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent;
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (/Macintosh/.test(ua) && typeof document !== 'undefined' && 'ontouchend' in document);
+  if (isIOS) return true; // every iOS browser is WebKit
+  return /Safari/.test(ua) && !/Chrome|Chromium|Android|CriOS|FxiOS|Edg|OPR/.test(ua);
+};
+
+const MIRA_VIDEOS = isAppleWebkit() ? MIRA_VIDEOS_MP4 : MIRA_VIDEOS_WEBM;
 const MIRA_MIC_ICON = 'https://pagedoo.midasbuy.com/images/613cf0aa8de4bde4a960d3d4c3805ca2-mic-icon.png';
 
 
