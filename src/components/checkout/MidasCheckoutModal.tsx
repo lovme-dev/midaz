@@ -24,7 +24,7 @@ import {
 } from '@/components/checkout/CheckoutIcons';
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { UCPackage, ucPackages, getVipCoinCount } from "@/data/ucPackages";
-import wowIcon from "@/assets/wow-uc-icon.png.asset.json";
+import wowIcon from "@/assets/wow-uc-icon.png";
 import { legacyPackages as diamondPackages, legacyPackages as robuxPackages } from "@/data/legacyGamePackages";
 
 import { toast } from "@/hooks/use-toast";
@@ -113,8 +113,8 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
     : (isPubgCar ? 'Car Skin' : (isFreeFire ? 'Diamonds' : (isRoblox ? 'Robux' : (isValorant ? 'VP' : (isHonorOfKings ? 'Tokens' : (isWow ? 'WOW' : 'UC'))))));
 
   // WOW section uses its own branding + icon (never the UC icon)
-  const brandIcon = isWow ? wowIcon.url : "/images/uc-small-icon.png";
-  const brandStackIcon = isWow ? wowIcon.url : "/images/uc-stack-icon.png";
+  const brandIcon = isWow ? wowIcon : "/images/uc-small-icon.png";
+  const brandStackIcon = isWow ? wowIcon : "/images/uc-stack-icon.png";
   const productType = isShopProduct
     ? 'pubg_shop_item'
     : (isPubgCar 
@@ -1065,7 +1065,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
               ? `${productAmount} VP` 
               : `${productAmount} ${isWow ? 'WOW' : 'UC'}`)),
         productType: productType, // Product type for game identification
-        productImage: isShopProduct ? (shopProductImage || undefined) : (isWow ? wowIcon.url : undefined),
+        productImage: isShopProduct ? (shopProductImage || undefined) : (isWow ? wowIcon : undefined),
         brandLabel: isShopProduct ? shopProductLabel : (isWow ? 'WOW' : 'UC'),
         productCode: productCodeValue,
         productAmount: productAmount, // Base+bonus amount for database storage
