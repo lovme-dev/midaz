@@ -58,7 +58,7 @@ export const useShopProducts = () => {
         .order("sort_order", { ascending: true });
 
       if (cancelled) return;
-      if (!error && data) {
+      if (!error && data && data.length) {
         const mapped = (data as unknown as ShopProductRow[]).map(mapRowToShopProduct);
         setProducts(mapped);
         setLiveShopProducts(mapped);
