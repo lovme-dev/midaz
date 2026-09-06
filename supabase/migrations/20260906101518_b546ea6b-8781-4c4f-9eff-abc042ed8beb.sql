@@ -1,0 +1,28 @@
+INSERT INTO public.shop_products (id, name, short_title, price, original_price, price_prefix, image_url, category, discount, badge, badge_color, sort_order, is_active) VALUES
+('a18-elite-pass-50','A18 ELITE PASS (LV1-50)','A18 Elite Pass',1499,1619,'From',NULL,'rp','-7.41%',NULL,NULL,1,true),
+('a18-elite-pass-100','ELITE PASS (LV1-100)','Elite Pass LV100',2999,3239,'From',NULL,'rp','-7.4%',NULL,NULL,2,true),
+('a18-elite-pass-plus','ELITE PASS PLUS (LV1-100)','Elite Pass Plus',7499,8099,'From',NULL,'rp','-7.4%',NULL,NULL,3,true),
+('first-purchase-pack','First Purchase Pack','First Purchase Pack',249,NULL,'From',NULL,'growthgift','-50%',NULL,NULL,4,true),
+('firearm-materials','Upgradable Firearm Materials Pack','Firearm Materials Pack',749,NULL,'From',NULL,'growthgift','-30%',NULL,NULL,5,true),
+('mythic-emblem','Mythic Emblem Pack','Mythic Emblem Pack',1249,NULL,'From',NULL,'growthgift','-25%',NULL,NULL,6,true),
+('prime-1month','Prime (1 Month)','Prime 1 Month',249,NULL,'From',NULL,'subscriptiongift','-10%',NULL,NULL,7,true),
+('prime-3months','Prime (3 Months)','Prime 3 Months',749,NULL,'From',NULL,'subscriptiongift','-10%',NULL,NULL,8,true),
+('prime-6months','Prime (6 Months)','Prime 6 Months',1499,NULL,'From',NULL,'subscriptiongift','-10%',NULL,NULL,9,true),
+('prime-12months','Prime (12 Months)','Prime 12 Months',2999,NULL,'From',NULL,'subscriptiongift','-10%',NULL,NULL,10,true),
+('prime-plus-1month','Prime Plus (1 Month)','Prime Plus 1 Month',2499,NULL,'From',NULL,'subscriptiongift','-15%',NULL,NULL,11,true),
+('prime-plus-3months','Prime Plus (3 Months)','Prime Plus 3 Months',7499,NULL,'From',NULL,'subscriptiongift','-15%',NULL,NULL,12,true),
+('prime-plus-6months','Prime Plus (6 Months)','Prime Plus 6 Months',14999,NULL,'From',NULL,'subscriptiongift','-15%',NULL,NULL,13,true),
+('weekly-mythic-pack','Weekly Mythic Emblem Value Pack','Weekly Mythic Pack',749,NULL,'From',NULL,'weekly-deal','-70%',NULL,NULL,14,true),
+('weekly-deal-pack-1','Weekly Deal Pack 1','Weekly Deal Pack 1',249,NULL,'From',NULL,'weekly-deal','-75%',NULL,NULL,15,true),
+('weekly-deal-pack-2','Weekly Deal Pack 2','Weekly Deal Pack 2',749,NULL,'From',NULL,'weekly-deal','-70%',NULL,NULL,16,true)
+ON CONFLICT (id) DO UPDATE SET
+  name = EXCLUDED.name,
+  short_title = EXCLUDED.short_title,
+  price = EXCLUDED.price,
+  original_price = EXCLUDED.original_price,
+  price_prefix = EXCLUDED.price_prefix,
+  category = EXCLUDED.category,
+  discount = EXCLUDED.discount,
+  sort_order = EXCLUDED.sort_order,
+  is_active = true,
+  updated_at = now();
