@@ -127,7 +127,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
             ? 'valorant_vp' 
             : (isHonorOfKings 
               ? 'honorofkings_tokens' 
-              : (isBGMI ? 'bgmi_uc' : 'pubg_uc'))))));
+              : (isBGMI ? 'bgmi_uc' : (isWow ? 'pubg_wow' : 'pubg_uc')))))));
   // Shop packs are single fixed items — never "base+bonus" UC amounts
   const getProductAmount = (pkg: UCPackage) =>
     isShopProduct ? '1' : `${pkg.baseAmount}+${pkg.bonusAmount}`;

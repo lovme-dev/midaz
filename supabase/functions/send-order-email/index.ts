@@ -81,6 +81,15 @@ const PRODUCT_CONFIG: Record<string, {
     brandGradient: 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)',
     deliveryMessage: 'Your UC will be delivered within 24 hours!',
   },
+  'wow': {
+    name: 'PUBG WOW',
+    currencyLabel: 'WOW',
+    currencyEmoji: '🪙',
+    brandColor: '#3b82f6',
+    brandGradient: 'linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%)',
+    deliveryMessage: 'Your WOW will be delivered within 24 hours!',
+    logo: 'https://www.midazbuy.com/__l5e/assets-v1/37440e10-37b9-4659-8285-70958c0dce1c/wow-uc-small.png',
+  },
   'pubg_car': {
     name: 'PUBG Car Skin',
     currencyLabel: 'Car Skin',
@@ -201,6 +210,7 @@ function detectProductType(orderDetails: OrderEmailRequest["orderDetails"]): str
   if (productType.includes('free_fire') || productType.includes('freefire')) return 'free_fire';
   if (productType.includes('pubg_car') || productType.includes('pubgcar')) return 'pubg_car';
   if (productType.includes('pubg_shop') || productType.includes('shop_item') || productType.includes('royal_pass') || productType.includes('elite_pass') || productType.includes('prime')) return 'pubg_shop';
+  if (productType.includes('wow')) return 'wow';
   if (productType.includes('pubg') || productType === 'uc') return 'pubg';
   if (productType.includes('bgmi')) return 'bgmi';
   if (productType.includes('valorant')) return 'valorant';
@@ -290,6 +300,7 @@ const getConfirmationEmailHtml = (
   <div style="max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, #0f1a2e 0%, #1a2744 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
     <!-- Header -->
     <div style="background: ${config.brandGradient}; padding: 40px 30px; text-align: center;">
+      ${config.logo ? `<img src="${config.logo}" alt="${config.name}" width="72" height="72" style="display: block; margin: 0 auto 14px auto; max-width: 72px; height: auto;" />` : ''}
       <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">${t.confirmTitle}</h1>
       <p style="color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 16px;">${t.confirmSubtitle}, ${userName}!</p>
       <p style="color: rgba(255,255,255,0.7); margin-top: 5px; font-size: 14px;">${config.name}</p>
@@ -401,6 +412,7 @@ const getRefundEmailHtml = (
   <div style="max-width: 600px; margin: 0 auto; background: linear-gradient(135deg, #0f1a2e 0%, #1a2744 100%); border-radius: 16px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.5);">
     <!-- Header -->
     <div style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); padding: 40px 30px; text-align: center;">
+      ${config.logo ? `<img src="${config.logo}" alt="${config.name}" width="72" height="72" style="display: block; margin: 0 auto 14px auto; max-width: 72px; height: auto;" />` : ''}
       <h1 style="color: white; margin: 0; font-size: 28px; font-weight: bold;">${t.refundTitle}</h1>
       <p style="color: rgba(255,255,255,0.9); margin-top: 10px; font-size: 16px;">${t.refundSubtitle}</p>
       <p style="color: rgba(255,255,255,0.7); margin-top: 5px; font-size: 14px;">${config.name}</p>
