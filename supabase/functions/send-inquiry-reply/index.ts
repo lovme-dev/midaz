@@ -95,7 +95,7 @@ const handler = async (req: Request): Promise<Response> => {
 `;
 
     const emailResponse = await resend.emails.send({
-      from: "Midasbuy Support <noreply@midazbuy.com>",
+      from: "Midasbuy Support <noreply@midasbuy.com.pk>",
       reply_to: "help@midazbuy.com",
       to: [customerEmail],
       subject: subject,

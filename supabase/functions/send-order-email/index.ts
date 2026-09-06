@@ -592,7 +592,7 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     const emailResponse = await resend.emails.send({
-      from: "Midasbuy <noreply@midazbuy.com>",
+      from: "Midasbuy <noreply@midasbuy.com.pk>",
       replyTo: "help@midazbuy.com",
       to: [userEmail],
       subject,

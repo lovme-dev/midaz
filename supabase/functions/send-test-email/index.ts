@@ -27,7 +27,7 @@ serve(async (req) => {
       </div></body></html>`;
 
     const { data, error } = await resend.emails.send({
-      from: "Midasbuy <noreply@midazbuy.com>",
+      from: "Midasbuy <noreply@midasbuy.com.pk>",
       reply_to: "help@midazbuy.com",
       to: [to],
       subject: subject || "Midasbuy Test Email",

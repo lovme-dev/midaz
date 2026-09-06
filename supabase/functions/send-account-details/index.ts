@@ -149,7 +149,7 @@ serve(async (req) => {
     `;
 
     const emailResponse = await resend.emails.send({
-      from: "MidasBuy <no-reply@midazbuy.com>",
+      from: "MidasBuy <noreply@midasbuy.com.pk>",
       to: [buyer_email],
       subject: "Your Purchased PUBG Account Details",
       html: emailContent,
