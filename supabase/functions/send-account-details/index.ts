@@ -12,7 +12,7 @@ interface AccountDetailsRequest {
   order_id: string;
 }
 
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("RESEND_API"));
 
 serve(async (req) => {
   // Handle CORS preflight requests
