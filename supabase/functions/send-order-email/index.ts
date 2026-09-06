@@ -201,6 +201,7 @@ function detectProductType(orderDetails: OrderEmailRequest["orderDetails"]): str
   if (productType.includes('free_fire') || productType.includes('freefire')) return 'free_fire';
   if (productType.includes('pubg_car') || productType.includes('pubgcar')) return 'pubg_car';
   if (productType.includes('pubg_shop') || productType.includes('shop_item') || productType.includes('royal_pass') || productType.includes('elite_pass') || productType.includes('prime')) return 'pubg_shop';
+  if (productType.includes('wow')) return 'wow';
   if (productType.includes('pubg') || productType === 'uc') return 'pubg';
   if (productType.includes('bgmi')) return 'bgmi';
   if (productType.includes('valorant')) return 'valorant';
