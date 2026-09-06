@@ -2,7 +2,7 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 import { requireAdmin } from "../_shared/adminAuth.ts";
 
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("RESEND_API"));
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -27,7 +27,7 @@ serve(async (req) => {
       </div></body></html>`;
 
     const { data, error } = await resend.emails.send({
-      from: "Midasbuy <noreply@midazbuy.com>",
+      from: "Midasbuy <noreply@midasbuy.com.pk>",
       reply_to: "help@midazbuy.com",
       to: [to],
       subject: subject || "Midasbuy Test Email",

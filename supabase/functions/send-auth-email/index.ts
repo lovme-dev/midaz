@@ -1,7 +1,7 @@
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { Resend } from "npm:resend@2.0.0";
 
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("RESEND_API"));
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -193,7 +193,7 @@ const handler = async (req: Request): Promise<Response> => {
     const html = getEmailWrapper(content);
 
     const emailResponse = await resend.emails.send({
-      from: "Midasbuy <midassbuy@outlook.com>",
+      from: "Midasbuy <noreply@midasbuy.com.pk>",
       to: [to],
       subject,
       html,

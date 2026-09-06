@@ -12,7 +12,7 @@ interface AccountDetailsRequest {
   order_id: string;
 }
 
-const resend = new Resend(Deno.env.get("RESEND_API_KEY"));
+const resend = new Resend(Deno.env.get("RESEND_API_KEY") ?? Deno.env.get("RESEND_API"));
 
 serve(async (req) => {
   // Handle CORS preflight requests
@@ -149,7 +149,7 @@ serve(async (req) => {
     `;
 
     const emailResponse = await resend.emails.send({
-      from: "MidasBuy <no-reply@midazbuy.com>",
+      from: "MidasBuy <noreply@midasbuy.com.pk>",
       to: [buyer_email],
       subject: "Your Purchased PUBG Account Details",
       html: emailContent,
