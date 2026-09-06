@@ -240,6 +240,10 @@ serve(async (req) => {
     const userOriginalAmount = body.originalAmount || body.amount;
     const userOriginalCurrency = body.originalCurrency || currency;
 
+    // `orders.package_id` is a uuid FK; catalogue ids like "3350uc" are not uuids.
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const packageIdForDb = body.packageId && uuidPattern.test(body.packageId) ? body.packageId : null;
+
     const { data: orderData, error: orderError } = await supabase
       .from("orders")
       .insert({
@@ -247,6 +251,7 @@ serve(async (req) => {
         transaction_id: body.orderId,
         payment_method: "xpay_card",
         status: "pending",
+        amount: Math.round(amountInPKR),     // NOT NULL integer column
         price: userOriginalAmount,           // Original user amount (e.g., 50 RUB)
         currency_code: userOriginalCurrency, // Original user currency (e.g., "RUB")
         pkr_amount: amountInPKR,             // Actual PKR charged
@@ -254,9 +259,10 @@ serve(async (req) => {
         product_name: body.productName,
         product_type: body.productType,
         product_amount: body.productAmount,  // Base+bonus format (e.g., "10+5")
-        product_code: body.productCode ?? null,
+        product_code: body.productCode ?? body.packageId ?? null,
         player_id: body.playerId,
-        package_id: body.packageId,
+        package_id: packageIdForDb,
+
         customer_email: body.customerEmail,
         customer_name: body.customerName || null,
         username: body.customerName || null,

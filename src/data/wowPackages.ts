@@ -1,4 +1,4 @@
-import wowStack from "@/assets/wow-uc-stack.png.asset.json";
+import wowStack from "@/assets/wow-uc-stack.png";
 import { UCPackage } from "./ucPackages";
 
 // WOW section packages — INDEPENDENT from the UC page packages.
@@ -12,7 +12,7 @@ export const wowPackages: UCPackage[] = [
     price: 3420,
     originalPrice: 3800,
     bonusPercent: "83%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "6720uc",
@@ -22,7 +22,7 @@ export const wowPackages: UCPackage[] = [
     price: 7980,
     originalPrice: 9068,
     bonusPercent: "69%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "10904uc",
@@ -32,7 +32,7 @@ export const wowPackages: UCPackage[] = [
     price: 11732,
     originalPrice: 13642,
     bonusPercent: "64%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "14668uc",
@@ -42,7 +42,7 @@ export const wowPackages: UCPackage[] = [
     price: 15390,
     originalPrice: 18321,
     bonusPercent: "47%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "18341uc",
@@ -52,7 +52,7 @@ export const wowPackages: UCPackage[] = [
     price: 17812,
     originalPrice: 21722,
     bonusPercent: "42%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "22014uc",
@@ -62,7 +62,7 @@ export const wowPackages: UCPackage[] = [
     price: 20995,
     originalPrice: 26244,
     bonusPercent: "38%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "25687uc",
@@ -72,7 +72,7 @@ export const wowPackages: UCPackage[] = [
     price: 24462,
     originalPrice: 31362,
     bonusPercent: "36%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "29360uc",
@@ -82,7 +82,7 @@ export const wowPackages: UCPackage[] = [
     price: 27312,
     originalPrice: 35470,
     bonusPercent: "34%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "33033uc",
@@ -92,7 +92,7 @@ export const wowPackages: UCPackage[] = [
     price: 31208,
     originalPrice: 41611,
     bonusPercent: "33%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "36706uc",
@@ -102,7 +102,7 @@ export const wowPackages: UCPackage[] = [
     price: 34105,
     originalPrice: 46088,
     bonusPercent: "32%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "40379uc",
@@ -112,7 +112,7 @@ export const wowPackages: UCPackage[] = [
     price: 37762,
     originalPrice: 52447,
     bonusPercent: "31%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "44052uc",
@@ -122,7 +122,7 @@ export const wowPackages: UCPackage[] = [
     price: 41325,
     originalPrice: 58204,
     bonusPercent: "30%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "47725uc",
@@ -132,7 +132,7 @@ export const wowPackages: UCPackage[] = [
     price: 44888,
     originalPrice: 64126,
     bonusPercent: "29%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "51398uc",
@@ -142,7 +142,7 @@ export const wowPackages: UCPackage[] = [
     price: 48450,
     originalPrice: 70217,
     bonusPercent: "29%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "55071uc",
@@ -152,7 +152,7 @@ export const wowPackages: UCPackage[] = [
     price: 52012,
     originalPrice: 76488,
     bonusPercent: "29%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "58744uc",
@@ -162,7 +162,7 @@ export const wowPackages: UCPackage[] = [
     price: 55575,
     originalPrice: 82948,
     bonusPercent: "28%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "62417uc",
@@ -172,7 +172,7 @@ export const wowPackages: UCPackage[] = [
     price: 59138,
     originalPrice: 89603,
     bonusPercent: "28%",
-    image: wowStack.url
+    image: wowStack
   },
   {
     id: "66090uc",
@@ -182,7 +182,7 @@ export const wowPackages: UCPackage[] = [
     price: 62700,
     originalPrice: 96462,
     bonusPercent: "28%",
-    image: wowStack.url
+    image: wowStack
   }
 ];
 

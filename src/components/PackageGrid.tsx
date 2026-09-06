@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import OptimizedImage from "./OptimizedImage";
 import MidasCheckoutModal from "./checkout/MidasCheckoutModal";
 import { UCPackage } from "@/data/ucPackages";
-import wowIcon from "@/assets/wow-uc-icon.png.asset.json";
+import wowIcon from "@/assets/wow-uc-icon.png";
 
 interface Package {
   id: string;
@@ -199,7 +199,7 @@ const PackageGrid = ({ packages, selectedCountry, linkQuery, variant = "uc" }: P
                   <div className="flex items-center justify-center mb-2 sm:mb-3">
                     <div className="uc-icon mr-1.5 sm:mr-2">
                       <img
-                        src={isWow ? wowIcon.url : "/images/uc-icon.png"}
+                        src={isWow ? wowIcon : "/images/uc-icon.png"}
                         alt="UC"
                         className="w-5 h-5 sm:w-7 sm:h-7"
                         width="28"
