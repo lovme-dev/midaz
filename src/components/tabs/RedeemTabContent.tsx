@@ -26,6 +26,10 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRateLimited, setIsRateLimited] = useState(false);
   const [rateLimitEndTime, setRateLimitEndTime] = useState<Date | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const { countryCode } = useParams<{ countryCode?: string }>();
+  const faqs = getTranslatedContent(countryCode || "us").faqs || [];
+
 
   // About section headline (some locales split into 3 parts)
   const paySafeLine1 = t('redeemTab.paySafeLine1', 'PAY SAFE, FAST AND');
