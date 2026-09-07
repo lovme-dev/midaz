@@ -99,6 +99,8 @@ const EventsTabContent = () => {
   const { toast } = useToast();
   const [playingVideo, setPlayingVideo] = useState<string | null>(null);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const [showAllVideos, setShowAllVideos] = useState(false);
+  const visibleVideos = showAllVideos ? allVideosData : allVideosData.slice(0, 10);
 
   const content = getTranslatedContent(countryCode || "us");
   const faqs = content.faqs || [];
@@ -123,23 +125,23 @@ const EventsTabContent = () => {
         <h2 className="text-lg md:text-2xl font-bold text-white tracking-wide mb-4">
           {t("latestNews", "LATEST NEWS").toUpperCase()}
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 gap-3 md:gap-5">
           {latestNews.map((item) => (
             <article
               key={item.id}
               className="bg-[#1a2138]/70 rounded-xl overflow-hidden hover:bg-[#1f2743] transition-colors"
             >
-              <div className="relative aspect-[16/7]">
+              <div className="relative aspect-[16/9]">
                 <img src={item.image} alt={item.title} loading="lazy" className="w-full h-full object-cover" />
                 {item.endsAt && (
-                  <span className="absolute top-2 left-2 bg-[#0099FF] text-white text-[11px] md:text-xs font-medium px-2.5 py-1 rounded-md">
+                  <span className="absolute top-1.5 left-1.5 bg-[#0099FF] text-white text-[10px] md:text-xs font-medium px-1.5 py-0.5 rounded-md">
                     {t("eventsTab.endsIn", "Ends in")} {item.endsAt}
                   </span>
                 )}
               </div>
-              <div className="p-4">
-                <h3 className="text-white text-sm md:text-base font-medium line-clamp-2 mb-3">{item.title}</h3>
-                <p className="text-gray-400 text-xs">Midasbuy · {item.date}</p>
+              <div className="p-2.5 md:p-3">
+                <h3 className="text-white text-xs md:text-sm font-medium line-clamp-2 mb-1.5">{item.title}</h3>
+                <p className="text-gray-400 text-[10px] md:text-xs">Midasbuy · {item.date}</p>
               </div>
             </article>
           ))}
@@ -152,10 +154,20 @@ const EventsTabContent = () => {
           {t("eventsTab.videoTutorials", "VIDEO TUTORIALS")}
         </h2>
         <div className={`grid ${videoCols} gap-3 md:gap-5`}>
-          {allVideosData.map((video) => (
+          {visibleVideos.map((video) => (
             <VideoCard key={video.id} video={video} onPlay={handlePlayVideo} />
           ))}
         </div>
+        {!showAllVideos && allVideosData.length > 10 && (
+          <div className="flex justify-center mt-5">
+            <button
+              onClick={() => setShowAllVideos(true)}
+              className="px-6 py-2 rounded-full border border-white/20 text-white text-xs md:text-sm font-medium hover:bg-white/10 transition-colors"
+            >
+              {t("eventsTab.more", "More")}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* GUIDES */}
