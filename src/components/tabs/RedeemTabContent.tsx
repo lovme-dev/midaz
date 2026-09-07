@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
-import { User } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
+import { getTranslatedContent } from "@/data/descriptionFaqsTranslations";
 const midasbuyLogo = "/lovable-uploads/b032faed-8af8-43c2-90b8-b20597ef2781.png";
 import gamesPagesBackground from "@/assets/games-pages-bg.png";
 import vipRedeemLogo from "@/assets/vip-redeem-logo.png";
 import PromotionCarouselBanner from "@/components/PromotionCarouselBanner";
+
 interface RedeemTabContentProps {
   gameBrand?: string;
   onOpenPlayerIdModal?: () => void;
@@ -23,6 +26,10 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isRateLimited, setIsRateLimited] = useState(false);
   const [rateLimitEndTime, setRateLimitEndTime] = useState<Date | null>(null);
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
+  const { countryCode } = useParams<{ countryCode?: string }>();
+  const faqs = getTranslatedContent(countryCode || "us").faqs || [];
+
 
   // About section headline (some locales split into 3 parts)
   const paySafeLine1 = t('redeemTab.paySafeLine1', 'PAY SAFE, FAST AND');
@@ -210,31 +217,45 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
         >
           <div className="flex flex-col md:flex-row md:gap-16 lg:gap-24">
         {/* Left side - Steps - compact layout matching reference */}
-            <div className="flex-1 space-y-5 md:space-y-0">
+            <div className="flex-1 space-y-10 md:space-y-0">
               {/* Step 1: Sign In & Enter Player ID */}
               <div className="relative">
                 {/* Title row with number */}
-                <div className="flex items-center gap-2 mb-2">
-                  {/* Step number - glass blur background, no blue border */}
-                  <span className="w-6 h-6 md:w-7 md:h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded text-xs flex-shrink-0">
+
+                <div className="flex items-center gap-3 mb-4 md:gap-2 md:mb-2">
+                  <span className="w-7 h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded-md text-base md:text-xs flex-shrink-0">
                     1
                   </span>
-                  <h3 className="text-white font-semibold text-xs md:text-sm tracking-wide">
-                    {t('redeemTab.signInEnterPlayerId', 'ENTER PLAYER ID')}
+                  <h3 className="text-white font-semibold text-base md:text-sm tracking-wide">
+                    {savedPlayerId
+                      ? t('redeemTab.signInEnterPlayerId', 'ENTER PLAYER ID')
+                      : t('redeemTab.signInEnterPlayerIdFull', 'SIGN IN & ENTER PLAYER ID')}
                   </h3>
                 </div>
-                
+
                 {/* Button - full width, extends under number 1 */}
                 {savedPlayerId ? (
                   <button
                     onClick={onOpenPlayerIdModal}
-                    className="w-full py-2.5 backdrop-blur-md bg-white/5 text-white font-normal text-xs rounded flex items-center justify-center gap-2 hover:bg-white/10 transition-all cursor-pointer"
+                    className="w-full min-h-[68px] px-4 py-3 backdrop-blur-md bg-white/5 text-white rounded-lg flex items-center justify-between gap-4 hover:bg-white/10 transition-all cursor-pointer md:min-h-0 md:py-2.5 md:rounded md:justify-center md:gap-2"
                   >
-                    <User className="w-3.5 h-3.5 text-blue-400" />
-                    <span className="text-gray-300 text-xs">{savedUsername || t('redeemTab.player', 'Player')}</span>
-                    <span className="text-gray-500">|</span>
-                    <span className="font-mono text-blue-300 text-xs">{savedPlayerId}</span>
+                    <span className="min-w-0 text-left md:flex md:items-center md:gap-2">
+                      <span className="block truncate text-base text-white md:text-xs md:text-gray-300">
+                        {savedUsername || t('redeemTab.player', 'Player')}
+                      </span>
+                      <span className="hidden text-gray-500 md:inline">|</span>
+                      <span className="mt-1 block truncate text-sm text-gray-400 md:mt-0 md:font-mono md:text-xs md:text-blue-300">
+                        Player ID:{savedPlayerId}
+                      </span>
+                    </span>
+                    <svg className="w-5 h-5 flex-shrink-0 text-white md:w-3.5 md:h-3.5 md:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 7H6" />
+                      <path d="M9 4L6 7L9 10" />
+                      <path d="M6 17H18" />
+                      <path d="M15 14L18 17L15 20" />
+                    </svg>
                   </button>
+
                 ) : user ? (
                   <button
                     onClick={onOpenPlayerIdModal}
@@ -261,26 +282,25 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
               {/* Step 2: Enter Redeem Code */}
               <div className="relative">
                 {/* Title row with number */}
-                <div className="flex items-center gap-2 mb-2">
-                  {/* Step number - glass blur background, no blue border */}
-                  <span className="w-6 h-6 md:w-7 md:h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded text-xs flex-shrink-0">
+                <div className="flex items-center gap-3 mb-5 md:gap-2 md:mb-2">
+                  <span className="w-7 h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded-md text-base md:text-xs flex-shrink-0">
                     2
                   </span>
-                  <h3 className="text-gray-400 font-semibold text-xs md:text-sm tracking-wide">
+                  <h3 className="text-white font-semibold text-base md:text-sm tracking-wide">
                     {t('redeemTab.enterRedeemCode', 'ENTER REDEEM CODE')}
                   </h3>
                 </div>
-                
-                {/* VIP Banner + Input combined section - lighter silver, ultra thin */}
-                <div className="relative rounded-md" style={{ background: 'linear-gradient(180deg, #7d868f 0%, #6e777f 100%)' }}>
-                  {/* Clip the banner+input, but keep the VIP icon visible outside */}
-                  <div className="overflow-hidden rounded-md">
-                    <div className="flex items-center h-5 pl-8 pr-2">
-                      <span className="text-white text-[9px] font-medium">
-                        {t('redeemTab.extraUcText', 'Redeem can get extra 3~7% UC')}
-                      </span>
-                    </div>
-                    {/* Input - connected to VIP banner */}
+
+                {/* VIP Banner + Input combined section */}
+                <div className="relative rounded-lg" style={{ background: 'linear-gradient(180deg, #9ba3b3 0%, #737c8d 100%)' }}>
+                  <div className="flex items-center h-8 pl-11 pr-3 rounded-t-lg md:h-5 md:pl-8 md:pr-2">
+                    <span className="text-white text-base md:text-[9px] font-medium">
+                      {t('redeemTab.extraUcText', 'Redeem can get extra 3~7% UC')}
+                    </span>
+                  </div>
+
+                  {/* Input - ONLY this wrapper gets red border on error */}
+                  <div className={`transition-colors rounded-b-lg ${errorMessage ? 'border-l border-r border-b border-red-500/70' : 'border-0'}`}>
                     <input
                       type="text"
                       value={redeemCode}
@@ -293,7 +313,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                       }}
                       maxLength={24}
                       placeholder={t('redeemTab.pleaseEnterRedeemCode', 'Please enter a redeem code')}
-                      className="w-full px-3 py-2 bg-[#1a2235] text-white text-xs placeholder-gray-500 focus:outline-none border-t border-gray-600/30"
+                      className="w-full h-11 px-4 bg-[#1a2235] text-white text-[15px] placeholder-gray-500 focus:outline-none rounded-b-lg md:h-auto md:px-3 md:py-2 md:text-xs"
                     />
                   </div>
 
@@ -301,7 +321,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <img
                     src={vipRedeemLogo}
                     alt="VIP"
-                    className="absolute left-0 top-0 w-9 h-9 object-contain -translate-y-1/4 -translate-x-[22%]"
+                    className="absolute left-0 top-0 z-10 w-14 h-14 object-contain -translate-y-[28%] -translate-x-[18%] md:w-9 md:h-9 md:-translate-y-1/4 md:-translate-x-[22%]"
                   />
                 </div>
                 
@@ -310,7 +330,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-yellow-500 text-[10px] mt-2 mb-1"
+                    className="text-yellow-500 text-sm mt-2.5 mb-2 md:text-[10px] md:mt-2 md:mb-1"
                   >
                     ⏳ Please 10 minute wait karein
                   </motion.p>
@@ -321,7 +341,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-red-400 text-[10px] mt-2 mb-1"
+                    className="text-red-400 text-sm mt-2.5 mb-2 md:text-[10px] md:mt-2 md:mb-1"
                   >
                     {errorMessage}
                   </motion.p>
@@ -332,7 +352,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-green-400 text-[10px] mt-2 mb-1"
+                    className="text-green-400 text-sm mt-2.5 mb-2 md:text-[10px] md:mt-2 md:mb-1"
                   >
                     {successMessage}
                   </motion.p>
@@ -342,7 +362,8 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                 <button
                   onClick={handleRedeemSubmit}
                   disabled={isSubmitting || isRateLimited}
-                  className="w-full py-2.5 mt-1 text-white font-medium text-xs rounded-md transition-all duration-300 disabled:opacity-50"
+                  className="w-full h-[52px] mt-3 text-white font-medium text-lg rounded-lg transition-all duration-300 disabled:opacity-50 md:h-auto md:py-2.5 md:mt-1 md:text-xs md:rounded-md"
+
                   style={{
                     background: 'linear-gradient(180deg, #00c6ff 0%, #0075ff 60%, #006aff 95%)'
                   }}
@@ -469,7 +490,42 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
             </div>
           </div>
         </motion.div>
+
+        {/* FAQ - same data as Events page */}
+        {faqs.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="pt-4 space-y-3"
+          >
+            <h3 className="text-white font-bold text-sm md:text-base tracking-wide">
+              {t('faqs', 'FAQ')}
+            </h3>
+            <div className="space-y-3">
+              {faqs.map((faq, index) => (
+                <div key={index} className="bg-[#1a2138]/70 rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                    className="w-full flex items-start gap-3 px-4 py-4 text-left hover:bg-white/5 transition-colors"
+                  >
+                    <span className="w-2.5 h-2.5 mt-1.5 rotate-45 bg-[#0099FF] flex-shrink-0" />
+                    <span className="text-white text-sm md:text-base flex-1">{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-gray-400 flex-shrink-0 mt-1 transition-transform ${openFaq === index ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {openFaq === index && (
+                    <p className="px-4 pb-4 pl-10 text-gray-300 text-sm leading-relaxed">{faq.answer}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
+
 
     </div>
   );
