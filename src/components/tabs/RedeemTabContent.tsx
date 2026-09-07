@@ -469,7 +469,42 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
             </div>
           </div>
         </motion.div>
+
+        {/* FAQ - same data as Events page */}
+        {faqs.length > 0 && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.4 }}
+            className="pt-4 space-y-3"
+          >
+            <h3 className="text-white font-bold text-sm md:text-base tracking-wide">
+              {t('faqs', 'FAQ')}
+            </h3>
+            <div className="space-y-3">
+              {faqs.map((faq, index) => (
+                <div key={index} className="bg-[#1a2138]/70 rounded-xl overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === index ? null : index)}
+                    className="w-full flex items-start gap-3 px-4 py-4 text-left hover:bg-white/5 transition-colors"
+                  >
+                    <span className="w-2.5 h-2.5 mt-1.5 rotate-45 bg-[#0099FF] flex-shrink-0" />
+                    <span className="text-white text-sm md:text-base flex-1">{faq.question}</span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-gray-400 flex-shrink-0 mt-1 transition-transform ${openFaq === index ? "rotate-180" : ""}`}
+                    />
+                  </button>
+                  {openFaq === index && (
+                    <p className="px-4 pb-4 pl-10 text-gray-300 text-sm leading-relaxed">{faq.answer}</p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        )}
       </div>
+
 
     </div>
   );
