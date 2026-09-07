@@ -282,26 +282,25 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
               {/* Step 2: Enter Redeem Code */}
               <div className="relative">
                 {/* Title row with number */}
-                <div className="flex items-center gap-2 mb-2">
-                  {/* Step number - glass blur background, no blue border */}
-                  <span className="w-6 h-6 md:w-7 md:h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded text-xs flex-shrink-0">
+                <div className="flex items-center gap-3 mb-5 md:gap-2 md:mb-2">
+                  <span className="w-7 h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded-md text-base md:text-xs flex-shrink-0">
                     2
                   </span>
-                  <h3 className="text-gray-400 font-semibold text-xs md:text-sm tracking-wide">
+                  <h3 className="text-white font-semibold text-base md:text-sm tracking-wide">
                     {t('redeemTab.enterRedeemCode', 'ENTER REDEEM CODE')}
                   </h3>
                 </div>
-                
-                {/* VIP Banner + Input combined section - lighter silver, ultra thin */}
-                <div className="relative rounded-md" style={{ background: 'linear-gradient(180deg, #7d868f 0%, #6e777f 100%)' }}>
-                  {/* Clip the banner+input, but keep the VIP icon visible outside */}
-                  <div className="overflow-hidden rounded-md">
-                    <div className="flex items-center h-5 pl-8 pr-2">
-                      <span className="text-white text-[9px] font-medium">
-                        {t('redeemTab.extraUcText', 'Redeem can get extra 3~7% UC')}
-                      </span>
-                    </div>
-                    {/* Input - connected to VIP banner */}
+
+                {/* VIP Banner + Input combined section */}
+                <div className="relative rounded-lg" style={{ background: 'linear-gradient(180deg, #9ba3b3 0%, #737c8d 100%)' }}>
+                  <div className="flex items-center h-8 pl-11 pr-3 rounded-t-lg md:h-5 md:pl-8 md:pr-2">
+                    <span className="text-white text-base md:text-[9px] font-medium">
+                      {t('redeemTab.extraUcText', 'Redeem can get extra 3~7% UC')}
+                    </span>
+                  </div>
+
+                  {/* Input - ONLY this wrapper gets red border on error */}
+                  <div className={`transition-colors rounded-b-lg ${errorMessage ? 'border-l border-r border-b border-red-500/70' : 'border-0'}`}>
                     <input
                       type="text"
                       value={redeemCode}
@@ -314,7 +313,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                       }}
                       maxLength={24}
                       placeholder={t('redeemTab.pleaseEnterRedeemCode', 'Please enter a redeem code')}
-                      className="w-full px-3 py-2 bg-[#1a2235] text-white text-xs placeholder-gray-500 focus:outline-none border-t border-gray-600/30"
+                      className="w-full h-11 px-4 bg-[#1a2235] text-white text-[15px] placeholder-gray-500 focus:outline-none rounded-b-lg md:h-auto md:px-3 md:py-2 md:text-xs"
                     />
                   </div>
 
@@ -322,7 +321,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <img
                     src={vipRedeemLogo}
                     alt="VIP"
-                    className="absolute left-0 top-0 w-9 h-9 object-contain -translate-y-1/4 -translate-x-[22%]"
+                    className="absolute left-0 top-0 z-10 w-14 h-14 object-contain -translate-y-[28%] -translate-x-[18%] md:w-9 md:h-9 md:-translate-y-1/4 md:-translate-x-[22%]"
                   />
                 </div>
                 
@@ -331,7 +330,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-yellow-500 text-[10px] mt-2 mb-1"
+                    className="text-yellow-500 text-sm mt-2.5 mb-2 md:text-[10px] md:mt-2 md:mb-1"
                   >
                     ⏳ Please 10 minute wait karein
                   </motion.p>
@@ -342,7 +341,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-red-400 text-[10px] mt-2 mb-1"
+                    className="text-red-400 text-sm mt-2.5 mb-2 md:text-[10px] md:mt-2 md:mb-1"
                   >
                     {errorMessage}
                   </motion.p>
@@ -353,7 +352,7 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                   <motion.p 
                     initial={{ opacity: 0, y: -5 }}
                     animate={{ opacity: 1, y: 0 }}
-                    className="text-green-400 text-[10px] mt-2 mb-1"
+                    className="text-green-400 text-sm mt-2.5 mb-2 md:text-[10px] md:mt-2 md:mb-1"
                   >
                     {successMessage}
                   </motion.p>
@@ -363,7 +362,8 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
                 <button
                   onClick={handleRedeemSubmit}
                   disabled={isSubmitting || isRateLimited}
-                  className="w-full py-2.5 mt-1 text-white font-medium text-xs rounded-md transition-all duration-300 disabled:opacity-50"
+                  className="w-full h-[52px] mt-3 text-white font-medium text-lg rounded-lg transition-all duration-300 disabled:opacity-50 md:h-auto md:py-2.5 md:mt-1 md:text-xs md:rounded-md"
+
                   style={{
                     background: 'linear-gradient(180deg, #00c6ff 0%, #0075ff 60%, #006aff 95%)'
                   }}
