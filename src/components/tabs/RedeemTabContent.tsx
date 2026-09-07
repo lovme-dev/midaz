@@ -1,13 +1,16 @@
 import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { motion } from "framer-motion";
-import { User } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useTranslation } from "react-i18next";
+import { getTranslatedContent } from "@/data/descriptionFaqsTranslations";
 const midasbuyLogo = "/lovable-uploads/b032faed-8af8-43c2-90b8-b20597ef2781.png";
 import gamesPagesBackground from "@/assets/games-pages-bg.png";
 import vipRedeemLogo from "@/assets/vip-redeem-logo.png";
 import PromotionCarouselBanner from "@/components/PromotionCarouselBanner";
+
 interface RedeemTabContentProps {
   gameBrand?: string;
   onOpenPlayerIdModal?: () => void;
