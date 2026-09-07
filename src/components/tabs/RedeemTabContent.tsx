@@ -217,12 +217,11 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
         >
           <div className="flex flex-col md:flex-row md:gap-16 lg:gap-24">
         {/* Left side - Steps - compact layout matching reference */}
-            <div className="flex-1 space-y-5 md:space-y-0">
+            <div className="flex-1 space-y-10 md:space-y-0">
               {/* Step 1: Sign In & Enter Player ID */}
               <div className="relative">
                 {/* Title row with number */}
-              <div className="relative">
-                {/* Title row with number */}
+
                 <div className="flex items-center gap-3 mb-4 md:gap-2 md:mb-2">
                   <span className="w-7 h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded-md text-base md:text-xs flex-shrink-0">
                     1
