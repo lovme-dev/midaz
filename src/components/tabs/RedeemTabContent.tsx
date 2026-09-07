@@ -221,27 +221,42 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
               {/* Step 1: Sign In & Enter Player ID */}
               <div className="relative">
                 {/* Title row with number */}
-                <div className="flex items-center gap-2 mb-2">
-                  {/* Step number - glass blur background, no blue border */}
-                  <span className="w-6 h-6 md:w-7 md:h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded text-xs flex-shrink-0">
+              <div className="relative">
+                {/* Title row with number */}
+                <div className="flex items-center gap-3 mb-4 md:gap-2 md:mb-2">
+                  <span className="w-7 h-7 flex items-center justify-center backdrop-blur-md bg-white/10 text-blue-400 font-semibold rounded-md text-base md:text-xs flex-shrink-0">
                     1
                   </span>
-                  <h3 className="text-white font-semibold text-xs md:text-sm tracking-wide">
-                    {t('redeemTab.signInEnterPlayerId', 'ENTER PLAYER ID')}
+                  <h3 className="text-white font-semibold text-base md:text-sm tracking-wide">
+                    {savedPlayerId
+                      ? t('redeemTab.signInEnterPlayerId', 'ENTER PLAYER ID')
+                      : t('redeemTab.signInEnterPlayerIdFull', 'SIGN IN & ENTER PLAYER ID')}
                   </h3>
                 </div>
-                
+
                 {/* Button - full width, extends under number 1 */}
                 {savedPlayerId ? (
                   <button
                     onClick={onOpenPlayerIdModal}
-                    className="w-full py-2.5 backdrop-blur-md bg-white/5 text-white font-normal text-xs rounded flex items-center justify-center gap-2 hover:bg-white/10 transition-all cursor-pointer"
+                    className="w-full min-h-[68px] px-4 py-3 backdrop-blur-md bg-white/5 text-white rounded-lg flex items-center justify-between gap-4 hover:bg-white/10 transition-all cursor-pointer md:min-h-0 md:py-2.5 md:rounded md:justify-center md:gap-2"
                   >
-                    <User className="w-3.5 h-3.5 text-blue-400" />
-                    <span className="text-gray-300 text-xs">{savedUsername || t('redeemTab.player', 'Player')}</span>
-                    <span className="text-gray-500">|</span>
-                    <span className="font-mono text-blue-300 text-xs">{savedPlayerId}</span>
+                    <span className="min-w-0 text-left md:flex md:items-center md:gap-2">
+                      <span className="block truncate text-base text-white md:text-xs md:text-gray-300">
+                        {savedUsername || t('redeemTab.player', 'Player')}
+                      </span>
+                      <span className="hidden text-gray-500 md:inline">|</span>
+                      <span className="mt-1 block truncate text-sm text-gray-400 md:mt-0 md:font-mono md:text-xs md:text-blue-300">
+                        Player ID:{savedPlayerId}
+                      </span>
+                    </span>
+                    <svg className="w-5 h-5 flex-shrink-0 text-white md:w-3.5 md:h-3.5 md:text-blue-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M18 7H6" />
+                      <path d="M9 4L6 7L9 10" />
+                      <path d="M6 17H18" />
+                      <path d="M15 14L18 17L15 20" />
+                    </svg>
                   </button>
+
                 ) : user ? (
                   <button
                     onClick={onOpenPlayerIdModal}
