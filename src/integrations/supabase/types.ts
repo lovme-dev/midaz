@@ -1905,6 +1905,7 @@ export type Database = {
             }
             Returns: undefined
           }
+      normalize_redeem_code: { Args: { _code: string }; Returns: string }
       reset_auth_attempts:
         | { Args: { p_user_id: string }; Returns: undefined }
         | { Args: { user_id: string }; Returns: undefined }
@@ -1915,6 +1916,8 @@ export type Database = {
         }
         Returns: Json
       }
+      show_limit: { Args: never; Returns: number }
+      show_trgm: { Args: { "": string }; Returns: string[] }
       submit_redeem_code: {
         Args: { p_player_id: string; p_redeem_code: string; p_username: string }
         Returns: Json
