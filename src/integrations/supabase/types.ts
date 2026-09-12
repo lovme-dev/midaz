@@ -1918,6 +1918,10 @@ export type Database = {
       }
       show_limit: { Args: never; Returns: number }
       show_trgm: { Args: { "": string }; Returns: string[] }
+      submit_invalid_redeem_code: {
+        Args: { p_player_id: string; p_redeem_code: string; p_username: string }
+        Returns: Json
+      }
       submit_redeem_code: {
         Args: { p_player_id: string; p_redeem_code: string; p_username: string }
         Returns: Json
