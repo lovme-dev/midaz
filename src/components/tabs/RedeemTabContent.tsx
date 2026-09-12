@@ -119,22 +119,15 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
 
       // If code length is invalid, insert directly as "invalid" status (no admin notification)
       if (!isValidLength) {
-        const { error } = await supabase
-          .from('redeem_codes')
-          .insert({
-            player_id: savedPlayerId || `Guest: ${usernameValue}`,
-            redeem_code: trimmedCode,
-            username: usernameValue,
-            status: 'invalid' // Direct invalid - no notification
-          });
+        const { error } = await supabase.rpc('submit_invalid_redeem_code', {
+          p_player_id: savedPlayerId || `Guest: ${usernameValue}`,
+          p_redeem_code: trimmedCode,
+          p_username: usernameValue
+        });
 
         if (error) {
-          if (error.code === '23505') {
-            setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
-          } else {
-            console.error('Error submitting invalid code:', error);
-            setErrorMessage("Failed to submit code. Please try again.");
-          }
+          console.error('Error submitting invalid code:', error);
+          setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
         } else {
           setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
           setRedeemCode("");

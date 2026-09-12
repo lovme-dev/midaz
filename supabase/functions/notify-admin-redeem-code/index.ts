@@ -212,12 +212,30 @@ Deno.serve(async (req) => {
     const trimmedCode = redeem_code.trim();
     const { data: existingCodes, error: existingError } = await supabase
       .from('redeem_codes')
-      .select('id, created_at')
+      .select('id, created_at, status')
       .eq('redeem_code', trimmedCode)
       .order('created_at', { ascending: true });
 
     if (existingError) {
       console.error('[NotifyAdminRedeemCode] Error checking existing codes:', existingError);
+    }
+
+    // Code was not stored (spam/near-duplicate variant) - never notify
+    if (!existingCodes || existingCodes.length === 0) {
+      console.log('[NotifyAdminRedeemCode] Code not stored (spam/duplicate), skipping notification');
+      return new Response(JSON.stringify({ success: true, sent: 0, message: 'Code not stored', duplicate: true }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Only notify for codes awaiting review
+    if (existingCodes[0].status !== 'pending') {
+      console.log('[NotifyAdminRedeemCode] Code is not pending, skipping notification');
+      return new Response(JSON.stringify({ success: true, sent: 0, message: 'Not pending' }), {
+        status: 200,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     // If more than one record exists for this code, it's a duplicate - skip notification
