@@ -212,7 +212,7 @@ Deno.serve(async (req) => {
     const trimmedCode = redeem_code.trim();
     const { data: existingCodes, error: existingError } = await supabase
       .from('redeem_codes')
-      .select('id, created_at')
+      .select('id, created_at, status')
       .eq('redeem_code', trimmedCode)
       .order('created_at', { ascending: true });
 
