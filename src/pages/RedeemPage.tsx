@@ -122,24 +122,16 @@ const RedeemPage = ({ onLogout }: RedeemPageProps) => {
       
       // If code length is invalid, insert directly as "invalid" status (no admin notification)
       if (!isValidLength) {
-        // Insert with invalid status directly
-        const { error } = await supabase
-          .from('redeem_codes')
-          .insert({
-            player_id: `Coupon: ${userIdentifier}`,
-            redeem_code: trimmedCode,
-            username: user?.email || user?.user_metadata?.full_name || 'Guest',
-            status: 'invalid' // Direct invalid - no notification
-          });
+        // Store as invalid (server dedupes exact + near-duplicate spam variants) - no notification
+        const { error } = await supabase.rpc('submit_invalid_redeem_code', {
+          p_player_id: `Coupon: ${userIdentifier}`,
+          p_redeem_code: trimmedCode,
+          p_username: user?.email || user?.user_metadata?.full_name || 'Guest'
+        });
 
         if (error) {
-          // Check if duplicate
-          if (error.code === '23505') {
-            setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
-          } else {
-            console.error('Error submitting invalid code:', error);
-            setFeedbackMessage("Failed to submit code. Please try again.");
-          }
+          console.error('Error submitting invalid code:', error);
+          setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
         } else {
           setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
           setCodeNumber("");
