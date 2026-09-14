@@ -4,7 +4,7 @@
 
 import { COUNTRY_DATA } from "./gameSeoConfigs";
 import { convertCurrency } from "./exchangeRates";
-import { ucPackages } from "../data/ucPackages";
+import { ucPackages } from "../data/ucPackagesData";
 
 export const UC_PRICE_BASE_PATH = "/pubg-uc-price-in-";
 export const UC_PRICE_SITE_URL = "https://www.midazbuy.com";
