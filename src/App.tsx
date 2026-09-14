@@ -46,6 +46,7 @@ const PubgAccountCheckoutPage = lazy(() => import("./pages/PubgAccountCheckoutPa
 const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 const ContactUsPage = lazy(() => import("./pages/ContactUsPage"));
 const FAQsPage = lazy(() => import("./pages/FAQsPage"));
+const PubgUcPricePakistanPage = lazy(() => import("./pages/PubgUcPricePakistanPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
 const PressPage = lazy(() => import("./pages/PressPage"));
 const PartnersPage = lazy(() => import("./pages/PartnersPage"));
@@ -178,6 +179,7 @@ function AppRoutes() {
       <Route path="/purchase-history" element={<PurchaseHistoryPage onLogout={logout} />} />
       <Route path="/pubg-accounts" element={<PubgAccountsPage />} />
       <Route path="/countries" element={<CountriesDirectoryPage />} />
+      <Route path="/pubg-uc-price-in-pakistan" element={<PubgUcPricePakistanPage onLogout={logout} />} />
 
       <Route path="/pubg-accounts/checkout/:id" element={<PubgAccountCheckoutPage onLogout={logout} />} />
       <Route path="/gaming-shop" element={<Navigate to="/" replace />} />
