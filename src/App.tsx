@@ -182,6 +182,8 @@ function AppRoutes() {
       <Route path="/pubg-accounts" element={<PubgAccountsPage />} />
       <Route path="/countries" element={<CountriesDirectoryPage />} />
       <Route path="/pubg-uc-price-in-pakistan" element={<PubgUcPricePakistanPage onLogout={logout} />} />
+      <Route path="/pubg-uc-prices" element={<UcPricesHubPage onLogout={logout} />} />
+      <Route path="/pubg-uc-price-in-:countrySlug" element={<UcPriceCountryPage onLogout={logout} />} />
 
       <Route path="/pubg-accounts/checkout/:id" element={<PubgAccountCheckoutPage onLogout={logout} />} />
       <Route path="/gaming-shop" element={<Navigate to="/" replace />} />
