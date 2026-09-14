@@ -1084,10 +1084,7 @@ export type Database = {
           discount: number | null
           id: string
           is_active: boolean | null
-          login_email: string | null
-          login_password: string | null
           price: number
-          recovery_info: string | null
           status: string
           thumbnail_url: string | null
           title: string
@@ -1101,10 +1098,7 @@ export type Database = {
           discount?: number | null
           id?: string
           is_active?: boolean | null
-          login_email?: string | null
-          login_password?: string | null
           price: number
-          recovery_info?: string | null
           status?: string
           thumbnail_url?: string | null
           title: string
@@ -1118,10 +1112,7 @@ export type Database = {
           discount?: number | null
           id?: string
           is_active?: boolean | null
-          login_email?: string | null
-          login_password?: string | null
           price?: number
-          recovery_info?: string | null
           status?: string
           thumbnail_url?: string | null
           title?: string
