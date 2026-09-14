@@ -47,3 +47,31 @@ ${urls}
 }
 
 console.log(`🌍 Total country URLs in sitemaps: ${total}`);
+
+// ---- Worldwide "PUBG UC price in {country}" long-tail pages ----
+import { UC_PRICE_COUNTRIES } from "../src/utils/ucPriceSeo";
+
+const ucUrls = [
+  `  <url>
+    <loc>${BASE}/pubg-uc-prices</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>`,
+  ...UC_PRICE_COUNTRIES.map(
+    (c) => `  <url>
+    <loc>${BASE}${c.path}</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>`,
+  ),
+].join("\n");
+
+fs.writeFileSync(
+  path.resolve("public", "sitemap_uc_price.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${ucUrls}
+</urlset>`,
+  "utf8",
+);
+console.log(`✅ sitemap_uc_price.xml: ${UC_PRICE_COUNTRIES.length + 1} URLs`);
