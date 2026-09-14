@@ -43,9 +43,31 @@ class ErrorBoundary extends Component<Props, State> {
                           error.message.includes('Failed to fetch');
 
     if (isModuleError) {
-      console.log('Module loading error detected - likely cache issue');
+      // A stale cached index.html pointing at old chunk hashes. Recover silently:
+      // drop the service worker + caches and reload once, instead of showing a
+      // "Page Update Required" screen the visitor has to dismiss every deploy.
+      this.recoverFromStaleCache();
     }
   }
+
+  recoverFromStaleCache = async () => {
+    const KEY = 'sw-stale-reload';
+    try {
+      if (sessionStorage.getItem(KEY)) return; // only auto-recover once per session
+      sessionStorage.setItem(KEY, '1');
+      if ('serviceWorker' in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((r) => r.unregister()));
+      }
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map((k) => caches.delete(k)));
+      }
+    } catch (e) {
+      console.error('Cache recovery failed:', e);
+    }
+    window.location.reload();
+  };
 
   handleRefresh = () => {
     // Force a hard reload
