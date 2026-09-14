@@ -47,6 +47,8 @@ const HelpCenterPage = lazy(() => import("./pages/HelpCenterPage"));
 const ContactUsPage = lazy(() => import("./pages/ContactUsPage"));
 const FAQsPage = lazy(() => import("./pages/FAQsPage"));
 const PubgUcPricePakistanPage = lazy(() => import("./pages/PubgUcPricePakistanPage"));
+const UcPriceCountryPage = lazy(() => import("./pages/UcPriceCountryPage"));
+const UcPricesHubPage = lazy(() => import("./pages/UcPricesHubPage"));
 const CareersPage = lazy(() => import("./pages/CareersPage"));
 const PressPage = lazy(() => import("./pages/PressPage"));
 const PartnersPage = lazy(() => import("./pages/PartnersPage"));
