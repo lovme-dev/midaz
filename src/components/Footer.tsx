@@ -173,6 +173,7 @@ const Footer = ({ showWhyTopUp = false, countryFAQSlot }: FooterProps) => {
             <h3 className="text-white font-bold mb-4">{t('support', 'Support')}</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link to="/help-center" className="hover:text-white transition-colors">{t('helpCenter', 'Help Center')}</Link></li>
+              <li><Link to="/pubg-uc-price-in-pakistan" className="hover:text-white transition-colors">PUBG UC Price in Pakistan</Link></li>
               <li><Link to="/contact-us" className="hover:text-white transition-colors">{t('contactUs', 'Contact Us')}</Link></li>
               <li><Link to="/faqs" className="hover:text-white transition-colors">{t('faqs', 'FAQs')}</Link></li>
               <li><Link to="/payment-issues" className="hover:text-white transition-colors">{t('paymentIssues', 'Payment Issues')}</Link></li>
