@@ -66,8 +66,6 @@ Allow: /copyright-notice
 
 # Sitemaps
 Sitemap: https://www.midazbuy.com/sitemap.xml
-Sitemap: https://www.midazbuy.com/sitemap_static.xml
-Sitemap: https://www.midazbuy.com/sitemap_countries_pubg.xml
 
 # Crawl settings
 User-agent: Googlebot
