@@ -181,9 +181,9 @@ function AppRoutes() {
       <Route path="/purchase-history" element={<PurchaseHistoryPage onLogout={logout} />} />
       <Route path="/pubg-accounts" element={<PubgAccountsPage />} />
       <Route path="/countries" element={<CountriesDirectoryPage />} />
-      <Route path="/pubg-uc-price-in-pakistan" element={<PubgUcPricePakistanPage onLogout={logout} />} />
-      <Route path="/pubg-uc-prices" element={<UcPricesHubPage onLogout={logout} />} />
-      <Route path="/pubg-uc-price-in-:countrySlug" element={<UcPriceCountryPage onLogout={logout} />} />
+      {/* Legacy UC price URLs now live inside each country store page */}
+      <Route path="/pubg-uc-prices" element={<UcPriceRedirect />} />
+      <Route path="/pubg-uc-price-in-:countrySlug" element={<UcPriceRedirect />} />
 
       <Route path="/pubg-accounts/checkout/:id" element={<PubgAccountCheckoutPage onLogout={logout} />} />
       <Route path="/gaming-shop" element={<Navigate to="/" replace />} />
