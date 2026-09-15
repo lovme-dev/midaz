@@ -1,5 +1,29 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
+import { CHAT_COUNTRY_KNOWLEDGE, getChatCountry, type ChatCountryKnowledge } from './countryKnowledge.ts';
+
+const fmtMoney = (value: number, currency: string) => {
+  try {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: value >= 100 ? 0 : 2,
+    }).format(value);
+  } catch {
+    return `${currency} ${value.toLocaleString('en-US')}`;
+  }
+};
+
+const countryPriceBlock = (c: ChatCountryKnowledge) =>
+  [
+    `${c.name} (${c.code}) — currency ${c.currency} — page https://www.midazbuy.com/midasbuy/${c.code.toLowerCase()}/buy/pubgm`,
+    `Payment methods: ${c.payments.join(', ')}`,
+    ...c.rows.map(
+      ([total, price, orig, discount]) =>
+        `  ${total} UC — ${fmtMoney(price, c.currency)} (was ${fmtMoney(orig, c.currency)}, ${discount})`,
+    ),
+  ].join('\n');
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
