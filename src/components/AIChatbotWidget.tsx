@@ -821,13 +821,22 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
               className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 mira-character-video"
               style={{
                 backgroundColor: 'transparent',
-                opacity: videoReady && i === miraVideoIndex ? 1 : 0,
+                opacity: !autoplayBlocked && videoReady && i === miraVideoIndex ? 1 : 0,
                 mixBlendMode: 'normal',
                 pointerEvents: 'none',
+                visibility: autoplayBlocked ? 'hidden' : 'visible',
               }}
             />
 
           ))}
+
+          {autoplayBlocked && (
+            <img
+              src={miraProfile}
+              alt="Mira assistant"
+              className="absolute inset-0 w-full h-full object-cover rounded-full pointer-events-none"
+            />
+          )}
         </div>
 
         {/* Mic icon at screen right edge - hides once widget is moved */}
