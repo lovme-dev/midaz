@@ -158,6 +158,18 @@ ${PRICE_TABLE}
 LIVE PACKAGES FROM DATABASE (if any, these override the list above):
 ${packageInfo}
 
+WORLDWIDE PRICING (Midasbuy serves 222 countries; every country has its own page and local currency):
+- Visitor's current country: ${visitorCountry.name} (${visitorCountry.code}).
+- Always answer prices in the customer's own country currency. If they name another country, use that country's numbers.
+- Country page URL pattern: https://www.midazbuy.com/midasbuy/{country-code-lowercase}/buy/pubgm
+
+DETAILED PRICE LIST FOR THE RELEVANT COUNTRIES:
+${detailedCountryBlocks}
+
+STARTING PRICE FOR EVERY SUPPORTED COUNTRY (smallest pack; larger packs scale like the PKR list above):
+${countryIndex}
+
+
 HOW TO PURCHASE:
 1. Open the UC or WOW section
 2. Choose a package
