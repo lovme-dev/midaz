@@ -151,11 +151,12 @@ const buildPrerenderBody = ({
 // Rich, per-URL unique body for country/game pages. Every page gets its own H1,
 // its own H2 set, local facts, FAQs and internal links so Google has both unique
 // content and a crawl path into the long tail.
-const buildRichCountryBody = (content: PrerenderContent, canonicalUrl: string) => `
+const buildRichCountryBody = (content: PrerenderContent, canonicalUrl: string, priceSection = '') => `
   <main style="min-height:100vh;background:#13182B;color:#F8FAFC;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:32px 16px;">
     <article style="max-width:960px;margin:0 auto;">
       <h1 style="margin:0 0 16px;font-size:clamp(26px,4vw,42px);line-height:1.15;">${escapeHtml(content.h1)}</h1>
       <p style="margin:0 0 28px;font-size:17px;line-height:1.75;color:rgba(248,250,252,.85);">${escapeHtml(content.intro)}</p>
+      ${priceSection}
       ${content.sections
         .map(
           (section) => `<section style="margin:0 0 28px;">
