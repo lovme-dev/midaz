@@ -57,6 +57,7 @@ export function AIChatbotWidget() {
   const [videoReady, setVideoReady] = useState(false);
   const [miraVideoIndex, setMiraVideoIndex] = useState(0);
   const [hasMoved, setHasMoved] = useState(false);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
