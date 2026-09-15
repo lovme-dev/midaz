@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
+import { useLocalization } from '@/contexts/LocalizationContext';
 import { useToast } from './ui/use-toast';
 
 import chatLogo from '../assets/chat-logo.png';
@@ -73,6 +74,7 @@ export function AIChatbotWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const { countryCode } = useLocalization();
 
   // Check authentication and load chat history
   useEffect(() => {
@@ -410,6 +412,7 @@ export function AIChatbotWidget() {
           messages: conversationMessages,
           includeVision: false,
           userName: userProfile?.full_name || null,
+          countryCode,
         },
       });
 
@@ -696,6 +699,7 @@ export function AIChatbotWidget() {
           messages: imageMessages,
           includeVision: true,
           userName: userProfile?.full_name || null,
+          countryCode,
         },
       });
 
