@@ -11,6 +11,7 @@ import type { PrerenderContent, GameSlug } from "./src/utils/prerenderSeoContent
 import {
   UC_PRICE_COUNTRIES,
   getUcPriceRows,
+  getUcPriceCountryByCode,
   getRelatedUcPriceCountries,
   ucPriceDescription,
   ucPriceFaqs,
@@ -21,6 +22,7 @@ import {
   ucPriceStructuredData,
   ucPriceTitle,
 } from "./src/utils/ucPriceSeo";
+import type { UcPriceCountry } from "./src/utils/ucPriceSeo";
 
 // Plugin to make CSS non-render-blocking
 const asyncCssPlugin = (): Plugin => ({
@@ -151,11 +153,12 @@ const buildPrerenderBody = ({
 // Rich, per-URL unique body for country/game pages. Every page gets its own H1,
 // its own H2 set, local facts, FAQs and internal links so Google has both unique
 // content and a crawl path into the long tail.
-const buildRichCountryBody = (content: PrerenderContent, canonicalUrl: string) => `
+const buildRichCountryBody = (content: PrerenderContent, canonicalUrl: string, priceSection = '') => `
   <main style="min-height:100vh;background:#13182B;color:#F8FAFC;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:32px 16px;">
     <article style="max-width:960px;margin:0 auto;">
       <h1 style="margin:0 0 16px;font-size:clamp(26px,4vw,42px);line-height:1.15;">${escapeHtml(content.h1)}</h1>
       <p style="margin:0 0 28px;font-size:17px;line-height:1.75;color:rgba(248,250,252,.85);">${escapeHtml(content.intro)}</p>
+      ${priceSection}
       ${content.sections
         .map(
           (section) => `<section style="margin:0 0 28px;">
@@ -197,6 +200,29 @@ const faqJsonLd = (content: PrerenderContent) =>
       acceptedAnswer: { '@type': 'Answer', text: faq.a },
     })),
   })}</script>`;
+
+// "PUBG UC price in {country}" block merged into each country store page.
+const buildUcPriceSection = (country: UcPriceCountry) => {
+  const rows = getUcPriceRows(country);
+  const steps = ucPriceSteps(country);
+  const faqs = ucPriceFaqs(country);
+  const tableRows = rows
+    .map(
+      (r) => `<tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);font-weight:600;">${r.total.toLocaleString()} UC</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);color:rgba(248,250,252,.7);">${r.base.toLocaleString()} + ${r.bonus.toLocaleString()}</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);">${escapeHtml(r.priceLabel)}</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);color:#4ADE80;">${escapeHtml(r.discount)}</td></tr>`,
+    )
+    .join('');
+
+  return `
+      <section style="margin:0 0 28px;">
+        <h2 style="margin:0 0 12px;font-size:clamp(19px,2.6vw,26px);">${escapeHtml(ucPriceHeading(country))}</h2>
+        <p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:rgba(248,250,252,.8);">${escapeHtml(ucPriceIntro(country))}</p>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr style="background:rgba(255,255,255,.08);text-align:left;"><th style="padding:10px;">Total UC</th><th style="padding:10px;">Base + Bonus</th><th style="padding:10px;">Price (${escapeHtml(country.currency)})</th><th style="padding:10px;">Discount</th></tr></thead><tbody>${tableRows}</tbody></table>
+        <h3 style="margin:22px 0 8px;font-size:17px;">How to top up PUBG UC in ${escapeHtml(country.name)}</h3>
+        <ol style="margin:0;padding-left:20px;line-height:1.8;color:rgba(248,250,252,.8);">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+        <h3 style="margin:22px 0 8px;font-size:17px;">PUBG UC price questions in ${escapeHtml(country.name)}</h3>
+        ${faqs.map((f) => `<h4 style="margin:14px 0 4px;font-size:15px;">${escapeHtml(f.q)}</h4><p style="margin:0;font-size:15px;line-height:1.7;color:rgba(248,250,252,.78);">${escapeHtml(f.a)}</p>`).join('')}
+      </section>`;
+};
 
 
 const createPrerenderedHtml = ({
@@ -259,7 +285,12 @@ const countryPrerenderPlugin = (): Plugin => ({
         const gamePath = `/midasbuy/${lowerCode}/buy/${game.slug}`;
         const gameTitle = `${gameContent.h1} | Midasbuy`.slice(0, 65);
         const gameDescription = gameContent.intro.slice(0, 158);
-        const gameBody = buildRichCountryBody(gameContent, `${baseUrl}${gamePath}`);
+
+        // Merge the "PUBG UC price in {country}" long-tail content straight into the
+        // country store page so this page (not a separate blog-style URL) ranks for it.
+        const ucCountry = getUcPriceCountryByCode(code);
+        const priceSection = ucCountry ? buildUcPriceSection(ucCountry) : '';
+        const gameBody = buildRichCountryBody(gameContent, `${baseUrl}${gamePath}`, priceSection);
 
         const gameHtml = createPrerenderedHtml({
           template,
@@ -268,7 +299,9 @@ const countryPrerenderPlugin = (): Plugin => ({
           description: gameDescription,
           canonicalUrl: `${baseUrl}${gamePath}`,
           body: gameBody,
-          extraHead: faqJsonLd(gameContent),
+          extraHead: ucCountry
+            ? `${faqJsonLd(gameContent)}\n  <meta name="keywords" content="${escapeHtml(ucPriceKeywords(ucCountry))}">\n  <script type="application/ld+json">${JSON.stringify(ucPriceStructuredData(ucCountry, `${baseUrl}${gamePath}`))}</script>`
+            : faqJsonLd(gameContent),
         });
 
         const gameDir = path.resolve(`dist/midasbuy/${lowerCode}/buy/${game.slug}`);
@@ -391,82 +424,36 @@ const countryPrerenderPlugin = (): Plugin => ({
       fs.writeFileSync(path.resolve(`dist${page.path}.html`), html, 'utf8');
     }
 
-    // ---- Worldwide "PUBG UC price in {country}" long-tail pages ----
-    const hreflangLinks = UC_PRICE_COUNTRIES
-      .map((c) => `<link rel="alternate" hreflang="${escapeHtml(c.language.toLowerCase())}" href="${baseUrl}${c.path}">`)
-      .join('\n  ') + `\n  <link rel="alternate" hreflang="x-default" href="${baseUrl}/pubg-uc-prices">`;
+    // ---- Legacy "PUBG UC price in {country}" URLs ----
+    // Their content now lives on the country store page itself, so these URLs are
+    // consolidated into it (canonical + redirect) instead of competing with it.
+    const buildRedirectHtml = (target: string, label: string) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${escapeHtml(label)}</title>
+    <link rel="canonical" href="${escapeHtml(baseUrl + target)}">
+    <meta name="robots" content="noindex, follow">
+    <meta http-equiv="refresh" content="0; url=${escapeHtml(target)}">
+    <script>window.location.replace(${JSON.stringify(target)});</script>
+  </head>
+  <body><p>This page has moved to <a href="${escapeHtml(target)}">${escapeHtml(label)}</a>.</p></body>
+</html>`;
 
     for (const country of UC_PRICE_COUNTRIES) {
-      const rows = getUcPriceRows(country);
-      const faqs = ucPriceFaqs(country);
-      const steps = ucPriceSteps(country);
-      const related = getRelatedUcPriceCountries(country);
-      const title = ucPriceTitle(country);
-      const description = ucPriceDescription(country);
-
-      const tableRows = rows
-        .map(
-          (r) => `<tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);font-weight:600;">${r.total.toLocaleString()} UC</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);color:rgba(248,250,252,.7);">${r.base.toLocaleString()} + ${r.bonus.toLocaleString()}</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);">${escapeHtml(r.priceLabel)}</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);color:#4ADE80;">${escapeHtml(r.discount)}</td></tr>`,
-        )
-        .join('');
-
-      const ucBody = `
-  <main style="min-height:100vh;background:#13182B;color:#F8FAFC;font-family:system-ui,-apple-system,sans-serif;padding:32px 16px;">
-    <article style="max-width:960px;margin:0 auto;">
-      <nav style="font-size:13px;color:rgba(248,250,252,.6);margin-bottom:12px;"><a href="/" style="color:inherit;">Midasbuy</a> / <a href="/pubg-uc-prices" style="color:inherit;">UC Prices</a> / ${escapeHtml(country.name)}</nav>
-      <h1 style="margin:0 0 16px;font-size:clamp(26px,4vw,40px);">${escapeHtml(ucPriceHeading(country))}</h1>
-      <p style="margin:0 0 20px;font-size:16px;line-height:1.75;color:rgba(248,250,252,.85);">${escapeHtml(ucPriceIntro(country))}</p>
-      <h2 style="font-size:22px;margin:24px 0 10px;">UC price list in ${escapeHtml(country.currency)}</h2>
-      <table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr style="background:rgba(255,255,255,.08);text-align:left;"><th style="padding:10px;">Total UC</th><th style="padding:10px;">Base + Bonus</th><th style="padding:10px;">Price (${escapeHtml(country.currency)})</th><th style="padding:10px;">Discount</th></tr></thead><tbody>${tableRows}</tbody></table>
-      <p style="margin:16px 0;"><a href="/midasbuy/${country.lowerCode}/buy/pubgm" style="color:#FFD166;font-weight:700;">Buy PUBG UC in ${escapeHtml(country.name)}</a></p>
-      <h2 style="font-size:22px;margin:24px 0 10px;">How to top up PUBG UC in ${escapeHtml(country.name)}</h2>
-      <ol style="line-height:1.8;color:rgba(248,250,252,.85);">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
-      <h2 style="font-size:22px;margin:24px 0 10px;">Common questions</h2>
-      ${faqs.map((f) => `<h3 style="font-size:16px;margin:16px 0 4px;">${escapeHtml(f.q)}</h3><p style="margin:0;line-height:1.7;color:rgba(248,250,252,.8);">${escapeHtml(f.a)}</p>`).join('')}
-      <h2 style="font-size:22px;margin:24px 0 10px;">UC prices in other countries</h2>
-      <p style="line-height:2;">${related.map((c) => `<a href="${c.path}" style="color:#7DD3FC;margin-right:12px;">PUBG UC price in ${escapeHtml(c.name)}</a>`).join('')}<a href="/pubg-uc-prices" style="color:#FFD166;">All countries</a></p>
-    </article>
-  </main>`;
-
-      const ucHtml = createPrerenderedHtml({
-        template,
-        lang: (country.language || 'en').split('-')[0],
-        title,
-        description,
-        canonicalUrl: `${baseUrl}${country.path}`,
-        body: ucBody,
-        extraHead: `${hreflangLinks}\n  <meta name="keywords" content="${escapeHtml(ucPriceKeywords(country))}">\n  <script type="application/ld+json">${JSON.stringify(ucPriceStructuredData(country))}</script>`,
-      });
-
+      const target = `/midasbuy/${country.lowerCode}/buy/pubgm`;
+      const redirectHtml = buildRedirectHtml(target, `PUBG UC Price in ${country.name} | Midasbuy`);
       const ucDir = path.resolve(`dist${country.path}`);
       fs.mkdirSync(ucDir, { recursive: true });
-      fs.writeFileSync(path.join(ucDir, 'index.html'), ucHtml, 'utf8');
-      fs.writeFileSync(path.resolve(`dist${country.path}.html`), ucHtml, 'utf8');
+      fs.writeFileSync(path.join(ucDir, 'index.html'), redirectHtml, 'utf8');
+      fs.writeFileSync(path.resolve(`dist${country.path}.html`), redirectHtml, 'utf8');
     }
 
-    // Hub listing every UC price page
-    const ucHubTitle = 'PUBG UC Price by Country | Midasbuy Global Price List';
-    const ucHubDescription = `Compare PUBG Mobile UC prices in ${UC_PRICE_COUNTRIES.length} countries. Local currency price lists, payment methods and instant UC delivery.`;
-    const ucHubBody = `
-  <main style="min-height:100vh;background:#13182B;color:#F8FAFC;font-family:system-ui,-apple-system,sans-serif;padding:32px 16px;">
-    <article style="max-width:1100px;margin:0 auto;">
-      <h1 style="margin:0 0 16px;font-size:clamp(26px,4vw,42px);">PUBG UC Price by Country</h1>
-      <p style="margin:0 0 24px;line-height:1.75;color:rgba(248,250,252,.85);">${escapeHtml(ucHubDescription)}</p>
-      <ul style="margin:0;padding-left:20px;columns:2;column-gap:32px;">${UC_PRICE_COUNTRIES.map((c) => `<li style="margin:0 0 8px;"><a href="${c.path}" style="color:#FFD166;">PUBG UC price in ${escapeHtml(c.name)} (${escapeHtml(c.currency)})</a></li>`).join('')}</ul>
-    </article>
-  </main>`;
-    const ucHubHtml = createPrerenderedHtml({
-      template,
-      lang: 'en',
-      title: ucHubTitle,
-      description: ucHubDescription,
-      canonicalUrl: `${baseUrl}/pubg-uc-prices`,
-      body: ucHubBody,
-      extraHead: hreflangLinks,
-    });
+    const ucHubRedirect = buildRedirectHtml('/countries', 'PUBG UC Price by Country | Midasbuy');
     fs.mkdirSync(path.resolve('dist/pubg-uc-prices'), { recursive: true });
-    fs.writeFileSync(path.resolve('dist/pubg-uc-prices/index.html'), ucHubHtml, 'utf8');
-    fs.writeFileSync(path.resolve('dist/pubg-uc-prices.html'), ucHubHtml, 'utf8');
+    fs.writeFileSync(path.resolve('dist/pubg-uc-prices/index.html'), ucHubRedirect, 'utf8');
+    fs.writeFileSync(path.resolve('dist/pubg-uc-prices.html'), ucHubRedirect, 'utf8');
 
     // ---- Country hub page: the crawl path Google was missing ----
     const gameList: Array<{ slug: string; label: string }> = [
