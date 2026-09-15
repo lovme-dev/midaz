@@ -11,6 +11,7 @@ import type { PrerenderContent, GameSlug } from "./src/utils/prerenderSeoContent
 import {
   UC_PRICE_COUNTRIES,
   getUcPriceRows,
+  getUcPriceCountryByCode,
   getRelatedUcPriceCountries,
   ucPriceDescription,
   ucPriceFaqs,
