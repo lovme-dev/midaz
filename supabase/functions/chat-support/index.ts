@@ -80,6 +80,20 @@ serve(async (req) => {
     // User greeting based on logged in status
     const userGreeting = userName ? `The user's name is "${userName}". Use their name naturally in conversation to make it personal and friendly.` : 'The user is not logged in.';
 
+    // ---- Worldwide country + price knowledge ----
+    const visitorCountry = getChatCountry(countryCode) || getChatCountry('PK')!;
+    const lowerMsg = String(lastUserMessage).toLowerCase();
+    const mentioned = CHAT_COUNTRY_KNOWLEDGE.filter(
+      (c) => c.code !== visitorCountry.code && c.name.length > 3 && lowerMsg.includes(c.name.toLowerCase()),
+    ).slice(0, 3);
+
+    const countryIndex = CHAT_COUNTRY_KNOWLEDGE.map(
+      (c) => `${c.name} (${c.code}): from ${fmtMoney(c.rows[0][1], c.currency)} for ${c.rows[0][0]} UC`,
+    ).join('\n');
+
+    const detailedCountryBlocks = [visitorCountry, ...mentioned].map(countryPriceBlock).join('\n\n');
+
+
     // Build dynamic system prompt with fresh data
     const PRICE_TABLE = [
       "1107 UC + 921 bonus (2028 total) — PKR 3,420 (was PKR 3,800, -10%)",
