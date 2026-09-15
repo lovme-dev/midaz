@@ -5,6 +5,7 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from './ui/dialog';
 import { supabase } from '@/integrations/supabase/client';
+import { useLocalization } from '@/contexts/LocalizationContext';
 import { useToast } from './ui/use-toast';
 
 import chatLogo from '../assets/chat-logo.png';
@@ -55,6 +56,7 @@ const MIRA_MIC_ICON = 'https://pagedoo.midasbuy.com/images/613cf0aa8de4bde4a960d
 export function AIChatbotWidget() {
   const [isOpen, setIsOpen] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
   const [miraVideoIndex, setMiraVideoIndex] = useState(0);
   const [hasMoved, setHasMoved] = useState(false);
   const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
@@ -72,6 +74,7 @@ export function AIChatbotWidget() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const { countryCode } = useLocalization();
 
   // Check authentication and load chat history
   useEffect(() => {
@@ -138,6 +141,44 @@ export function AIChatbotWidget() {
         el.currentTime = 0;
       }
     });
+  }, [miraVideoIndex]);
+
+  // Some browsers (iOS Safari in Low Power Mode) block autoplay and then paint their own
+  // play overlay on the video. Keep retrying silently; if it stays blocked, swap in a still
+  // image so no play/stop control is ever visible on Mira.
+  useEffect(() => {
+    let attempts = 0;
+
+    const tryPlay = () => {
+      const el = videoRefs.current[miraVideoIndex];
+      if (!el) return;
+      if (el.paused) {
+        const p = el.play();
+        if (p) p.catch(() => {});
+      }
+      if (!el.paused) {
+        setAutoplayBlocked(false);
+      } else if (++attempts >= 4) {
+        setAutoplayBlocked(true);
+      }
+    };
+
+    const interval = window.setInterval(tryPlay, 600);
+    const onInteract = () => {
+      attempts = 0;
+      tryPlay();
+    };
+
+    window.addEventListener('touchstart', onInteract, { passive: true });
+    window.addEventListener('click', onInteract);
+    document.addEventListener('visibilitychange', onInteract);
+
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('touchstart', onInteract);
+      window.removeEventListener('click', onInteract);
+      document.removeEventListener('visibilitychange', onInteract);
+    };
   }, [miraVideoIndex]);
 
   const loadChatFromDatabase = async (userId: string) => {
@@ -371,6 +412,7 @@ export function AIChatbotWidget() {
           messages: conversationMessages,
           includeVision: false,
           userName: userProfile?.full_name || null,
+          countryCode,
         },
       });
 
@@ -657,6 +699,7 @@ export function AIChatbotWidget() {
           messages: imageMessages,
           includeVision: true,
           userName: userProfile?.full_name || null,
+          countryCode,
         },
       });
 
@@ -782,13 +825,22 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
               className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 mira-character-video"
               style={{
                 backgroundColor: 'transparent',
-                opacity: videoReady && i === miraVideoIndex ? 1 : 0,
+                opacity: !autoplayBlocked && videoReady && i === miraVideoIndex ? 1 : 0,
                 mixBlendMode: 'normal',
                 pointerEvents: 'none',
+                visibility: autoplayBlocked ? 'hidden' : 'visible',
               }}
             />
 
           ))}
+
+          {autoplayBlocked && (
+            <img
+              src={miraProfile}
+              alt="Mira assistant"
+              className="absolute inset-0 w-full h-full object-cover rounded-full pointer-events-none"
+            />
+          )}
         </div>
 
         {/* Mic icon at screen right edge - hides once widget is moved */}

@@ -1,5 +1,29 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.3';
+import { CHAT_COUNTRY_KNOWLEDGE, getChatCountry, type ChatCountryKnowledge } from './countryKnowledge.ts';
+
+const fmtMoney = (value: number, currency: string) => {
+  try {
+    return new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: value >= 100 ? 0 : 2,
+    }).format(value);
+  } catch {
+    return `${currency} ${value.toLocaleString('en-US')}`;
+  }
+};
+
+const countryPriceBlock = (c: ChatCountryKnowledge) =>
+  [
+    `${c.name} (${c.code}) — currency ${c.currency} — page https://www.midazbuy.com/midasbuy/${c.code.toLowerCase()}/buy/pubgm`,
+    `Payment methods: ${c.payments.join(', ')}`,
+    ...c.rows.map(
+      ([total, price, orig, discount]) =>
+        `  ${total} UC — ${fmtMoney(price, c.currency)} (was ${fmtMoney(orig, c.currency)}, ${discount})`,
+    ),
+  ].join('\n');
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -12,7 +36,7 @@ serve(async (req) => {
   }
 
   try {
-    const { messages, includeVision, userName } = await req.json();
+    const { messages, includeVision, userName, countryCode } = await req.json();
     
     // Initialize Supabase client
     const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
@@ -55,6 +79,20 @@ serve(async (req) => {
     
     // User greeting based on logged in status
     const userGreeting = userName ? `The user's name is "${userName}". Use their name naturally in conversation to make it personal and friendly.` : 'The user is not logged in.';
+
+    // ---- Worldwide country + price knowledge ----
+    const visitorCountry = getChatCountry(countryCode) || getChatCountry('PK')!;
+    const lowerMsg = String(lastUserMessage).toLowerCase();
+    const mentioned = CHAT_COUNTRY_KNOWLEDGE.filter(
+      (c) => c.code !== visitorCountry.code && c.name.length > 3 && lowerMsg.includes(c.name.toLowerCase()),
+    ).slice(0, 3);
+
+    const countryIndex = CHAT_COUNTRY_KNOWLEDGE.map(
+      (c) => `${c.name} (${c.code}): from ${fmtMoney(c.rows[0][1], c.currency)} for ${c.rows[0][0]} UC`,
+    ).join('\n');
+
+    const detailedCountryBlocks = [visitorCountry, ...mentioned].map(countryPriceBlock).join('\n\n');
+
 
     // Build dynamic system prompt with fresh data
     const PRICE_TABLE = [
@@ -119,6 +157,18 @@ ${PRICE_TABLE}
 
 LIVE PACKAGES FROM DATABASE (if any, these override the list above):
 ${packageInfo}
+
+WORLDWIDE PRICING (Midasbuy serves 222 countries; every country has its own page and local currency):
+- Visitor's current country: ${visitorCountry.name} (${visitorCountry.code}).
+- Always answer prices in the customer's own country currency. If they name another country, use that country's numbers.
+- Country page URL pattern: https://www.midazbuy.com/midasbuy/{country-code-lowercase}/buy/pubgm
+
+DETAILED PRICE LIST FOR THE RELEVANT COUNTRIES:
+${detailedCountryBlocks}
+
+STARTING PRICE FOR EVERY SUPPORTED COUNTRY (smallest pack; larger packs scale like the PKR list above):
+${countryIndex}
+
 
 HOW TO PURCHASE:
 1. Open the UC or WOW section
