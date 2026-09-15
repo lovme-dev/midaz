@@ -22,6 +22,7 @@ import {
   ucPriceStructuredData,
   ucPriceTitle,
 } from "./src/utils/ucPriceSeo";
+import type { UcPriceCountry } from "./src/utils/ucPriceSeo";
 
 // Plugin to make CSS non-render-blocking
 const asyncCssPlugin = (): Plugin => ({
