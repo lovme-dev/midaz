@@ -169,9 +169,9 @@ export const ucPriceSteps = (c: UcPriceCountry): string[] => [
   `Complete payment and receive UC on your PUBG Mobile ID within minutes.`,
 ];
 
-export const ucPriceStructuredData = (c: UcPriceCountry) => {
+export const ucPriceStructuredData = (c: UcPriceCountry, pageUrl?: string) => {
   const rows = getUcPriceRows(c);
-  const url = `${UC_PRICE_SITE_URL}${c.path}`;
+  const url = pageUrl ?? `${UC_PRICE_SITE_URL}${c.path}`;
   return {
     "@context": "https://schema.org",
     "@graph": [
