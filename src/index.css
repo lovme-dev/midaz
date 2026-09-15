@@ -461,3 +461,18 @@ html, body, #root {
 .chat-slide-down {
   animation: slide-down-mobile 0.3s ease-out forwards;
 }
+
+/* Mira chatbot character video: never show browser default play/controls overlay */
+.mira-character-video::-webkit-media-controls,
+.mira-character-video::-webkit-media-controls-enclosure,
+.mira-character-video::-webkit-media-controls-panel,
+.mira-character-video::-webkit-media-controls-play-button,
+.mira-character-video::-webkit-media-controls-start-playback-button,
+.mira-character-video::-webkit-media-controls-overlay-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
+
+.mira-character-video {
+  -webkit-tap-highlight-color: transparent;
+}

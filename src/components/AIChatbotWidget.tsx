@@ -57,6 +57,7 @@ export function AIChatbotWidget() {
   const [videoReady, setVideoReady] = useState(false);
   const [miraVideoIndex, setMiraVideoIndex] = useState(0);
   const [hasMoved, setHasMoved] = useState(false);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputValue, setInputValue] = useState('');
@@ -123,6 +124,21 @@ export function AIChatbotWidget() {
 
     return () => subscription.unsubscribe();
   }, []);
+
+  // Keep the active Mira clip playing and pause the others so no browser play button appears.
+  useEffect(() => {
+    videoRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      if (idx === miraVideoIndex) {
+        el.currentTime = 0;
+        const playPromise = el.play();
+        if (playPromise) playPromise.catch(() => {});
+      } else {
+        el.pause();
+        el.currentTime = 0;
+      }
+    });
+  }, [miraVideoIndex]);
 
   const loadChatFromDatabase = async (userId: string) => {
     try {
@@ -738,9 +754,10 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
             <video
               key={clip}
               src={clip}
-              autoPlay={i === 0}
+              autoPlay
               muted
               playsInline
+              loop
               preload="auto"
               disablePictureInPicture
               onCanPlay={() => i === 0 && setVideoReady(true)}
@@ -756,16 +773,18 @@ For gaming issues, screenshots, or payment problems, our agents can help better.
                 setMiraVideoIndex((prev) => (prev === i ? (i + 1) % MIRA_VIDEOS.length : prev))
               }
               ref={(el) => {
+                videoRefs.current[i] = el;
                 if (el && i === miraVideoIndex && el.paused) {
                   el.currentTime = 0;
                   el.play().catch(() => {});
                 }
               }}
-              className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300"
+              className="absolute inset-0 w-full h-full object-contain transition-opacity duration-300 mira-character-video"
               style={{
                 backgroundColor: 'transparent',
                 opacity: videoReady && i === miraVideoIndex ? 1 : 0,
                 mixBlendMode: 'normal',
+                pointerEvents: 'none',
               }}
             />
 
