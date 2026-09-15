@@ -260,7 +260,12 @@ const countryPrerenderPlugin = (): Plugin => ({
         const gamePath = `/midasbuy/${lowerCode}/buy/${game.slug}`;
         const gameTitle = `${gameContent.h1} | Midasbuy`.slice(0, 65);
         const gameDescription = gameContent.intro.slice(0, 158);
-        const gameBody = buildRichCountryBody(gameContent, `${baseUrl}${gamePath}`);
+
+        // Merge the "PUBG UC price in {country}" long-tail content straight into the
+        // country store page so this page (not a separate blog-style URL) ranks for it.
+        const ucCountry = getUcPriceCountryByCode(code);
+        const priceSection = ucCountry ? buildUcPriceSection(ucCountry) : '';
+        const gameBody = buildRichCountryBody(gameContent, `${baseUrl}${gamePath}`, priceSection);
 
         const gameHtml = createPrerenderedHtml({
           template,
@@ -269,7 +274,9 @@ const countryPrerenderPlugin = (): Plugin => ({
           description: gameDescription,
           canonicalUrl: `${baseUrl}${gamePath}`,
           body: gameBody,
-          extraHead: faqJsonLd(gameContent),
+          extraHead: ucCountry
+            ? `${faqJsonLd(gameContent)}\n  <meta name="keywords" content="${escapeHtml(ucPriceKeywords(ucCountry))}">\n  <script type="application/ld+json">${JSON.stringify(ucPriceStructuredData(ucCountry, `${baseUrl}${gamePath}`))}</script>`
+            : faqJsonLd(gameContent),
         });
 
         const gameDir = path.resolve(`dist/midasbuy/${lowerCode}/buy/${game.slug}`);
