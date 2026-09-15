@@ -125,6 +125,21 @@ export function AIChatbotWidget() {
     return () => subscription.unsubscribe();
   }, []);
 
+  // Keep the active Mira clip playing and pause the others so no browser play button appears.
+  useEffect(() => {
+    videoRefs.current.forEach((el, idx) => {
+      if (!el) return;
+      if (idx === miraVideoIndex) {
+        el.currentTime = 0;
+        const playPromise = el.play();
+        if (playPromise) playPromise.catch(() => {});
+      } else {
+        el.pause();
+        el.currentTime = 0;
+      }
+    });
+  }, [miraVideoIndex]);
+
   const loadChatFromDatabase = async (userId: string) => {
     try {
       const { data, error } = await supabase
