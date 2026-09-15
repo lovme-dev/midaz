@@ -140,6 +140,44 @@ export function AIChatbotWidget() {
     });
   }, [miraVideoIndex]);
 
+  // Some browsers (iOS Safari in Low Power Mode) block autoplay and then paint their own
+  // play overlay on the video. Keep retrying silently; if it stays blocked, swap in a still
+  // image so no play/stop control is ever visible on Mira.
+  useEffect(() => {
+    let attempts = 0;
+
+    const tryPlay = () => {
+      const el = videoRefs.current[miraVideoIndex];
+      if (!el) return;
+      if (el.paused) {
+        const p = el.play();
+        if (p) p.catch(() => {});
+      }
+      if (!el.paused) {
+        setAutoplayBlocked(false);
+      } else if (++attempts >= 4) {
+        setAutoplayBlocked(true);
+      }
+    };
+
+    const interval = window.setInterval(tryPlay, 600);
+    const onInteract = () => {
+      attempts = 0;
+      tryPlay();
+    };
+
+    window.addEventListener('touchstart', onInteract, { passive: true });
+    window.addEventListener('click', onInteract);
+    document.addEventListener('visibilitychange', onInteract);
+
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('touchstart', onInteract);
+      window.removeEventListener('click', onInteract);
+      document.removeEventListener('visibilitychange', onInteract);
+    };
+  }, [miraVideoIndex]);
+
   const loadChatFromDatabase = async (userId: string) => {
     try {
       const { data, error } = await supabase
