@@ -200,6 +200,29 @@ const faqJsonLd = (content: PrerenderContent) =>
     })),
   })}</script>`;
 
+// "PUBG UC price in {country}" block merged into each country store page.
+const buildUcPriceSection = (country: UcPriceCountry) => {
+  const rows = getUcPriceRows(country);
+  const steps = ucPriceSteps(country);
+  const faqs = ucPriceFaqs(country);
+  const tableRows = rows
+    .map(
+      (r) => `<tr><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);font-weight:600;">${r.total.toLocaleString()} UC</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);color:rgba(248,250,252,.7);">${r.base.toLocaleString()} + ${r.bonus.toLocaleString()}</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);">${escapeHtml(r.priceLabel)}</td><td style="padding:8px 10px;border-top:1px solid rgba(255,255,255,.12);color:#4ADE80;">${escapeHtml(r.discount)}</td></tr>`,
+    )
+    .join('');
+
+  return `
+      <section style="margin:0 0 28px;">
+        <h2 style="margin:0 0 12px;font-size:clamp(19px,2.6vw,26px);">${escapeHtml(ucPriceHeading(country))}</h2>
+        <p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:rgba(248,250,252,.8);">${escapeHtml(ucPriceIntro(country))}</p>
+        <table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr style="background:rgba(255,255,255,.08);text-align:left;"><th style="padding:10px;">Total UC</th><th style="padding:10px;">Base + Bonus</th><th style="padding:10px;">Price (${escapeHtml(country.currency)})</th><th style="padding:10px;">Discount</th></tr></thead><tbody>${tableRows}</tbody></table>
+        <h3 style="margin:22px 0 8px;font-size:17px;">How to top up PUBG UC in ${escapeHtml(country.name)}</h3>
+        <ol style="margin:0;padding-left:20px;line-height:1.8;color:rgba(248,250,252,.8);">${steps.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}</ol>
+        <h3 style="margin:22px 0 8px;font-size:17px;">PUBG UC price questions in ${escapeHtml(country.name)}</h3>
+        ${faqs.map((f) => `<h4 style="margin:14px 0 4px;font-size:15px;">${escapeHtml(f.q)}</h4><p style="margin:0;font-size:15px;line-height:1.7;color:rgba(248,250,252,.78);">${escapeHtml(f.a)}</p>`).join('')}
+      </section>`;
+};
+
 
 const createPrerenderedHtml = ({
   template,
