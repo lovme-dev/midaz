@@ -158,6 +158,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
   const cardEnabled = isPmEnabled('xpay') || isPmEnabled('stripe_card');
   const payfastEnabled = isPmEnabled('gopayfast') || isPmEnabled('paypro');
   const binanceEnabled = isPmEnabled('binance');
+  const easypaisaEnabled = isPmEnabled('easypaisa');
   const testPaymentEnabled = isAdmin && isPmEnabled('test_payment');
   const [showPriceDetails, setShowPriceDetails] = useState<boolean>(false);
   const [showPlayerIdModal, setShowPlayerIdModal] = useState<boolean>(false);
@@ -1018,7 +1019,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
     }
 
     // Trigger payment based on selected method
-    if (selectedMethod === 'card') {
+    if (selectedMethod === 'card' || selectedMethod === 'easypaisa') {
       // Generate unique token and redirect to credit card payment page
       const paramsToken = Date.now().toString() + Math.random().toString(36).substring(2, 15);
       
@@ -1093,8 +1094,8 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
       
       localStorage.setItem('credit_card_order_info', JSON.stringify(orderInfo));
       
-      // Redirect to credit card payment page
-      navigate(`/pay/card?paramsToken=${paramsToken}`);
+      // Redirect to the hosted payment page (card or Easypaisa)
+      navigate(`/pay/${selectedMethod === 'easypaisa' ? 'easypaisa' : 'card'}?paramsToken=${paramsToken}`);
     } else if (selectedMethod === 'payfast') {
       // PayFast (GoPayFast) for Pakistan
       handleGoPayFastSubmit();

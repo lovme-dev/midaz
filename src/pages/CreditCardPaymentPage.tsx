@@ -86,7 +86,13 @@ const convertToPKR = (amount: number | string, fromCurrency: string): number => 
   return Math.round(usdAmount * pkrRate);
 };
 
-const CreditCardPaymentPage: React.FC = () => {
+interface CreditCardPaymentPageProps {
+  /** Which XPay gateway this page should render: card (default) or Easypaisa wallet */
+  paymentMethod?: 'card' | 'easypaisa';
+}
+
+const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMethod = 'card' }) => {
+  const isEasypaisa = paymentMethod === 'easypaisa';
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
@@ -559,7 +565,7 @@ const CreditCardPaymentPage: React.FC = () => {
             {/* CARD INFO CARD */}
             <section className="bg-white rounded-md shadow-sm overflow-hidden mt-3 lg:mt-0">
               <div className="px-4 lg:px-6 py-3 lg:py-4 border-b border-gray-50 bg-gray-50/20">
-                <h2 className="text-[12px] lg:text-[14px] font-bold text-gray-800 tracking-tight uppercase">CARD INFO</h2>
+                <h2 className="text-[12px] lg:text-[14px] font-bold text-gray-800 tracking-tight uppercase">{isEasypaisa ? 'EASYPAISA INFO' : 'CARD INFO'}</h2>
               </div>
 
               {/* Saved Card Option - HIDDEN (Cards are no longer saved/shown) */}
@@ -580,11 +586,11 @@ const CreditCardPaymentPage: React.FC = () => {
                       className="w-4 h-4 accent-blue-600 cursor-pointer" 
                     />
                     <label htmlFor="new" className={`text-[12px] lg:text-[14px] font-bold cursor-pointer ${selectedMethod === 'new' ? 'text-blue-700' : 'text-gray-800'}`}>
-                      Add a new card
+                      {isEasypaisa ? 'Pay with Easypaisa' : 'Add a new card'}
                     </label>
                   </div>
                   
-                  <div className="flex flex-wrap gap-1.5 items-center">
+                  <div className={`flex flex-wrap gap-1.5 items-center ${isEasypaisa ? 'hidden' : ''}`}>
                     <img src={visaIcon} className="h-4 lg:h-5 object-contain" alt="Visa" />
                     <img src={mastercardIcon} className="h-4 lg:h-5 object-contain" alt="Mastercard" />
                     <img src={amexIcon} className="h-4 lg:h-5 object-contain" alt="Amex" />
@@ -602,9 +608,11 @@ const CreditCardPaymentPage: React.FC = () => {
                     <XPayProvider
                       email={orderInfo.email}
                       customerName={orderInfo.customerName || orderInfo.email?.split('@')[0] || 'Customer'}
+                      method={paymentMethod}
                     >
                       <XPayCardForm
                         ref={xpayFormRef}
+                        paymentMethodType={paymentMethod}
                         amount={orderInfo.pkrAmount || convertToPKR(orderInfo.amount, orderInfo.currency || 'PKR')}
                         currency="PKR"
                         originalAmount={parseFloat(orderInfo.amount)}

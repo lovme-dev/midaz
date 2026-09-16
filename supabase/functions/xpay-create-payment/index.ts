@@ -23,6 +23,7 @@ interface PaymentRequest {
   productCode?: string;         // Shop pack code (Elite Pass / Prime etc.)
   playerId?: string;
   packageId?: string;
+  paymentMethodType?: "card" | "easypaisa";
   successUrl: string;
   cancelUrl: string;
 }
@@ -42,9 +43,19 @@ serve(async (req) => {
   }
 
   try {
-    const XPAY_SECRET_KEY = Deno.env.get("XPAY_SECRET_KEY");
-    const XPAY_ACCOUNT_ID = Deno.env.get("XPAY_ACCOUNT_ID");
-    const XPAY_API_SIGNATURE_SECRET = Deno.env.get("XPAY_API_SIGNATURE_SECRET");
+    const body: PaymentRequest = await req.json();
+
+    // Which XPay gateway this charge runs through.
+    const isEasypaisa = body.paymentMethodType === "easypaisa";
+
+    // Easypaisa can be routed through its own XPay account. Use those credentials
+    // when they are configured, otherwise fall back to the shared XPay credentials.
+    const XPAY_SECRET_KEY = (isEasypaisa && Deno.env.get("EASYPAISA_XPAY_SECRET_KEY")) ||
+      Deno.env.get("XPAY_SECRET_KEY");
+    const XPAY_ACCOUNT_ID = (isEasypaisa && Deno.env.get("EASYPAISA_XPAY_ACCOUNT_ID")) ||
+      Deno.env.get("XPAY_ACCOUNT_ID");
+    const XPAY_API_SIGNATURE_SECRET = (isEasypaisa && Deno.env.get("EASYPAISA_XPAY_API_SIGNATURE_SECRET")) ||
+      Deno.env.get("XPAY_API_SIGNATURE_SECRET");
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
@@ -55,12 +66,17 @@ serve(async (req) => {
         const { data: pm } = await admin
           .from("payment_method_settings")
           .select("enabled")
-          .in("method_key", ["xpay", "stripe_card"])
+          .in("method_key", isEasypaisa ? ["easypaisa"] : ["xpay", "stripe_card"])
           .eq("enabled", true)
           .limit(1);
         if (!pm || pm.length === 0) {
           return new Response(
-            JSON.stringify({ success: false, error: "Card payments are currently disabled by the admin." }),
+            JSON.stringify({
+              success: false,
+              error: isEasypaisa
+                ? "Easypaisa payments are currently disabled by the admin."
+                : "Card payments are currently disabled by the admin.",
+            }),
             { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
           );
         }
@@ -75,7 +91,6 @@ serve(async (req) => {
       });
     }
 
-    const body: PaymentRequest = await req.json();
     console.log("Payment request received:", {
       orderId: body.orderId,
       amount: body.amount,
@@ -186,6 +201,7 @@ serve(async (req) => {
         original_amount: body.amount,
       },
       success_url: successUrl.toString(),
+      payment_method_types: isEasypaisa ? ["easypaisa-wallet"] : ["card"],
     };
 
     // Create HMAC signature
@@ -249,7 +265,7 @@ serve(async (req) => {
       .insert({
         user_id: userId || "00000000-0000-0000-0000-000000000000",
         transaction_id: body.orderId,
-        payment_method: "xpay_card",
+        payment_method: isEasypaisa ? "xpay_easypaisa" : "xpay_card",
         status: "pending",
         amount: Math.round(amountInPKR),     // NOT NULL integer column
         price: userOriginalAmount,           // Original user amount (e.g., 50 RUB)
