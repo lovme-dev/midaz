@@ -26,20 +26,16 @@ serve(async (req) => {
       // no body -> card defaults
     }
 
-    // Easypaisa may run on a separate XPay account. Use its own credentials when
-    // they are configured, otherwise fall back to the shared XPay credentials.
+    // Card and Easypaisa are separate XPay accounts. Easypaisa must never fall
+    // back to the card account because wallet access is enabled per account.
     const easypaisaPublishable = Deno.env.get('EASYPAISA_XPAY_PUBLISHABLE_KEY');
     const easypaisaAccountId = Deno.env.get('EASYPAISA_XPAY_ACCOUNT_ID');
     const easypaisaHmac = Deno.env.get('EASYPAISA_XPAY_API_SIGNATURE_SECRET');
-    const useEasypaisaCreds =
-      method === 'easypaisa' && !!easypaisaPublishable && !!easypaisaAccountId && !!easypaisaHmac;
-
-    // XPay's browser element currently requires this gateway configuration.
-    const publishableKey = useEasypaisaCreds
+    const publishableKey = method === 'easypaisa'
       ? easypaisaPublishable
       : (Deno.env.get('XPAY_PUBLISHABLE_KEY') || Deno.env.get('XPAY_PUBLIC_KEY'));
-    const accountId = useEasypaisaCreds ? easypaisaAccountId : Deno.env.get('XPAY_ACCOUNT_ID');
-    const hmacSecret = useEasypaisaCreds ? easypaisaHmac : Deno.env.get('XPAY_API_SIGNATURE_SECRET');
+    const accountId = method === 'easypaisa' ? easypaisaAccountId : Deno.env.get('XPAY_ACCOUNT_ID');
+    const hmacSecret = method === 'easypaisa' ? easypaisaHmac : Deno.env.get('XPAY_API_SIGNATURE_SECRET');
 
     if (!publishableKey || !accountId || !hmacSecret) {
       console.error('Missing XPay configuration', {
@@ -49,12 +45,17 @@ serve(async (req) => {
         hmacSecret: !!hmacSecret,
       });
       return new Response(
-        JSON.stringify({ success: false, error: 'Payment service not configured' }),
+        JSON.stringify({
+          success: false,
+          error: method === 'easypaisa'
+            ? 'Easypaisa payment account is not configured'
+            : 'Card payment account is not configured',
+        }),
         { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
 
-    console.log('[XPay Config] Returning config for frontend', { method, dedicatedEasypaisa: useEasypaisaCreds });
+    console.log('[XPay Config] Returning dedicated config for frontend', { method });
 
     return new Response(
       JSON.stringify({

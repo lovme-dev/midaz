@@ -48,14 +48,17 @@ serve(async (req) => {
     // Which XPay gateway this charge runs through.
     const isEasypaisa = body.paymentMethodType === "easypaisa";
 
-    // Easypaisa can be routed through its own XPay account. Use those credentials
-    // when they are configured, otherwise fall back to the shared XPay credentials.
-    const XPAY_SECRET_KEY = (isEasypaisa && Deno.env.get("EASYPAISA_XPAY_SECRET_KEY")) ||
-      Deno.env.get("XPAY_SECRET_KEY");
-    const XPAY_ACCOUNT_ID = (isEasypaisa && Deno.env.get("EASYPAISA_XPAY_ACCOUNT_ID")) ||
-      Deno.env.get("XPAY_ACCOUNT_ID");
-    const XPAY_API_SIGNATURE_SECRET = (isEasypaisa && Deno.env.get("EASYPAISA_XPAY_API_SIGNATURE_SECRET")) ||
-      Deno.env.get("XPAY_API_SIGNATURE_SECRET");
+    // The two payment methods belong to separate XPay accounts. Never fall back
+    // from Easypaisa to the card account, because that account is not wallet-enabled.
+    const XPAY_SECRET_KEY = Deno.env.get(
+      isEasypaisa ? "EASYPAISA_XPAY_SECRET_KEY" : "XPAY_SECRET_KEY",
+    );
+    const XPAY_ACCOUNT_ID = Deno.env.get(
+      isEasypaisa ? "EASYPAISA_XPAY_ACCOUNT_ID" : "XPAY_ACCOUNT_ID",
+    );
+    const XPAY_API_SIGNATURE_SECRET = Deno.env.get(
+      isEasypaisa ? "EASYPAISA_XPAY_API_SIGNATURE_SECRET" : "XPAY_API_SIGNATURE_SECRET",
+    );
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
@@ -84,8 +87,13 @@ serve(async (req) => {
     } catch (_e) {}
 
     if (!XPAY_SECRET_KEY || !XPAY_ACCOUNT_ID || !XPAY_API_SIGNATURE_SECRET) {
-      console.error("Missing XPay configuration");
-      return new Response(JSON.stringify({ success: false, error: "Payment service not configured" }), {
+      console.error("Missing XPay configuration", { method: isEasypaisa ? "easypaisa" : "card" });
+      return new Response(JSON.stringify({
+        success: false,
+        error: isEasypaisa
+          ? "Easypaisa payment account is not configured"
+          : "Card payment account is not configured",
+      }), {
         status: 500,
         headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
@@ -202,7 +210,7 @@ serve(async (req) => {
       },
       success_url: successUrl.toString(),
       // XPay expects a single string here: "card", "bank" (wallets like Easypaisa) or "token"
-      payment_method_types: isEasypaisa ? "bank" : ["card"],
+      payment_method_types: isEasypaisa ? "bank" : "card",
     };
 
     // Create HMAC signature

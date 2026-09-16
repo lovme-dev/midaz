@@ -33,9 +33,29 @@ interface XPayCardFormProps {
 }
 
 // User-friendly error messages for common payment errors
-const getFriendlyErrorMessage = (errorMessage: string, declineCode?: string): string => {
+const getFriendlyErrorMessage = (
+  errorMessage: string,
+  paymentMethod: 'card' | 'easypaisa',
+  declineCode?: string,
+): string => {
   const lowerError = errorMessage.toLowerCase();
   const lowerDecline = (declineCode || '').toLowerCase();
+
+  if (paymentMethod === 'easypaisa') {
+    if (lowerError.includes('insufficient') || lowerError.includes('balance')) {
+      return 'Easypaisa account mein balance kam hai. Balance check karke dobara try karein.';
+    }
+    if (lowerError.includes('mobile') || lowerError.includes('phone') || lowerError.includes('cnic')) {
+      return 'Easypaisa mobile number ya CNIC details durust nahi hain. Details check karke dobara try karein.';
+    }
+    if (lowerError.includes('timeout') || lowerError.includes('network') || lowerError.includes('connection')) {
+      return 'Easypaisa se connection nahi ho saka. Internet check karke dobara try karein.';
+    }
+    if (lowerError.includes('disabled') || lowerError.includes('not configured')) {
+      return errorMessage;
+    }
+    return 'Easypaisa payment shuru nahi ho saki. Number check karke dobara try karein.';
+  }
   
   if (lowerDecline.includes('do_not_honor') || lowerDecline.includes('do not honor')) {
     return 'Your bank declined this transaction. Please call your bank to authorize or use a different card.';
@@ -268,7 +288,17 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
 
       if (intentError) {
         console.error('[XPay] Payment intent invoke failed:', intentError);
-        throw new Error(intentError.message || 'Network error while initializing payment');
+        let gatewayMessage = intentError.message || 'Network error while initializing payment';
+        const errorContext = (intentError as { context?: Response }).context;
+        if (errorContext) {
+          try {
+            const errorBody = await errorContext.clone().json();
+            if (typeof errorBody?.error === 'string') gatewayMessage = errorBody.error;
+          } catch {
+            // Keep the SDK message if the response body is unavailable.
+          }
+        }
+        throw new Error(gatewayMessage);
       }
 
       if (!data) {
@@ -365,14 +395,14 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
       // Card actually failed (3DS decline, card decline, network error).
       // Mark the pending order as `failed` so admin panel doesn't show it as pending forever.
       // NO refund email + NO admin push here — the customer was never charged.
-      if (!paymentWasConfirmed) {
+      if (!paymentWasConfirmed && paymentIntentId) {
         try {
           await supabase.functions.invoke('mark-order-cancelled', {
             body: {
               transactionId: orderId,
               paymentIntentId,
               targetStatus: 'failed',
-              reason: err?.message || 'card_confirm_failed',
+              reason: err?.message || (isEasypaisa ? 'easypaisa_confirm_failed' : 'card_confirm_failed'),
             },
           });
         } catch (cancelErr) {
@@ -380,7 +410,7 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
         }
       }
 
-      const errorMessage = getFriendlyErrorMessage(err.message || '');
+      const errorMessage = getFriendlyErrorMessage(err.message || '', paymentMethodType);
       setError(errorMessage);
       onError(errorMessage);
     } finally {
