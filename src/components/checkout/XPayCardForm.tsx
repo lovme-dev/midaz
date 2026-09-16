@@ -101,6 +101,8 @@ interface XPayCardFormPropsExtended extends XPayCardFormProps {
   userId?: string | null;
   onCardSaved?: () => void;
   onCardComplete?: (isComplete: boolean) => void;
+  /** XPay element/gateway to use: card (default) or the Easypaisa wallet */
+  paymentMethodType?: 'card' | 'easypaisa';
 }
 
 const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>(({
@@ -122,8 +124,10 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
   saveCard = false,
   userId,
   onCardSaved,
-  onCardComplete
+  onCardComplete,
+  paymentMethodType = 'card'
 }, ref) => {
+  const isEasypaisa = paymentMethodType === 'easypaisa';
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [isReady, setIsReady] = useState(false);
@@ -142,22 +146,34 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
   }), [isReady, loading, isCardComplete]);
 
   // Payment options - plain object like the working project
-  const paymentOptions = {
+  const paymentOptions: any = {
     override: true,
-    fields: {
-      creditCard: {
-        placeholder: "1234 1234 1234 1234",
-        label: "Card Number",
-      },
-      exp: {
-        placeholder: "MM/YY",
-        label: "Expiry Date",
-      },
-      cvc: {
-        placeholder: "CVC",
-        label: "Security Code",
-      },
-    },
+    ...(isEasypaisa ? { paymentMethods: ['easypaisa'] } : {}),
+    fields: isEasypaisa
+      ? {
+          mobileNumber: {
+            placeholder: "03XXXXXXXXX",
+            label: "Easypaisa Mobile Number",
+          },
+          cnic: {
+            placeholder: "Last 6 digits of CNIC",
+            label: "CNIC",
+          },
+        }
+      : {
+          creditCard: {
+            placeholder: "1234 1234 1234 1234",
+            label: "Card Number",
+          },
+          exp: {
+            placeholder: "MM/YY",
+            label: "Expiry Date",
+          },
+          cvc: {
+            placeholder: "CVC",
+            label: "Security Code",
+          },
+        },
     style: {
       ".input": {
         "font-family": "'Inter', sans-serif",
@@ -244,6 +260,7 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
           productCode,
           playerId,
           packageId,
+          paymentMethodType,
           successUrl: `${window.location.origin}/thank-you?orderId=${orderId}`,
           cancelUrl: `${window.location.origin}/payment/failed?orderId=${orderId}&reason=3DS_cancelled`,
         },
@@ -276,7 +293,7 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
       };
 
       const confirmResult = await xpay.confirmPayment(
-        "card",
+        isEasypaisa ? "easypaisa" : "card",
         clientSecret,
         customer,
         encryptionKey
@@ -334,7 +351,7 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
         paymentIntentId,
         amount,
         currency,
-        paymentMethod: "Credit Card",
+        paymentMethod: isEasypaisa ? "Easypaisa" : "Credit Card",
         date: new Date().toLocaleString('en-PK', { 
           dateStyle: 'medium', 
           timeStyle: 'short' 

@@ -135,7 +135,7 @@ function AppRoutes() {
   // Hide chatbot on auth/admin and payment card page.
   // For /midasbuy/* country pages: show chatbot on the country home page, but hide on /buy/* flows.
   // Show on browser home page (/) only in standalone/PWA mode.
-  const hideChatbotPrefixes = ['/auth', '/admin', '/api/auth', '/pay/card', '/payment/success'];
+  const hideChatbotPrefixes = ['/auth', '/admin', '/api/auth', '/pay/card', '/pay/easypaisa', '/payment/success'];
 
   // Show chatbot everywhere except auth/admin/payment pages
   const showChatbot = !hideChatbotPrefixes.some((prefix) => location.pathname.startsWith(prefix));
@@ -277,6 +277,7 @@ function AppRoutes() {
       <Route path="/api/auth/callback/google" element={<GoogleAuthCallbackPage />} />
       <Route path="/auth/callback" element={<GoogleAuthCallbackPage />} />
       <Route path="/pay/card" element={<CreditCardPaymentPage />} />
+      <Route path="/pay/easypaisa" element={<CreditCardPaymentPage paymentMethod="easypaisa" />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="*" element={<NotFound />} />
         </Routes>

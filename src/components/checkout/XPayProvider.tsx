@@ -12,9 +12,11 @@ interface XPayProviderProps {
   children: ReactNode;
   email?: string;
   customerName?: string;
+  /** Which XPay gateway config to load: card (default) or easypaisa */
+  method?: 'card' | 'easypaisa';
 }
 
-export const XPayProvider = ({ children, email, customerName }: XPayProviderProps) => {
+export const XPayProvider = ({ children, email, customerName, method = 'card' }: XPayProviderProps) => {
   const [config, setConfig] = useState<XPayConfig | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -62,7 +64,7 @@ export const XPayProvider = ({ children, email, customerName }: XPayProviderProp
     const fetchConfig = async () => {
       try {
         // Fetch XPay public config from edge function
-        const { data, error } = await supabase.functions.invoke('xpay-config');
+        const { data, error } = await supabase.functions.invoke('xpay-config', { body: { method } });
         
         if (error || !data?.publishableKey) {
           throw new Error('Could not load payment configuration');
@@ -83,7 +85,7 @@ export const XPayProvider = ({ children, email, customerName }: XPayProviderProp
     };
 
     fetchConfig();
-  }, [sdkReady]);
+  }, [sdkReady, method]);
 
   if (loading) {
     return (
