@@ -25,6 +25,7 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { UCPackage, ucPackages, getVipCoinCount } from "@/data/ucPackages";
 import wowIcon from "@/assets/wow-uc-icon.png";
+import easypaisaLogo from '@/assets/easypaisa-logo.png';
 import { legacyPackages as diamondPackages, legacyPackages as robuxPackages } from "@/data/legacyGamePackages";
 
 import { toast } from "@/hooks/use-toast";
@@ -1753,6 +1754,51 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                           </div>
                         </div>
                       </div>
+                      )}
+
+                      {/* Easypaisa - Only for Pakistan */}
+                      {isPakistan && easypaisaEnabled && (
+                        <div
+                          onClick={() => setSelectedMethod('easypaisa')}
+                          className={`relative rounded-xl p-4 pt-6 transition-all duration-200 border-[1.5px] overflow-hidden cursor-pointer ${
+                            selectedMethod === 'easypaisa'
+                              ? 'bg-[#151a2e] border-[#307bf5]'
+                              : 'bg-[#1c2133] border-transparent hover:bg-[#252a3d]'
+                          }`}
+                        >
+                          <div className="absolute top-0 left-0 bg-gradient-to-r from-[#EAA07E] to-[#C07040] text-white text-[11px] font-medium px-2 py-[2px] rounded-br-lg z-10 flex items-center gap-1 shadow-sm">
+                            <span className="font-serif italic font-bold text-[#6D3418] text-[12px] leading-none">V</span>
+                            <span className="text-white/95 tracking-wide text-[11px]">{t('checkout.vipExtraPoints', 'VIP Extra Points')}</span>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between w-full">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={easypaisaLogo}
+                                alt="Easypaisa"
+                                loading="lazy"
+                                width={816}
+                                height={816}
+                                className="w-[40px] h-[40px] object-contain"
+                              />
+                              <div>
+                                <div className="text-[14px] font-normal text-white leading-tight">Easypaisa</div>
+                                <div className="text-[11px] text-gray-400 mt-0.5">Mobile Wallet</div>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-col items-end">
+                              <span className="text-[#F0B90B] font-bold text-sm">
+                                {selectedPackage.price.toLocaleString()} PKR
+                              </span>
+                              {selectedPackage.originalPrice && selectedPackage.originalPrice > selectedPackage.price && (
+                                <span className="text-gray-500 text-xs line-through">
+                                  {selectedPackage.originalPrice.toLocaleString()} PKR
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
                       )}
 
                       {/* PayFast - Only for Pakistan */}
