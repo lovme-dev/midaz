@@ -201,7 +201,8 @@ serve(async (req) => {
         original_amount: body.amount,
       },
       success_url: successUrl.toString(),
-      payment_method_types: isEasypaisa ? ["easypaisa-wallet"] : ["card"],
+      // XPay expects a single string here: "card", "bank" (wallets like Easypaisa) or "token"
+      payment_method_types: isEasypaisa ? "bank" : ["card"],
     };
 
     // Create HMAC signature
