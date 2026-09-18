@@ -168,7 +168,9 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
   // Payment options - plain object like the working project
   const paymentOptions: any = {
     override: true,
-    ...(isEasypaisa ? { paymentMethods: ['easypaisa'] } : {}),
+    // Card page must show ONLY the card option. The Easypaisa wallet has its
+    // own dedicated page/flow, so never let the SDK render its Easypaisa tab here.
+    paymentMethods: isEasypaisa ? ['easypaisa'] : ['card'],
     fields: isEasypaisa
       ? {
           mobileNumber: {
