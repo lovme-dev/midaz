@@ -18,6 +18,15 @@ https://midazbuy.com/* https://www.midazbuy.com/:splat 301!
 /pubg-accounts             /pubg-accounts/index.html            200
 /pubg-uc-prices            /pubg-uc-prices/index.html           200
 /pubg-uc-price-in-:slug    /pubg-uc-price-in-:slug/index.html   200
+/blogs                     /blogs/index.html                    200
+/faqs                      /faqs/index.html                     200
+/contact-us                /contact-us/index.html               200
+/press                     /press/index.html                    200
+/careers                   /careers/index.html                  200
+/partners                  /partners/index.html                 200
+/terms-of-service          /terms-of-service/index.html         200
+/refund-policy             /refund-policy/index.html            200
+/copyright-notice          /copyright-notice/index.html         200
 
 
 # SPA fallback - must be last
