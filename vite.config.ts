@@ -450,6 +450,18 @@ const countryPrerenderPlugin = (): Plugin => ({
   <body><p>This page has moved to <a href="${escapeHtml(target)}">${escapeHtml(label)}</a>.</p></body>
 </html>`;
 
+    // ---- Country root URLs (/midasbuy/{cc}) ----
+    // The app redirects them to the PUBG store page, so serve a canonical + noindex
+    // stub instead of the generic SPA shell (which produced 222 duplicate titles).
+    for (const [code, country] of countryEntries) {
+      const cc = code.toLowerCase();
+      const target = `/midasbuy/${cc}/buy/pubgm`;
+      const stub = buildRedirectHtml(target, `Midasbuy ${country.name || code} - PUBG Mobile UC Store`);
+      fs.mkdirSync(path.resolve(`dist/midasbuy/${cc}`), { recursive: true });
+      fs.writeFileSync(path.resolve(`dist/midasbuy/${cc}/index.html`), stub, 'utf8');
+      fs.writeFileSync(path.resolve(`dist/midasbuy/${cc}.html`), stub, 'utf8');
+    }
+
     for (const country of UC_PRICE_COUNTRIES) {
       const target = `/midasbuy/${country.lowerCode}/buy/pubgm`;
       const redirectHtml = buildRedirectHtml(target, `PUBG UC Price in ${country.name} | Midasbuy`);
