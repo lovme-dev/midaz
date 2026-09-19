@@ -15,7 +15,9 @@ interface Group {
 }
 
 const groups: Group[] = [
-  { file: "sitemap_countries_home.xml", build: (cc) => `/midasbuy/${cc}`, priority: "1.0", changefreq: "daily" },
+  // NOTE: /midasbuy/{cc} (country root) is an in-app redirect to the PUBG store page,
+  // so it is intentionally NOT submitted; it would be 222 duplicate/thin URLs.
+
   { file: "sitemap_countries_pubg.xml", build: (cc) => `/midasbuy/${cc}/buy/pubgm`, priority: "1.0", changefreq: "daily" },
   { file: "sitemap_countries_wow.xml", build: (cc) => `/midasbuy/${cc}/buy/pubgm/wow`, priority: "0.9", changefreq: "daily" },
   { file: "sitemap_countries_redeem.xml", build: (cc) => `/midasbuy/${cc}/buy/pubgm/redeem`, priority: "0.8", changefreq: "weekly" },

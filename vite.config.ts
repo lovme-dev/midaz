@@ -400,6 +400,15 @@ const countryPrerenderPlugin = (): Plugin => ({
       { path: '/privacy-policy', title: 'Privacy Policy | Midasbuy', description: 'Read the Midasbuy privacy policy to understand how we protect your personal data.', heading: 'Privacy Policy' },
       { path: '/security', title: 'Security - Safe Gaming Top-Ups | Midasbuy', description: 'Learn how Midasbuy keeps your payments and personal data secure during gaming top-ups.', heading: 'Security at Midasbuy' },
       { path: '/pubg-accounts', title: 'PUBG Mobile Accounts for Sale | Midasbuy', description: 'Browse verified PUBG Mobile accounts available on Midasbuy with secure delivery.', heading: 'PUBG Mobile Accounts' },
+      { path: '/blogs', title: 'PUBG Mobile UC Guides & Blog | Midasbuy', description: 'Guides, news and tips about PUBG Mobile UC top-ups, prices, events and redeem codes.', heading: 'Midasbuy Blog & Guides' },
+      { path: '/faqs', title: 'Frequently Asked Questions - UC Top-Up Help | Midasbuy', description: 'Answers about PUBG Mobile UC top-up delivery times, payments, refunds and redeem codes.', heading: 'Frequently Asked Questions' },
+      { path: '/contact-us', title: 'Contact Midasbuy Support | Midasbuy', description: 'Contact the Midasbuy support team about UC orders, payments, refunds and account help.', heading: 'Contact Midasbuy' },
+      { path: '/press', title: 'Press & Media | Midasbuy', description: 'Press information, brand assets and media contacts for Midasbuy gaming top-up services.', heading: 'Press & Media' },
+      { path: '/careers', title: 'Careers at Midasbuy | Midasbuy', description: 'Explore career opportunities at Midasbuy, the global gaming top-up store.', heading: 'Careers at Midasbuy' },
+      { path: '/partners', title: 'Partner With Midasbuy | Midasbuy', description: 'Partnership and reseller opportunities with Midasbuy for gaming top-up distribution.', heading: 'Partner With Midasbuy' },
+      { path: '/terms-of-service', title: 'Terms of Service | Midasbuy', description: 'Read the Midasbuy terms of service covering orders, payments, delivery and account use.', heading: 'Terms of Service' },
+      { path: '/refund-policy', title: 'Refund Policy - UC Orders | Midasbuy', description: 'Read how Midasbuy handles refunds, cancelled orders and failed UC top-up deliveries.', heading: 'Refund Policy' },
+      { path: '/copyright-notice', title: 'Copyright Notice | Midasbuy', description: 'Copyright and intellectual property notice for content published on Midasbuy.', heading: 'Copyright Notice' },
     ];
 
     for (const page of staticPages) {
