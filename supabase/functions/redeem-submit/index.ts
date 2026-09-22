@@ -115,7 +115,12 @@ Deno.serve(async (req) => {
         duplicate,
         status,
         source_site: result.source_site ?? null,
-        notify_admins: !duplicate && status === 'pending',
+        // Notify only when this code was first registered by THIS site.
+        // If the registry says it came from another site, that site already notified.
+        notify_admins:
+          !duplicate &&
+          status === 'pending' &&
+          (!result.source_site || result.source_site === SITE),
       }),
       { status: 200, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     );
