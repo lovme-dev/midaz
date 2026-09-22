@@ -125,15 +125,14 @@ export function RedeemCodesManagement() {
   };
 
   const updateStatus = async (id: string, status: string) => {
-    const { error } = await supabase
-      .from('redeem_codes')
-      .update({ 
-        status, 
-        reviewed_at: new Date().toISOString() 
-      })
-      .eq('id', id);
+    // Status changes go through the shared central registry so every site sees them
+    const code = redeemCodes.find(c => c.id === id);
+    const { data, error } = await supabase.functions.invoke('redeem-set-status', {
+      body: { id, redeem_code: code?.redeem_code, status, notes: 'marked by admin' },
+    });
 
-    if (error) {
+    if (error || (data && (data as { success?: boolean }).success === false)) {
+      console.error('Failed to update status:', error, data);
       toast({
         variant: 'destructive',
         title: 'Error',

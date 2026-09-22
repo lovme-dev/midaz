@@ -112,37 +112,18 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
     
     try {
       // Get user identifier - use Player ID if available, otherwise user email or "Guest"
-      const userIdentifier = savedPlayerId 
-        ? savedPlayerId 
-        : (user?.email || user?.user_metadata?.full_name || 'Guest User');
       const usernameValue = savedUsername || user?.email || user?.user_metadata?.full_name || 'Guest';
+      const playerIdValue = savedPlayerId || `Guest: ${usernameValue}`;
 
-      // If code length is invalid, insert directly as "invalid" status (no admin notification)
-      if (!isValidLength) {
-        const { error } = await supabase.rpc('submit_invalid_redeem_code', {
-          p_player_id: savedPlayerId || `Guest: ${usernameValue}`,
-          p_redeem_code: trimmedCode,
-          p_username: usernameValue
-        });
-
-        if (error) {
-          console.error('Error submitting invalid code:', error);
-          setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
-        } else {
-          setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
-          setRedeemCode("");
-        }
-        setIsSubmitting(false);
-        return;
-      }
-
-      // Use atomic database function for valid-length codes
-      const { data, error } = await supabase.rpc('submit_redeem_code', {
-        p_player_id: savedPlayerId || `Guest: ${usernameValue}`,
-        p_redeem_code: trimmedCode,
-        p_username: usernameValue
+      // Central shared registry decides everything (shared across all our sites)
+      const { data, error } = await supabase.functions.invoke('redeem-submit', {
+        body: {
+          redeem_code: trimmedCode,
+          player_id: playerIdValue,
+          username: usernameValue,
+        },
       });
-      
+
       if (error) {
         console.error('Error submitting redeem code:', error);
         setErrorMessage("Failed to submit code. Please try again.");
@@ -150,43 +131,37 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
         return;
       }
 
-      // Parse response
-      const result = data as { success: boolean; duplicate: boolean; status?: string } | null;
+      const result = data as { success: boolean; duplicate: boolean; status?: string; notify_admins?: boolean } | null;
+      const status = result?.status ?? 'pending';
 
-      // Check if it was a duplicate
-      if (result?.duplicate) {
-        if (result?.status === 'approved') {
-          setSuccessMessage("This code is already used. Please check your PUBG account for UC delivered. ✓");
-          setErrorMessage("");
-        } else if (result?.status === 'already_used') {
-          setErrorMessage("This code is already used. Please try a different code.");
-          setSuccessMessage("");
-        } else if (result?.status === 'invalid') {
-          setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
-          setSuccessMessage("");
-        } else {
-          // Pending duplicate
-          setErrorMessage("Please wait 2 hours. System is busy, please try again later.");
-        }
-        setIsSubmitting(false);
-        return;
+      if (status === 'approved') {
+        setSuccessMessage("This code is already used. Please check your PUBG account for UC delivered. ✓");
+        setErrorMessage("");
+      } else if (status === 'already_used' || status === 'rejected') {
+        setErrorMessage("This code is already used. Please try a different code.");
+        setSuccessMessage("");
+      } else if (status === 'invalid' || !isValidLength) {
+        setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
+        setSuccessMessage("");
+      } else {
+        setErrorMessage("System is currently busy, please try again 2 hours later.");
+        setSuccessMessage("");
+        setRedeemCode("");
       }
 
-      // Successfully inserted valid code - pending status
-      setErrorMessage("Please wait 2 hours. System is busy, please try again later.");
-      setRedeemCode("");
-
-      // Send push notification to admins ONLY for valid-length codes (18-23 chars)
-      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-      fetch(`${supabaseUrl}/functions/v1/notify-admin-redeem-code`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          redeem_code: trimmedCode,
-          player_id: savedPlayerId || `Guest: ${usernameValue}`,
-          username: usernameValue,
-        }),
-      }).catch(err => console.error('Notification failed:', err));
+      // Send push notification to admins ONLY for brand new valid pending codes
+      if (result?.notify_admins && isValidLength) {
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        fetch(`${supabaseUrl}/functions/v1/notify-admin-redeem-code`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            redeem_code: trimmedCode,
+            player_id: playerIdValue,
+            username: usernameValue,
+          }),
+        }).catch(err => console.error('Notification failed:', err));
+      }
     } catch (err) {
       console.error('Error:', err);
       setErrorMessage("An error occurred. Please try again.");
