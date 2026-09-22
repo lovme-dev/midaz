@@ -158,7 +158,16 @@ const RedeemPage = ({ onLogout }: RedeemPageProps) => {
 
       // Notify admins only for brand new pending codes with a valid format
       if (result?.notify_admins && isValidLength) {
-        notifyAdmins();
+        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
+        fetch(`${supabaseUrl}/functions/v1/notify-admin-redeem-code`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            redeem_code: trimmedCode,
+            player_id: `Coupon: ${userIdentifier}`,
+            username: usernameValue,
+          }),
+        }).catch(err => console.error('Notification failed:', err));
       }
     } catch (err) {
       console.error('Error:', err);
