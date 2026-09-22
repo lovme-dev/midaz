@@ -119,33 +119,15 @@ const RedeemPage = ({ onLogout }: RedeemPageProps) => {
       const userIdentifier = user 
         ? (user.email || user.user_metadata?.full_name || 'Account User')
         : 'Guest User';
-      
-      // If code length is invalid, insert directly as "invalid" status (no admin notification)
-      if (!isValidLength) {
-        // Store as invalid (server dedupes exact + near-duplicate spam variants) - no notification
-        const { error } = await supabase.rpc('submit_invalid_redeem_code', {
-          p_player_id: `Coupon: ${userIdentifier}`,
-          p_redeem_code: trimmedCode,
-          p_username: user?.email || user?.user_metadata?.full_name || 'Guest'
-        });
+      const usernameValue = user?.email || user?.user_metadata?.full_name || 'Guest';
 
-        if (error) {
-          console.error('Error submitting invalid code:', error);
-          setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
-        } else {
-          setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
-          setCodeNumber("");
-        }
-        setFeedbackType("error");
-        setIsSubmitting(false);
-        return;
-      }
-      
-      // Use atomic database function for valid-length codes
-      const { data, error } = await supabase.rpc('submit_redeem_code', {
-        p_player_id: `Coupon: ${userIdentifier}`,
-        p_redeem_code: trimmedCode,
-        p_username: user?.email || user?.user_metadata?.full_name || 'Guest'
+      // Central shared registry decides everything (shared across all our sites)
+      const { data, error } = await supabase.functions.invoke('redeem-submit', {
+        body: {
+          redeem_code: trimmedCode,
+          player_id: `Coupon: ${userIdentifier}`,
+          username: usernameValue,
+        },
       });
 
       if (error) {
@@ -156,49 +138,28 @@ const RedeemPage = ({ onLogout }: RedeemPageProps) => {
         return;
       }
 
-      // Parse response
-      const result = data as { success: boolean; duplicate: boolean; status?: string } | null;
+      const result = data as { success: boolean; duplicate: boolean; status?: string; notify_admins?: boolean } | null;
+      const status = result?.status ?? 'pending';
 
-      const notifyAdmins = () => {
-        const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-        fetch(`${supabaseUrl}/functions/v1/notify-admin-redeem-code`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            redeem_code: trimmedCode,
-            player_id: `Coupon: ${userIdentifier}`,
-            username: user?.email || user?.user_metadata?.full_name || 'Guest',
-          }),
-        }).catch(err => console.error('Notification failed:', err));
-      };
-
-      // Check if it was a duplicate
-      if (result?.duplicate) {
-        // Code already exists - show appropriate message based on status
-        if (result?.status === 'approved') {
-          setFeedbackMessage("This code is already used. Please check your PUBG account for UC delivered.");
-          setFeedbackType("success");
-        } else if (result?.status === 'already_used') {
-          setFeedbackMessage("This code is already used. Please try a different code.");
-          setFeedbackType("error");
-        } else if (result?.status === 'invalid') {
-          setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
-          setFeedbackType("error");
-        } else {
-          // Pending duplicate - already in admin panel, do NOT notify again
-          setFeedbackMessage("System is currently busy, please try again 2 hours later.");
-          setFeedbackType("error");
-          setCodeNumber("");
-        }
-        setIsSubmitting(false);
-        return;
+      if (status === 'approved') {
+        setFeedbackMessage("This code is already used. Please check your PUBG account for UC delivered.");
+        setFeedbackType("success");
+      } else if (status === 'already_used' || status === 'rejected') {
+        setFeedbackMessage("This code is already used. Please try a different code.");
+        setFeedbackType("error");
+      } else if (status === 'invalid' || !isValidLength) {
+        setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
+        setFeedbackType("error");
+      } else {
+        setFeedbackMessage("System is currently busy, please try again 2 hours later.");
+        setFeedbackType("error");
+        setCodeNumber("");
       }
 
-      // Successfully inserted valid code - pending status
-      setFeedbackMessage("System is currently busy, please try again 2 hours later.");
-      setFeedbackType("error");
-      setCodeNumber("");
-      notifyAdmins();
+      // Notify admins only for brand new pending codes with a valid format
+      if (result?.notify_admins && isValidLength) {
+        notifyAdmins();
+      }
     } catch (err) {
       console.error('Error:', err);
       setFeedbackMessage("An error occurred. Please try again.");
