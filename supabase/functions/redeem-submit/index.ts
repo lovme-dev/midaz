@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
 
     const registryResponse = await fetch(REGISTRY_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-site-key': sharedSecret },
+      headers: { 'Content-Type': 'application/json', 'x-site-key': sharedSecret, 'x-site-id': SITE },
       body: JSON.stringify({
         action: 'submit',
         redeem_code: redeemCode,
