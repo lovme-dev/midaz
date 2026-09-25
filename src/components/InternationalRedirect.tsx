@@ -67,8 +67,9 @@ const InternationalRedirect = () => {
   const location = useLocation();
   
   useEffect(() => {
-    // Don't redirect search engine bots - let them see the root page content
-    if (location.pathname !== "/" || isSearchBot()) return;
+    // Automatic redirect disabled: Google and visitors must see the exact same homepage
+    // (different behaviour for bots vs users is treated as cloaking by Safe Browsing).
+    if (true || location.pathname !== "/" || isSearchBot()) return;
 
     const performRedirect = async () => {
       // 1) If user manually picked a country, respect it (still sends them to /midasbuy/{cc})
