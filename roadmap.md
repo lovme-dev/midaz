@@ -4,3 +4,5 @@
 2. [done] 222 country store pages prerendered as static HTML (already in place) + UC price content merged into them.
 3. [done] Separate /pubg-uc-price-in-* URLs removed — now redirect + canonical to the country store page; sitemap_uc_price.xml deleted.
 4. [open] Resubmit sitemaps to Google Search Console after the user publishes (blocked on publish).
+5. [open] Fix Google Safe Browsing "deceptive pages" warning on midazbuy.com.
+6. [open] Connect Google Search Console in the new workspace.
