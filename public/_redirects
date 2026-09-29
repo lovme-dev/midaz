@@ -2,6 +2,15 @@
 http://midazbuy.com/* https://www.midazbuy.com/:splat 301!
 https://midazbuy.com/* https://www.midazbuy.com/:splat 301!
 
+# Retired game URLs -> permanent redirect to PUBG store (avoid soft-duplicate pages in Google)
+/midasbuy/:cc/buy/freefire   /midasbuy/:cc/buy/pubgm   301
+/midasbuy/:cc/buy/roblox     /midasbuy/:cc/buy/pubgm   301
+/midasbuy/:cc/buy/valorant   /midasbuy/:cc/buy/pubgm   301
+/roblox                      /                         301
+/valorant                    /                         301
+/free-fire                   /                         301
+/about-midazbuy              /about-midasbuy           301
+
 # Serve prerendered country HTML files (build-time generated for SEO)
 # These MUST be matched BEFORE the SPA fallback so Googlebot gets unique HTML
 /midasbuy/:cc/buy/:game    /midasbuy/:cc/buy/:game/index.html   200
