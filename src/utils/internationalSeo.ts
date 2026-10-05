@@ -1,5 +1,6 @@
 // International SEO utilities for country-specific optimization
 import { COUNTRY_DATA } from './gameSeoConfigs';
+import { getCountryAlternates } from './countryAlternates';
 
 export interface CountrySEOConfig {
   title: string;
@@ -453,24 +454,8 @@ export const getCountrySEOConfig = (countryCode?: string): CountrySEOConfig => {
 
 // Generate simplified hreflang tags (only for main markets to avoid spam)
 export const getHreflangTags = (canonicalUrl: string) => {
-  const baseUrl = "https://www.midazbuy.com";
-  const mainMarkets = ["PK", "IN", "US", "GB", "DE", "FR", "TR", "SA", "AU"]; // Only major markets
-
-  const hreflangTags = mainMarkets.map((country) => {
-    const config = COUNTRY_SEO_CONFIGS[country];
-    return {
-      hreflang: config.hreflang,
-      href: `${baseUrl}${canonicalUrl}`,
-    };
-  });
-
-  // Add x-default for global
-  hreflangTags.push({
-    hreflang: "x-default",
-    href: `${baseUrl}${canonicalUrl}`,
-  });
-
-  return hreflangTags;
+  const match = canonicalUrl.match(/^\/midasbuy\/[a-z]{2}\/buy\/pubgm(\/(?:wow|redeem|shop|events))?$/i);
+  return match ? getCountryAlternates(match[1] || '') : [];
 };
 
 // Simplified structured data
@@ -485,11 +470,6 @@ export const getInternationalStructuredData = (config: CountrySEOConfig, canonic
     author: {
       "@type": "Organization",
       name: "Midasbuy Official",
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://www.midazbuy.com/search?q={search_term_string}",
-      "query-input": "required name=search_term_string",
     },
   };
 };

@@ -3,6 +3,7 @@
 import fs from "fs";
 import path from "path";
 import { COUNTRY_DATA } from "../src/utils/gameSeoConfigs";
+import { getCountryAlternates } from '../src/utils/countryAlternates';
 
 const BASE = "https://www.midazbuy.com";
 const codes = Object.keys(COUNTRY_DATA).map((c) => c.toLowerCase());
@@ -28,10 +29,15 @@ const groups: Group[] = [
 let total = 0;
 
 for (const group of groups) {
+  const section = group.build('us').replace('/midasbuy/us/buy/pubgm', '');
+  const alternates = getCountryAlternates(section)
+    .map((tag) => `    <xhtml:link rel="alternate" hreflang="${tag.hreflang}" href="${tag.href}" />`)
+    .join('\n');
   const urls = codes
     .map(
       (cc) => `  <url>
     <loc>${BASE}${group.build(cc)}</loc>
+${alternates}
     <changefreq>${group.changefreq}</changefreq>
     <priority>${group.priority}</priority>
   </url>`,
@@ -39,7 +45,7 @@ for (const group of groups) {
     .join("\n");
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}
 </urlset>`;
 
@@ -49,6 +55,13 @@ ${urls}
 }
 
 console.log(`🌍 Total country URLs in sitemaps: ${total}`);
+
+// Keep the existing sitemap index synchronized with generated country groups.
+const sitemapFiles = [...groups.map((group) => group.file), 'sitemap_static.xml'];
+fs.writeFileSync(path.resolve('public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapFiles.map((file) => `  <sitemap>\n    <loc>${BASE}/${file}</loc>\n  </sitemap>`).join('\n')}
+</sitemapindex>\n`, 'utf8');
 
 // UC price content now lives inside each country store page; no separate sitemap.
 

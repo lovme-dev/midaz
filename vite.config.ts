@@ -7,6 +7,7 @@ import { VitePWA } from "vite-plugin-pwa";
 import type { Plugin } from "vite";
 import { COUNTRY_DATA, getGameSEOConfig } from "./src/utils/gameSeoConfigs";
 import { buildCountryPageContent } from "./src/utils/prerenderSeoContent";
+import { getCountryAlternates } from './src/utils/countryAlternates';
 import type { PrerenderContent, GameSlug } from "./src/utils/prerenderSeoContent";
 import {
   UC_PRICE_COUNTRIES,
@@ -244,6 +245,15 @@ const createPrerenderedHtml = ({
 }) => {
   let html = template;
 
+  const countryRoute = new URL(canonicalUrl).pathname.match(/^\/midasbuy\/[a-z]{2}\/buy\/pubgm(\/(?:wow|redeem|shop|events))?$/i);
+  if (countryRoute) {
+    html = html.replace(/<link\b[^>]*\bhreflang=["'][^"']*["'][^>]*>/gi, '');
+    const alternates = getCountryAlternates(countryRoute[1] || '')
+      .map((tag) => `<link rel="alternate" hreflang="${tag.hreflang}" href="${tag.href}">`)
+      .join('\n  ');
+    html = html.replace('</head>', `  ${alternates}\n</head>`);
+  }
+
   html = html.replace(/<html\s+lang="[^"]*">/i, `<html lang="${escapeHtml(lang)}">`);
   html = html.replace(/<title>.*?<\/title>/is, `<title>${escapeHtml(title)}</title>`);
   html = upsertHeadTag(html, /<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${escapeHtml(description)}">`);
@@ -294,7 +304,7 @@ const countryPrerenderPlugin = (): Plugin => ({
 
         const gameHtml = createPrerenderedHtml({
           template,
-          lang: country.language || 'en',
+          lang: 'en',
           title: gameTitle,
           description: gameDescription,
           canonicalUrl: `${baseUrl}${gamePath}`,
@@ -376,7 +386,7 @@ const countryPrerenderPlugin = (): Plugin => ({
         });
         const sectionHtml = createPrerenderedHtml({
           template,
-          lang: country.language || 'en',
+          lang: 'en',
           title: section.title,
           description: section.description,
           canonicalUrl: `${baseUrl}${sectionPath}`,
