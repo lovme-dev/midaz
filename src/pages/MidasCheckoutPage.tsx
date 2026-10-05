@@ -371,7 +371,6 @@ const MidasCheckoutPage: React.FC<MidasCheckoutPageProps> = ({ onLogout }) => {
 
                     <div className="mt-4 flex items-center gap-3">
                         <EasyPaisaLogo />
-                        <span className="text-sm font-medium">Easypaisa</span>
                     </div>
                   </div>
                 )}

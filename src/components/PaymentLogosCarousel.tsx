@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useResponsive } from '@/hooks/use-mobile';
 import { useToast } from "@/hooks/use-toast";
 import './PaymentLogosCarousel.css';
+import { easypaisaLogoUrl } from '@/components/checkout/EasypaisaBrand';
 
 const PaymentLogosCarousel = () => {
   const { isMobile, isTablet } = useResponsive();
@@ -82,7 +83,7 @@ const PaymentLogosCarousel = () => {
       link: "https://gold.razer.com/" 
     },
     { 
-      src: "/lovable-uploads/64d8c033-d782-423f-b765-28400efa4bb7.png", 
+      src: easypaisaLogoUrl,
       alt: "Easypaisa",
       link: "https://easypaisa.com.pk/" 
     },
@@ -158,7 +159,7 @@ const PaymentLogosCarousel = () => {
                 }}
                 loading="lazy"
                 decoding="async"
-                className="bg-white/10 backdrop-blur-sm rounded-md p-1.5"
+                className={logo.alt === 'Easypaisa' ? 'easypaisa-wordmark' : 'bg-white/10 backdrop-blur-sm rounded-md p-1.5'}
               />
             </div>
           ))}

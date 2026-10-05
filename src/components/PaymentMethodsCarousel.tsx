@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useToast } from "@/hooks/use-toast";
 import './SocialMediaIcons.css';
+import { easypaisaLogoUrl } from '@/components/checkout/EasypaisaBrand';
 
 const PaymentMethodsCarousel = () => {
   const [imagesLoaded, setImagesLoaded] = useState(0);
@@ -29,7 +30,7 @@ const PaymentMethodsCarousel = () => {
     { src: "/lovable-uploads/pk-jazz.png", alt: "Jazz", link: "#", needsBg: true },
     { src: "/lovable-uploads/pk-creditcards.png", alt: "Credit Cards", link: "#", needsBg: true },
     { src: "/lovable-uploads/pk-telenor.jpeg", alt: "Telenor", link: "#", needsBg: true },
-    { src: "/lovable-uploads/pk-easypaisa.png", alt: "Easypaisa", link: "#", needsBg: true },
+    { src: easypaisaLogoUrl, alt: "Easypaisa", link: "#", needsBg: false },
     { src: "/lovable-uploads/pk-razergold.jpeg", alt: "Razer Gold", link: "#", needsBg: false },
     { src: "/lovable-uploads/pk-jazzcash.png", alt: "JazzCash", link: "#", needsBg: true },
   ];
@@ -102,7 +103,7 @@ const PaymentMethodsCarousel = () => {
               <img 
                 src={method.src}
                 alt={method.alt} 
-                className={`h-full w-auto object-contain ${method.needsBg ? 'needs-bg' : ''}`}
+                className={`h-full w-auto object-contain ${method.needsBg ? 'needs-bg' : ''} ${method.alt === 'Easypaisa' ? 'easypaisa-wordmark' : ''}`}
                 width="40"
                 height="28"
                 style={{ display: 'block', maxWidth: '100%', maxHeight: '100%' }}
