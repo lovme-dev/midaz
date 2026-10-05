@@ -15,8 +15,8 @@
   "slug": "pubg-mobile-uc-guide-au",
   "id": "165a771eb22295e9cecf9fa5e2a7b629",
   "author": "Midazbuy Editorial",
-  "published": false,
-  "editorial_status": "checked",
+  "published": true,
+  "editorial_status": "reviewed",
   "created_at": "2026-10-05T21:44:25Z",
   "updated_at": "2026-10-05T21:52:41Z",
   "featured_image_url": "/images/pubg-player-id-step1.jpeg",
@@ -30,5 +30,5 @@
       "title": "Refund policy"
     }
   ],
-  "word_count": 1235
+  "word_count": 1475
 }
