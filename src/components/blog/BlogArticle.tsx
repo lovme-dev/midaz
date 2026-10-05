@@ -48,7 +48,7 @@ export default function BlogArticle({ blog, related = [] }: { blog: BlogRecord; 
       <meta property="og:url" content={canonical} />
       <meta name="twitter:card" content="summary" />
       <script type="application/ld+json">{JSON.stringify(schema)}</script>
-      <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Midazbuy', item: 'https://www.midazbuy.com/' }, { '@type': 'ListItem', position: 2, name: labels.back, item: 'https://www.midazbuy.com/blogs' }, { '@type': 'ListItem', position: 3, name: blog.title, item: canonical }] })}</script>
+      <script type="application/ld+json">{JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Midazbuy', item: 'https://www.midazbuy.com/' }, { '@type': 'ListItem', position: 2, name: 'PUBG Mobile UC Guides', item: 'https://www.midazbuy.com/blogs' }, { '@type': 'ListItem', position: 3, name: blog.title, item: canonical }] })}</script>
     </Helmet>
     <div className="max-w-6xl mx-auto px-4 sm:px-8 py-8 md:py-12">
       <Link to="/blogs" className="inline-flex items-center gap-2 text-muted-foreground mb-8"><ArrowLeft className="w-4 h-4" />{labels.back}</Link>
