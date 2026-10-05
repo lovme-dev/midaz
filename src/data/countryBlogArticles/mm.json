@@ -1,7 +1,7 @@
 {
   "title": "မြန်မာနိုင်ငံရှိ PUBG Mobile ကစားသမားများအတွက် UC ဝယ်ယူခြင်းဆိုင်ရာ အပြည့်အစုံလမ်းညွှန် (၂၀၂၆)",
   "meta_title": "မြန်မာ PUBG Mobile UC ဝယ်ယူခြင်းနှင့် Player ID လမ်းညွှန် ၂၀၂၆",
-  "meta_description": "မြန်မာနိုင်ငံတွင် PUBG Mobile UC ကို စနစ်တကျဝယ်ယူနည်း၊ Player ID စစ်ဆေးပုံနှင့် ငွေပေးချေမှုဆိုင်ရာ အခက်အခဲများကို ဖြေရှင်းနည်းများအား ဤလမ်းညွှန်တွင် အသေးစိတ်ဖတ်ရှုပါ။",
+  "meta_description": "မြန်မာနိုင်ငံတွင် PUBG Mobile UC ကို စနစ်တကျဝယ်ယူနည်း၊ Player ID စစ်ဆေးပုံနှင့် ငွေပေးချေမှုဆိုင်ရာ အခက်အခဲများကို ဖြေရှင်းနည်းများအား ဤလမ်းညွှန်တွင် အသေးစိတ်ဖတ်ရှုပ",
   "excerpt": "မြန်မာနိုင်ငံရှိ PUBG Mobile ကစားသမားများအတွက် UC ဝယ်ယူရာတွင် သိထားသင့်သည့် Player ID တိကျမှု၊ ငွေပေးချေမှုနည်းလမ်းများနှင့် ဝယ်ယူပြီးနောက် ဖြစ်ပေါ်လာနိုင်သည့် ပြဿနာများကို ဖြေရှင်းနိုင်မည့် နည်းလမ်းကောင်းများ။",
   "tags": [
     "PUBG Mobile UC ဝယ်နည်း",
@@ -16,8 +16,8 @@
   "slug": "pubg-mobile-uc-guide-mm",
   "id": "f2cf665f827ade7a115d9117f6cb0f25",
   "author": "Midazbuy Editorial",
-  "published": false,
-  "editorial_status": "checked",
+  "published": true,
+  "editorial_status": "reviewed",
   "created_at": "2026-10-05T21:45:09Z",
   "updated_at": "2026-10-05T21:45:09Z",
   "featured_image_url": "/images/pubg-player-id-step1.jpeg",
@@ -30,5 +30,6 @@
       "url": "https://www.midazbuy.com/refund-policy",
       "title": "Refund policy"
     }
-  ]
+  ],
+  "word_count": 2295
 }
