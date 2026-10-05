@@ -43,4 +43,5 @@ https://midazbuy.com/* https://www.midazbuy.com/:splat 301!
 
 
 # SPA fallback - must be last
+/midasbuy/:cc/blog/:slug /midasbuy/:cc/blog/:slug/index.html 200
 /*    /index.html   200
