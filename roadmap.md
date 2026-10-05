@@ -3,8 +3,10 @@
 1. [done] Remove play button from Mira chatbot character video — autoplay loop.
 2. [done] 222 country store pages prerendered as static HTML (already in place) + UC price content merged into them.
 3. [done] Separate /pubg-uc-price-in-* URLs removed — now redirect + canonical to the country store page; sitemap_uc_price.xml deleted.
-4. [open] Resubmit sitemaps to Google Search Console after the user publishes (blocked on publish).
+4. [done] Existing live sitemap resubmitted to Google Search Console; latest source changes reach the sitemap after publishing.
 5. [open] Safe Browsing warning: code fixes done; user must publish, then click Request Review in Search Console.
 6. [done] Connect Google Search Console in the new workspace.
-7. [open] Replace customer-facing Easypaisa logos with the uploaded artwork and verify visibility.
-8. [open] Audit SEO and current Google indexing/performance, correct confirmed issues, refresh and resubmit sitemap.
+7. [done] Uploaded Easypaisa artwork replaces customer-facing placeholders; wallet logo loads and card page has no own Easypaisa branding.
+8. [done] SEO and Google indexing samples reviewed, country alternate links/product markup corrected, 1,128 sitemap URLs regenerated and live sitemap resubmitted.
+9. [open] Publish updated logos, alternate tags and sitemap (requires user publishing).
+10. [open] Obtain complete indexed/excluded counts and reasons (requires Google Search Console Page indexing report export; sitemap indexed field is deprecated).
