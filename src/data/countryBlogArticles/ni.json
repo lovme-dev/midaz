@@ -16,8 +16,8 @@
   "slug": "pubg-mobile-uc-guide-ni",
   "id": "956d6bf3a7f39aa62b7cb0d9c62a6e0a",
   "author": "Midazbuy Editorial",
-  "published": false,
-  "editorial_status": "checked",
+  "published": true,
+  "editorial_status": "reviewed",
   "created_at": "2026-10-05T21:41:33Z",
   "updated_at": "2026-10-05T21:41:33Z",
   "featured_image_url": "/images/pubg-player-id-step1.jpeg",
@@ -30,5 +30,6 @@
       "url": "https://www.midazbuy.com/refund-policy",
       "title": "Refund policy"
     }
-  ]
+  ],
+  "word_count": 2180
 }
