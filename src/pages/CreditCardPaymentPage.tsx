@@ -20,6 +20,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import XPayProvider from '@/components/checkout/XPayProvider';
 import XPayCardForm, { XPayCardFormRef } from '@/components/checkout/XPayCardForm';
+import { EasypaisaBrand } from '@/components/checkout/EasypaisaBrand';
 
 interface SavedCard {
   id: string;
@@ -586,7 +587,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
                       className="w-4 h-4 accent-blue-600 cursor-pointer" 
                     />
                     <label htmlFor="new" className={`text-[12px] lg:text-[14px] font-bold cursor-pointer ${selectedMethod === 'new' ? 'text-blue-700' : 'text-gray-800'}`}>
-                      {isEasypaisa ? 'Pay with Easypaisa' : 'Add a new card'}
+                      {isEasypaisa ? <EasypaisaBrand className="w-28" /> : 'Add a new card'}
                     </label>
                   </div>
                   

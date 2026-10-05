@@ -13,6 +13,10 @@ https://midazbuy.com/* https://www.midazbuy.com/:splat 301!
 
 # Serve prerendered country HTML files (build-time generated for SEO)
 # These MUST be matched BEFORE the SPA fallback so Googlebot gets unique HTML
+/midasbuy/:cc/buy/pubgm/wow     /midasbuy/:cc/buy/pubgm/wow/index.html     200
+/midasbuy/:cc/buy/pubgm/redeem  /midasbuy/:cc/buy/pubgm/redeem/index.html  200
+/midasbuy/:cc/buy/pubgm/shop    /midasbuy/:cc/buy/pubgm/shop/index.html    200
+/midasbuy/:cc/buy/pubgm/events  /midasbuy/:cc/buy/pubgm/events/index.html  200
 /midasbuy/:cc/buy/:game    /midasbuy/:cc/buy/:game/index.html   200
 /midasbuy/:cc              /midasbuy/:cc/index.html             200
 

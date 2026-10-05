@@ -14,47 +14,10 @@ const SELLER = {
   "url": BASE_URL,
 };
 
-// Standard return policy applied to all digital game products.
+// Link the actual conditional digital-goods policy instead of claiming mail returns.
 const RETURN_POLICY = {
   "@type": "MerchantReturnPolicy",
-  "applicableCountry": ["US", "PK", "IN", "AE", "SA", "MY", "PH", "ID", "BR", "GB", "DE", "FR", "TR", "TH", "BD", "EG"],
-  "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
-  "merchantReturnDays": 7,
-  "returnMethod": "https://schema.org/ReturnByMail",
-  "returnFees": "https://schema.org/FreeReturn",
-};
-
-// Digital delivery shipping details (instant, no fee).
-const SHIPPING_DETAILS = {
-  "@type": "OfferShippingDetails",
-  "shippingRate": {
-    "@type": "MonetaryAmount",
-    "value": "0",
-    "currency": "USD",
-  },
-  "shippingDestination": {
-    "@type": "DefinedRegion",
-    "geoMidpoint": {
-      "@type": "GeoCoordinates",
-      "latitude": "0",
-      "longitude": "0",
-    },
-  },
-  "deliveryTime": {
-    "@type": "ShippingDeliveryTime",
-    "handlingTime": {
-      "@type": "QuantitativeValue",
-      "minValue": 0,
-      "maxValue": 0,
-      "unitCode": "MIN",
-    },
-    "transitTime": {
-      "@type": "QuantitativeValue",
-      "minValue": 1,
-      "maxValue": 5,
-      "unitCode": "MIN",
-    },
-  },
+  "merchantReturnLink": `${BASE_URL}/refund-policy`,
 };
 
 // PeopleAudience is the valid object type for "audience" field.
@@ -95,19 +58,10 @@ export const buildMerchantProduct = (p: MerchantProductInput) => ({
     "url": p.url,
     "priceCurrency": p.currency,
     "price": p.price.toFixed(2),
-    "priceValidUntil": "2026-12-31",
     "availability": "https://schema.org/InStock",
     "itemCondition": "https://schema.org/NewCondition",
     "seller": SELLER,
     "hasMerchantReturnPolicy": RETURN_POLICY,
-    "shippingDetails": SHIPPING_DETAILS,
-  },
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.8",
-    "reviewCount": "15420",
-    "bestRating": "5",
-    "worstRating": "1",
   },
 });
 

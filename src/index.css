@@ -3,6 +3,21 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --payment-logo-surface: 0 0% 100%;
+}
+
+.easypaisa-brand {
+  background-color: hsl(var(--payment-logo-surface));
+}
+
+img.easypaisa-wordmark {
+  background-color: hsl(var(--payment-logo-surface));
+  border-radius: 4px;
+  padding: 4px;
+  object-fit: contain;
+}
+
 /* Performance optimizations to prevent forced reflows */
 @layer utilities {
   .optimize-animation {

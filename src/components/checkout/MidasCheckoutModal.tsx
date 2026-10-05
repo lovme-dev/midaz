@@ -25,7 +25,7 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { UCPackage, ucPackages, getVipCoinCount } from "@/data/ucPackages";
 import wowIcon from "@/assets/wow-uc-icon.png";
-import easypaisaLogo from '@/assets/easypaisa-logo.png';
+import { EasypaisaBrand } from './EasypaisaBrand';
 import { legacyPackages as diamondPackages, legacyPackages as robuxPackages } from "@/data/legacyGamePackages";
 
 import { toast } from "@/hooks/use-toast";
@@ -1773,16 +1773,8 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
 
                           <div className="mt-4 flex items-center justify-between w-full">
                             <div className="flex items-center gap-3">
-                              <img
-                                src={easypaisaLogo}
-                                alt="Easypaisa"
-                                loading="lazy"
-                                width={816}
-                                height={816}
-                                className="w-[40px] h-[40px] object-contain"
-                              />
                               <div>
-                                <div className="text-[14px] font-normal text-white leading-tight">Easypaisa</div>
+                                <EasypaisaBrand className="w-28" />
                                 <div className="text-[11px] text-gray-400 mt-0.5">Mobile Wallet</div>
                               </div>
                             </div>
