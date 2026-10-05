@@ -189,47 +189,62 @@ export type Database = {
         Row: {
           author: string | null
           content: string
+          country_code: string | null
           created_at: string
+          editorial_status: string | null
           excerpt: string | null
           featured_image_url: string | null
           id: string
+          language: string | null
           meta_description: string | null
           meta_title: string | null
           published: boolean | null
           slug: string
+          sources: Json | null
           tags: string[] | null
           title: string
           updated_at: string
+          word_count: number | null
         }
         Insert: {
           author?: string | null
           content: string
+          country_code?: string | null
           created_at?: string
+          editorial_status?: string | null
           excerpt?: string | null
           featured_image_url?: string | null
           id?: string
+          language?: string | null
           meta_description?: string | null
           meta_title?: string | null
           published?: boolean | null
           slug: string
+          sources?: Json | null
           tags?: string[] | null
           title: string
           updated_at?: string
+          word_count?: number | null
         }
         Update: {
           author?: string | null
           content?: string
+          country_code?: string | null
           created_at?: string
+          editorial_status?: string | null
           excerpt?: string | null
           featured_image_url?: string | null
           id?: string
+          language?: string | null
           meta_description?: string | null
           meta_title?: string | null
           published?: boolean | null
           slug?: string
+          sources?: Json | null
           tags?: string[] | null
           title?: string
           updated_at?: string
+          word_count?: number | null
         }
         Relationships: []
       }
