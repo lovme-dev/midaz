@@ -21,9 +21,15 @@ import {
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { formatDistanceToNow } from 'date-fns';
+import DOMPurify from 'dompurify';
+import { blogPath, blogWordCount, blogDirection } from '@/utils/blogContent';
+import { COUNTRY_DATA } from '@/utils/gameSeoConfigs';
 
 interface Blog {
   id: string;
+  country_code?: string | null;
+  language?: string | null;
+  editorial_status?: string | null;
   title: string;
   slug: string;
   excerpt: string;
@@ -39,6 +45,9 @@ interface Blog {
 }
 
 interface BlogFormData {
+  country_code?: string | null;
+  language?: string;
+  editorial_status?: string;
   title: string;
   slug?: string;
   excerpt: string;
@@ -65,6 +74,29 @@ const BlogManagement = () => {
     tags: []
   });
   const [tagInput, setTagInput] = useState('');
+  const [preview, setPreview] = useState(false);
+  const [importing, setImporting] = useState(false);
+  const importCountryGuides = async () => {
+    setImporting(true);
+    try {
+      const modules = import.meta.glob('/src/data/countryBlogArticles/*.json');
+      let count = 0;
+      for (const load of Object.values(modules)) {
+        const module = await load() as { default: Record<string, unknown> };
+        const record = module.default;
+        const slug = String(record.slug);
+        const { data: existing, error: lookupError } = await supabase.from('blogs').select('id').eq('slug', slug).maybeSingle();
+        if (lookupError) throw lookupError;
+        if (existing) continue;
+        const { id: ignoredId, ...fields } = record;
+        const { error } = await supabase.from('blogs').insert({ ...fields, published: false, title: String(record.title), slug, content: String(record.content), country_code: String(record.country_code), language: String(record.language), word_count: blogWordCount(String(record.content), String(record.language)) });
+        if (error) throw error;
+        count++;
+      }
+      toast.success(`${count} country guides imported as drafts`);
+      await fetchBlogs();
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'Import failed'); } finally { setImporting(false); }
+  };
 
   useEffect(() => {
     fetchBlogs();
@@ -95,9 +127,16 @@ const BlogManagement = () => {
       return;
     }
 
+    const wordCount = blogWordCount(formData.content, formData.language || 'en');
+    if (formData.country_code && formData.published && (wordCount <= 1000 || formData.editorial_status !== 'reviewed' || !formData.meta_title || !formData.meta_description)) { toast.error('Review, 1000+ words and SEO metadata are required before publishing'); return; }
     try {
       const blogData = {
         ...formData,
+        country_code: formData.country_code || null,
+        language: formData.language || 'en',
+        word_count: wordCount,
+        content: DOMPurify.sanitize(formData.content),
+        updated_at: new Date().toISOString(),
         slug: formData.slug || undefined, // Let the trigger generate slug if not provided
         meta_title: formData.meta_title || undefined,
         meta_description: formData.meta_description || undefined,
@@ -164,6 +203,9 @@ const BlogManagement = () => {
   const startEditing = (blog: Blog) => {
     setEditingBlog(blog);
     setFormData({
+      country_code: blog.country_code,
+      language: blog.language || 'en',
+      editorial_status: blog.editorial_status || 'draft',
       title: blog.title,
       slug: blog.slug,
       excerpt: blog.excerpt,
@@ -229,6 +271,7 @@ const BlogManagement = () => {
     <div className="space-y-6">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Blog Management</h2>
+        <Button variant="outline" disabled={importing} onClick={importCountryGuides}>{importing ? 'Importing…' : 'Import country guide drafts'}</Button>
         <Button onClick={startCreating} className="flex items-center gap-2">
           <Plus className="h-4 w-4" />
           Create New Blog
@@ -269,6 +312,11 @@ const BlogManagement = () => {
                 </div>
               </div>
 
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div><Label htmlFor="country">Country</Label><select id="country" className="h-10 w-full border border-input rounded-md bg-background px-3" value={formData.country_code || ''} onChange={e => setFormData(p => ({ ...p, country_code: e.target.value || null }))}><option value="">Global</option>{Object.entries(COUNTRY_DATA).map(([cc, c]) => <option key={cc} value={cc.toLowerCase()}>{c.name}</option>)}</select></div>
+                <div><Label htmlFor="language">Language code</Label><Input id="language" value={formData.language || 'en'} onChange={e => setFormData(p => ({ ...p, language: e.target.value }))} /></div>
+                <div><Label htmlFor="review">Editorial status</Label><select id="review" className="h-10 w-full border border-input rounded-md bg-background px-3" value={formData.editorial_status || 'draft'} onChange={e => setFormData(p => ({ ...p, editorial_status: e.target.value }))}><option value="draft">Draft</option><option value="checked">Checks complete</option><option value="reviewed">Reviewed</option></select></div>
+              </div>
               <div>
                 <Label htmlFor="excerpt">Excerpt</Label>
                 <Textarea
@@ -281,7 +329,7 @@ const BlogManagement = () => {
               </div>
 
               <div>
-                <Label htmlFor="content">Content *</Label>
+                <div className="flex items-center justify-between"><Label htmlFor="content">Content * · {blogWordCount(formData.content, formData.language || 'en')} words</Label><Button type="button" variant="ghost" size="sm" onClick={() => setPreview(p => !p)}><Eye className="h-4 w-4 mr-2" />Preview</Button></div>
                 <Textarea
                   id="content"
                   value={formData.content}
@@ -292,6 +340,7 @@ const BlogManagement = () => {
                 />
               </div>
 
+              {preview && <article lang={formData.language || 'en'} dir={blogDirection(formData.language)} className="prose dark:prose-invert max-w-none border-y border-border py-6" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(formData.content) }} />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="author">Author</Label>
@@ -437,7 +486,7 @@ const BlogManagement = () => {
                       asChild
                     >
                       <a
-                        href={`/blog/${blog.slug}`}
+                        href={blogPath(blog)}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center gap-1"
@@ -475,7 +524,8 @@ const BlogManagement = () => {
                 <Edit2 className="h-12 w-12 mx-auto mb-4 opacity-50" />
                 <h3 className="text-lg font-semibold mb-2">No blogs yet</h3>
                 <p className="mb-4">Create your first blog post to get started.</p>
-                <Button onClick={startCreating}>
+                <Button variant="outline" disabled={importing} onClick={importCountryGuides}>{importing ? 'Importing…' : 'Import country guide drafts'}</Button>
+        <Button onClick={startCreating}>
                   <Plus className="h-4 w-4 mr-2" />
                   Create First Blog
                 </Button>
