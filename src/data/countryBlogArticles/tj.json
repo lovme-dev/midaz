@@ -1,7 +1,7 @@
 {
   "title": "Дастури мукаммали хариди PUBG Mobile UC дар Тоҷикистон: Нақшаи буҷет ва муқоисаи бастаҳо",
   "meta_title": "Хариди PUBG Mobile UC дар Тоҷикистон: Дастури нарх ва буҷет 2026",
-  "meta_description": "Дастури касбӣ барои хариди PUBG Mobile UC дар Тоҷикистон. Омӯзиши нархҳои TJS, муқоисаи бастаҳо ва банақшагирии буҷет барои бозингарони тоҷик дар моҳи октябри соли 2026.",
+  "meta_description": "Дастури касбӣ барои хариди PUBG Mobile UC дар Тоҷикистон. Омӯзиши нархҳои TJS, муқоисаи бастаҳо ва банақшагирии буҷет барои бозингарони тоҷик дар моҳи октябри соли 2",
   "excerpt": "Ин дастури муфассал ба бозингарони Тоҷикистон кӯмак мекунад, ки бастаҳои PUBG Mobile UC-ро дуруст интихоб кунанд, арзиши воҳиди асъорро ҳисоб кунанд ва буҷети худро барои гирифтани ашёи нодир самаранок идора намоянд.",
   "tags": [
     "PUBG Mobile UC Тоҷикистон",
@@ -16,8 +16,8 @@
   "slug": "pubg-mobile-uc-guide-tj",
   "id": "5d73e63351ff40783b462f7f1db112ba",
   "author": "Midazbuy Editorial",
-  "published": false,
-  "editorial_status": "checked",
+  "published": true,
+  "editorial_status": "reviewed",
   "created_at": "2026-10-05T21:45:23Z",
   "updated_at": "2026-10-05T21:45:23Z",
   "featured_image_url": "/images/pubg-player-id-step1.jpeg",
@@ -30,5 +30,6 @@
       "url": "https://www.midazbuy.com/refund-policy",
       "title": "Refund policy"
     }
-  ]
+  ],
+  "word_count": 1569
 }
