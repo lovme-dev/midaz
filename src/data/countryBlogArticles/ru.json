@@ -16,8 +16,8 @@
   "slug": "pubg-mobile-uc-guide-ru",
   "id": "40b6d132401cee319f4036980188069e",
   "author": "Midazbuy Editorial",
-  "published": false,
-  "editorial_status": "checked",
+  "published": true,
+  "editorial_status": "reviewed",
   "created_at": "2026-10-05T21:40:30Z",
   "updated_at": "2026-10-05T21:52:19Z",
   "featured_image_url": "/images/pubg-player-id-step1.jpeg",
@@ -31,5 +31,5 @@
       "title": "Refund policy"
     }
   ],
-  "word_count": 1028
+  "word_count": 1549
 }

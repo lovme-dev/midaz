@@ -16,8 +16,8 @@
   "slug": "pubg-mobile-uc-guide-np",
   "id": "np-pubg-uc-2026-editorial",
   "author": "Midazbuy Editorial",
-  "published": false,
-  "editorial_status": "checked",
+  "published": true,
+  "editorial_status": "reviewed",
   "created_at": "2026-10-05T10:00:00Z",
   "updated_at": "2026-10-05T21:52:20Z",
   "featured_image_url": "/images/nepal-pubg-uc-guide.jpg",
@@ -31,5 +31,5 @@
       "title": "Midasbuy Nepal Top-up"
     }
   ],
-  "word_count": 1016
+  "word_count": 1430
 }
