@@ -260,6 +260,7 @@ function AppRoutes() {
       <Route path="/blogs" element={<BlogsPage />} />
       <Route path="/shop/videos" element={<VideosPage onLogout={logout} />} />
       <Route path="/blog/:slug" element={<BlogPostPage />} />
+      <Route path="/midasbuy/:countryCode/blog/:slug" element={<BlogPostPage />} />
       <Route path="/ip-detector" element={<IPDetectorPage onLogout={logout} />} />
       <Route path="/customer-reviews" element={<CustomerReviewsPage onLogout={logout} />} />
       <Route path="/profile" element={<ProfilePage />} />
