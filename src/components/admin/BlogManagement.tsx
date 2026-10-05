@@ -340,7 +340,7 @@ const BlogManagement = () => {
                 />
               </div>
 
-              {preview && <article lang={formData.language || 'en'} dir={blogDirection(formData.language)} className="prose dark:prose-invert max-w-none border-y border-border py-6" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(formData.content) }} />}
+              {preview && <article lang={formData.language || 'en'} dir={blogDirection(formData.language)} className="blog-copy prose dark:prose-invert max-w-none border-y border-border py-6" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(formData.content) }} />}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="author">Author</Label>

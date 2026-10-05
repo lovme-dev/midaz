@@ -64,7 +64,7 @@ export default function BlogArticle({ blog, related = [] }: { blog: BlogRecord; 
       </header>
       {blog.featured_image_url && <img src={blog.featured_image_url} alt={blog.title} className="w-full max-w-4xl aspect-[16/7] object-cover rounded-lg mb-10" />}
       <div className="grid lg:grid-cols-[minmax(0,1fr)_260px] gap-10">
-        <article className="min-w-0 prose dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-a:text-primary max-w-none leading-8 prose-h2:scroll-mt-24 break-words" dangerouslySetInnerHTML={{ __html: html }} />
+        <article className="min-w-0 blog-copy prose dark:prose-invert prose-headings:text-foreground prose-p:text-foreground prose-li:text-foreground prose-a:text-primary max-w-none leading-8 prose-h2:scroll-mt-24 break-words" dangerouslySetInnerHTML={{ __html: html }} />
         <aside className="lg:order-last order-first min-w-0">
           <nav aria-label={labels.contents} className="lg:sticky lg:top-24 border-s border-border ps-5">
             <h2 className="font-semibold mb-4">{labels.contents}</h2>
