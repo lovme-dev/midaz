@@ -18,4 +18,7 @@
   <sitemap>
     <loc>https://www.midazbuy.com/sitemap_static.xml</loc>
   </sitemap>
+  <sitemap>
+    <loc>https://www.midazbuy.com/sitemap_blogs.xml</loc>
+  </sitemap>
 </sitemapindex>
