@@ -18,9 +18,7 @@ export default function BlogsPage() {
   useEffect(() => {
     supabase.from('blogs').select('*').eq('published', true).order('created_at', { ascending: false }).then(({ data, error }) => {
       if (error) { setFailed(true); return; }
-      const records = new Map((snapshot as BlogRecord[]).map(b => [b.slug, b]));
-      (data || []).forEach(b => records.set(b.slug, b as BlogRecord));
-      setBlogs([...records.values()]);
+      setBlogs((data || []).filter(b => !b.country_code || (b.editorial_status === 'reviewed' && blogWordCount(b.content, b.language || 'en') > 1000)) as BlogRecord[]);
     });
   }, []);
   const filtered = blogs.filter(b => (language === 'all' || b.language === language) && `${b.title} ${b.excerpt} ${b.country_code} ${b.country_code ? COUNTRY_DATA[b.country_code.toUpperCase()]?.name : ''}`.toLocaleLowerCase().includes(query.toLocaleLowerCase()));

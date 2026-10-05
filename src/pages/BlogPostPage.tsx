@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 import { supabase } from '@/integrations/supabase/client';
 import snapshot from '@/data/blogSnapshot.json';
 import BlogArticle from '@/components/blog/BlogArticle';
-import { blogPath, type BlogRecord } from '@/utils/blogContent';
+import { blogPath, blogWordCount, type BlogRecord } from '@/utils/blogContent';
 
 export default function BlogPostPage() {
   const { slug, countryCode } = useParams();
@@ -21,7 +21,7 @@ export default function BlogPostPage() {
     if (countryCode) request = request.eq('country_code', countryCode);
     request.maybeSingle().then(({ data, error }) => {
       if (cancelled) return;
-      if (data) setBlog(data as BlogRecord);
+      if (!error) setBlog(data && (!data.country_code || (data.editorial_status === 'reviewed' && blogWordCount(data.content, data.language || 'en') > 1000)) ? data as BlogRecord : undefined);
       if (error) setError(true);
       setLoading(false);
     });
