@@ -4,6 +4,8 @@ import fs from "fs";
 import path from "path";
 import { COUNTRY_DATA } from "../src/utils/gameSeoConfigs";
 import { getCountryAlternates } from '../src/utils/countryAlternates';
+import { readPublishedBlogs } from './blogPrerender';
+import { blogPath } from '../src/utils/blogContent';
 
 const BASE = "https://www.midazbuy.com";
 const codes = Object.keys(COUNTRY_DATA).map((c) => c.toLowerCase());
@@ -57,7 +59,12 @@ ${urls}
 console.log(`🌍 Total country URLs in sitemaps: ${total}`);
 
 // Keep the existing sitemap index synchronized with generated country groups.
-const sitemapFiles = [...groups.map((group) => group.file), 'sitemap_static.xml'];
+const blogs = readPublishedBlogs();
+const sitemapFiles = [...groups.map((group) => group.file), 'sitemap_static.xml', ...(blogs.length ? ['sitemap_blogs.xml'] : [])];
+if (blogs.length) {
+  fs.writeFileSync(path.resolve('public/sitemap_blogs.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${blogs.map(b => `  <url>\n    <loc>${BASE}${blogPath(b)}</loc>\n  </url>`).join('\n')}\n</urlset>\n`);
+  console.log(`Reviewed blog sitemap: ${blogs.length} URLs`);
+}
 fs.writeFileSync(path.resolve('public/sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemapFiles.map((file) => `  <sitemap>\n    <loc>${BASE}/${file}</loc>\n  </sitemap>`).join('\n')}

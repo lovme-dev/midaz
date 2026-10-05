@@ -5,6 +5,7 @@ import fs from "fs";
 import { componentTagger } from "lovable-tagger";
 import { VitePWA } from "vite-plugin-pwa";
 import type { Plugin } from "vite";
+import { prerenderBlogs } from './scripts/blogPrerender';
 import { COUNTRY_DATA, getGameSEOConfig } from "./src/utils/gameSeoConfigs";
 import { buildCountryPageContent } from "./src/utils/prerenderSeoContent";
 import { getCountryAlternates } from './src/utils/countryAlternates';
@@ -536,6 +537,7 @@ const countryPrerenderPlugin = (): Plugin => ({
       fs.writeFileSync(distIndexPath, homeShell.replace('</body>', `${footerNav}\n</body>`), 'utf8');
     }
 
+    prerenderBlogs(template, createPrerenderedHtml);
     console.log(`🕷️ Generated prerendered HTML for ${countryEntries.length} countries × PUBG route + ${staticPages.length} static pages + BGMI + /countries hub`);
   }
 });
