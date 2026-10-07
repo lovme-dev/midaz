@@ -116,6 +116,17 @@ serve(async (req) => {
       }
     }
 
+    // Hide refund_review / refunded / cancelled / failed orders older than 20 days from customers
+    if (order) {
+      const hiddenStatuses = ["refund_review", "refunded", "cancelled", "failed"];
+      const status = String(order.status ?? "").toLowerCase();
+      const createdAt = new Date(String(order.created_at ?? "")).getTime();
+      const cutoff = Date.now() - 20 * 24 * 60 * 60 * 1000;
+      if (hiddenStatuses.includes(status) && Number.isFinite(createdAt) && createdAt < cutoff) {
+        order = null;
+      }
+    }
+
     return new Response(JSON.stringify({ success: true, order }), {
       status: 200,
       headers: { ...corsHeaders, "Content-Type": "application/json" },

@@ -323,13 +323,13 @@ export default function OrderCenterPage({ onLogout }: OrderCenterPageProps) {
         if (user) {
           setCurrentUserId(user.id);
           
-          // Hide refund_review / refunded orders from customer view after 22 days
-          const cutoff22 = new Date(Date.now() - 22 * 24 * 60 * 60 * 1000).toISOString();
+          // Hide refund_review / refunded / cancelled / failed orders from customer view after 20 days
+          const cutoff20 = new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString();
           const { data: ordersRaw, error } = await supabase
             .from('orders')
             .select('*')
             .eq('user_id', user.id)
-            .or(`status.not.in.(refund_review,refunded),created_at.gte.${cutoff22}`)
+            .or(`status.not.in.(refund_review,refunded,cancelled,failed),created_at.gte.${cutoff20}`)
             .order('created_at', { ascending: false });
           
           if (!isMounted) return;
