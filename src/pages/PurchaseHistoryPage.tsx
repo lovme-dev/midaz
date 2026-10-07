@@ -82,10 +82,12 @@ const PurchaseHistoryPage = ({ onLogout }: PurchaseHistoryProps) => {
 
       try {
         // Fetch orders (simple select, no joins)
+        const cutoff20 = new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString();
         const { data: ordersRaw, error } = await supabase
           .from('orders')
           .select('*')
           .eq('user_id', user.id)
+          .or(`status.not.in.(refund_review,refunded,cancelled,failed),created_at.gte.${cutoff20}`)
           .order('created_at', { ascending: false });
 
         if (error) {
