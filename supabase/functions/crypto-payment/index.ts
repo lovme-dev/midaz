@@ -137,6 +137,12 @@ Deno.serve(async (req) => {
       return json({ error: "This package is too small for crypto payment. Please choose a bigger package." }, 400);
     if (!body.playerId || !body.productName) return json({ error: "Missing order details" }, 400);
 
+    // Guests must provide a valid email; signed-in users fall back to their account email
+    const customerEmail = String(user?.email || body.customerEmail || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))
+      return json({ error: "A valid email is required to pay with crypto." }, 400);
+    const orderUserId = user?.id || GUEST_ID;
+
     const rates = await usdRates();
     const usd = Math.round((pkr / rates.PKR) * 100) / 100;
     if (usd < MIN_USD || usd > MAX_USD) return json({ error: `Amount must be between $${MIN_USD} and $${MAX_USD}.` }, 400);
