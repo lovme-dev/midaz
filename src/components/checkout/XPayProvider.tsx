@@ -13,7 +13,7 @@ interface XPayProviderProps {
   email?: string;
   customerName?: string;
   /** Which XPay gateway config to load: card (default) or easypaisa */
-  method?: 'card' | 'easypaisa';
+  method?: 'card' | 'easypaisa' | 'jazzcash';
 }
 
 export const XPayProvider = ({ children, email, customerName, method = 'card' }: XPayProviderProps) => {
@@ -64,7 +64,7 @@ export const XPayProvider = ({ children, email, customerName, method = 'card' }:
     const fetchConfig = async () => {
       try {
         // Fetch XPay public config from edge function
-        const { data, error } = await supabase.functions.invoke('xpay-config', { body: { method } });
+        const { data, error } = await supabase.functions.invoke('xpay-config', { body: { method: method === 'jazzcash' ? 'easypaisa' : method } });
         
         if (error || !data?.publishableKey) {
           throw new Error('Could not load payment configuration');

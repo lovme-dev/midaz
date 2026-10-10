@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { useResponsive } from '@/hooks/use-mobile';
 import { useToast } from "@/hooks/use-toast";
 import './PaymentLogosCarousel.css';
-import { easypaisaLogoUrl } from '@/components/checkout/EasypaisaBrand';
+import { easypaisaLogoUrl, jazzcashLogoUrl } from '@/components/checkout/EasypaisaBrand';
 
 const PaymentLogosCarousel = () => {
   const { isMobile, isTablet } = useResponsive();
@@ -88,7 +88,7 @@ const PaymentLogosCarousel = () => {
       link: "https://easypaisa.com.pk/" 
     },
     { 
-      src: "/lovable-uploads/003a6305-518f-450a-b4c1-2a023cd35475.png", 
+      src: jazzcashLogoUrl,
       alt: "JazzCash",
       link: "https://jazzcash.com.pk/" 
     },

@@ -25,7 +25,8 @@ import {
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { UCPackage, ucPackages, getVipCoinCount } from "@/data/ucPackages";
 import wowIcon from "@/assets/wow-uc-icon.png";
-import { EasypaisaBrand } from './EasypaisaBrand';
+import { EasypaisaBrand, JazzCashBrand } from './EasypaisaBrand';
+import { Button } from '@/components/ui/button';
 import { legacyPackages as diamondPackages, legacyPackages as robuxPackages } from "@/data/legacyGamePackages";
 
 import { toast } from "@/hooks/use-toast";
@@ -47,6 +48,7 @@ import {
 } from "@/utils/tiktokTracking";
 import { usePaymentMethodSettings } from "@/hooks/usePaymentMethodSettings";
 import { useUserRole } from "@/hooks/useUserRole";
+import { isWalletPackageEligible } from '@/utils/walletPackages';
 
 interface MidasCheckoutModalProps {
   open: boolean;
@@ -160,6 +162,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
   const payfastEnabled = isPmEnabled('gopayfast') || isPmEnabled('paypro');
   const binanceEnabled = isPmEnabled('binance');
   const easypaisaEnabled = isPmEnabled('easypaisa');
+  const jazzcashEnabled = isPmEnabled('jazzcash');
   const testPaymentEnabled = isAdmin && isPmEnabled('test_payment');
   const [showPriceDetails, setShowPriceDetails] = useState<boolean>(false);
   const [showPlayerIdModal, setShowPlayerIdModal] = useState<boolean>(false);
@@ -170,6 +173,14 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
 
   // Selected package state
   const [selectedPackage, setSelectedPackage] = useState<UCPackage | null>(packageData);
+  const walletEligible = isPakistan && isWalletPackageEligible(selectedPackage?.id, productType);
+
+  useEffect(() => {
+    if ((selectedMethod === 'easypaisa' && (!walletEligible || !easypaisaEnabled)) ||
+        (selectedMethod === 'jazzcash' && (!walletEligible || !jazzcashEnabled))) {
+      setSelectedMethod('card');
+    }
+  }, [selectedMethod, walletEligible, easypaisaEnabled, jazzcashEnabled]);
 
   // User Info State
   const [userInfo, setUserInfo] = useState<{id: string, name: string} | null>(null);
@@ -999,6 +1010,9 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
   };
 
   const handlePayNow = () => {
+    if (!selectedPackage) return;
+    if (selectedMethod === 'easypaisa' && (!walletEligible || !easypaisaEnabled)) return;
+    if (selectedMethod === 'jazzcash' && (!walletEligible || !jazzcashEnabled)) return;
     if (!userInfo) {
       setShowPlayerIdModal(true);
       return;
@@ -1020,7 +1034,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
     }
 
     // Trigger payment based on selected method
-    if (selectedMethod === 'card' || selectedMethod === 'easypaisa') {
+    if (selectedMethod === 'card' || selectedMethod === 'easypaisa' || selectedMethod === 'jazzcash') {
       // Generate unique token and redirect to credit card payment page
       const paramsToken = Date.now().toString() + Math.random().toString(36).substring(2, 15);
       
@@ -1070,6 +1084,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
         productImage: isShopProduct ? (shopProductImage || undefined) : (isWow ? wowIcon : undefined),
         brandLabel: isShopProduct ? shopProductLabel : (isWow ? 'WOW' : 'UC'),
         productCode: productCodeValue,
+        packageId: selectedPackage.id,
         productAmount: productAmount, // Base+bonus amount for database storage
         playerId: userInfo,
         email: userEmail || guestEmail || quickCheckoutEmail || '',
@@ -1096,7 +1111,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
       localStorage.setItem('credit_card_order_info', JSON.stringify(orderInfo));
       
       // Redirect to the hosted payment page (card or Easypaisa)
-      navigate(`/pay/${selectedMethod === 'easypaisa' ? 'easypaisa' : 'card'}?paramsToken=${paramsToken}`);
+      navigate(`/pay/${selectedMethod}?paramsToken=${paramsToken}`);
     } else if (selectedMethod === 'payfast') {
       // PayFast (GoPayFast) for Pakistan
       handleGoPayFastSubmit();
@@ -1757,7 +1772,7 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                       )}
 
                       {/* Easypaisa - Only for Pakistan */}
-                      {isPakistan && easypaisaEnabled && (
+                      {walletEligible && easypaisaEnabled && (
                         <div
                           onClick={() => setSelectedMethod('easypaisa')}
                           className={`relative rounded-xl p-4 pt-6 transition-all duration-200 border-[1.5px] overflow-hidden cursor-pointer ${
@@ -1775,7 +1790,6 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                             <div className="flex items-center gap-3">
                               <div>
                                 <EasypaisaBrand className="w-28" />
-                                <div className="text-[11px] text-gray-400 mt-0.5">Mobile Wallet</div>
                               </div>
                             </div>
 
@@ -1794,6 +1808,18 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                       )}
 
                       {/* PayFast - Only for Pakistan */}
+                      {walletEligible && jazzcashEnabled && (
+                        <Button
+                          variant="outline"
+                          aria-label="JazzCash"
+                          aria-pressed={selectedMethod === 'jazzcash'}
+                          onClick={() => setSelectedMethod('jazzcash')}
+                          className={`h-auto w-full justify-between p-4 ${selectedMethod === 'jazzcash' ? 'border-primary bg-primary/10' : 'bg-card'}`}
+                        >
+                          <JazzCashBrand className="w-28" />
+                          <span className="font-bold text-primary">{selectedPackage.price.toLocaleString()} PKR</span>
+                        </Button>
+                      )}
                       {isPakistan && payfastEnabled && (
                         <div className="space-y-0">
                           <div 

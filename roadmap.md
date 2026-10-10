@@ -1,5 +1,8 @@
 # Roadmap
 
+13. [done] Replace Easypaisa/JazzCash logos, remove wallet subtitles, restrict wallets to first four PUBG UC packages in checkout and live intent function, and connect JazzCash to the dedicated wallet account with its own admin switch.
+14. [open] Verify a completed JazzCash transaction; requires JazzCash activation on the wallet XPay account and a real customer-authorized wallet payment. No charge was attempted.
+
 1. [done] Remove play button from Mira chatbot character video — autoplay loop.
 2. [done] 222 country store pages prerendered as static HTML (already in place) + UC price content merged into them.
 3. [done] Separate /pubg-uc-price-in-* URLs removed — now redirect + canonical to the country store page; sitemap_uc_price.xml deleted.

@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useToast } from "@/hooks/use-toast";
 import './SocialMediaIcons.css';
-import { easypaisaLogoUrl } from '@/components/checkout/EasypaisaBrand';
+import { easypaisaLogoUrl, jazzcashLogoUrl } from '@/components/checkout/EasypaisaBrand';
 
 const PaymentMethodsCarousel = () => {
   const [imagesLoaded, setImagesLoaded] = useState(0);
@@ -32,7 +32,7 @@ const PaymentMethodsCarousel = () => {
     { src: "/lovable-uploads/pk-telenor.jpeg", alt: "Telenor", link: "#", needsBg: true },
     { src: easypaisaLogoUrl, alt: "Easypaisa", link: "#", needsBg: false },
     { src: "/lovable-uploads/pk-razergold.jpeg", alt: "Razer Gold", link: "#", needsBg: false },
-    { src: "/lovable-uploads/pk-jazzcash.png", alt: "JazzCash", link: "#", needsBg: true },
+    { src: jazzcashLogoUrl, alt: "JazzCash", link: "#", needsBg: true },
   ];
   
   // Default payment methods for other regions (10 icons)

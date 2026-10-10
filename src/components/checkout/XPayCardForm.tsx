@@ -35,26 +35,27 @@ interface XPayCardFormProps {
 // User-friendly error messages for common payment errors
 const getFriendlyErrorMessage = (
   errorMessage: string,
-  paymentMethod: 'card' | 'easypaisa',
+  paymentMethod: 'card' | 'easypaisa' | 'jazzcash',
   declineCode?: string,
 ): string => {
   const lowerError = errorMessage.toLowerCase();
   const lowerDecline = (declineCode || '').toLowerCase();
 
-  if (paymentMethod === 'easypaisa') {
+  if (paymentMethod !== 'card') {
+    const walletName = paymentMethod === 'jazzcash' ? 'JazzCash' : 'Easypaisa';
     if (lowerError.includes('insufficient') || lowerError.includes('balance')) {
-      return 'Easypaisa account mein balance kam hai. Balance check karke dobara try karein.';
+      return `${walletName} account mein balance kam hai. Balance check karke dobara try karein.`;
     }
     if (lowerError.includes('mobile') || lowerError.includes('phone') || lowerError.includes('cnic')) {
-      return 'Easypaisa mobile number ya CNIC details durust nahi hain. Details check karke dobara try karein.';
+      return `${walletName} mobile number ya CNIC details durust nahi hain. Details check karke dobara try karein.`;
     }
     if (lowerError.includes('timeout') || lowerError.includes('network') || lowerError.includes('connection')) {
-      return 'Easypaisa se connection nahi ho saka. Internet check karke dobara try karein.';
+      return `${walletName} se connection nahi ho saka. Internet check karke dobara try karein.`;
     }
     if (lowerError.includes('disabled') || lowerError.includes('not configured')) {
       return errorMessage;
     }
-    return 'Easypaisa payment shuru nahi ho saki. Number check karke dobara try karein.';
+    return `${walletName} payment shuru nahi ho saki. Number check karke dobara try karein.`;
   }
   
   if (lowerDecline.includes('do_not_honor') || lowerDecline.includes('do not honor')) {
@@ -122,7 +123,7 @@ interface XPayCardFormPropsExtended extends XPayCardFormProps {
   onCardSaved?: () => void;
   onCardComplete?: (isComplete: boolean) => void;
   /** XPay element/gateway to use: card (default) or the Easypaisa wallet */
-  paymentMethodType?: 'card' | 'easypaisa';
+  paymentMethodType?: 'card' | 'easypaisa' | 'jazzcash';
 }
 
 const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>(({
@@ -147,7 +148,8 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
   onCardComplete,
   paymentMethodType = 'card'
 }, ref) => {
-  const isEasypaisa = paymentMethodType === 'easypaisa';
+  const isEasypaisa = paymentMethodType !== 'card';
+  const walletName = paymentMethodType === 'jazzcash' ? 'JazzCash' : 'Easypaisa';
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [isReady, setIsReady] = useState(false);
@@ -170,12 +172,12 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
     override: true,
     // Card page must show ONLY the card option. The Easypaisa wallet has its
     // own dedicated page/flow, so never let the SDK render its Easypaisa tab here.
-    paymentMethods: isEasypaisa ? ['easypaisa'] : ['card'],
+    paymentMethods: [paymentMethodType],
     fields: isEasypaisa
       ? {
           mobileNumber: {
             placeholder: "03XXXXXXXXX",
-            label: "Easypaisa Mobile Number",
+            label: `${walletName} Mobile Number`,
           },
           cnic: {
             placeholder: "Last 6 digits of CNIC",
@@ -325,7 +327,7 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
       };
 
       const confirmResult = await xpay.confirmPayment(
-        isEasypaisa ? "easypaisa" : "card",
+        paymentMethodType,
         clientSecret,
         customer,
         encryptionKey
@@ -383,7 +385,7 @@ const XPayCardFormInner = forwardRef<XPayCardFormRef, XPayCardFormPropsExtended>
         paymentIntentId,
         amount,
         currency,
-        paymentMethod: isEasypaisa ? "Easypaisa" : "Credit Card",
+        paymentMethod: isEasypaisa ? walletName : "Credit Card",
         date: new Date().toLocaleString('en-PK', { 
           dateStyle: 'medium', 
           timeStyle: 'short' 
