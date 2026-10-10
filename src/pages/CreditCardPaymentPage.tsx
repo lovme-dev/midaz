@@ -21,6 +21,7 @@ import { toast } from 'sonner';
 import XPayProvider from '@/components/checkout/XPayProvider';
 import XPayCardForm, { XPayCardFormRef } from '@/components/checkout/XPayCardForm';
 import { EasypaisaBrand } from '@/components/checkout/EasypaisaBrand';
+import { isWalletPackageEligible } from '@/utils/walletPackages';
 
 interface SavedCard {
   id: string;
@@ -107,6 +108,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
   const [verificationStep, setVerificationStep] = useState(0);
   const [orderInfo, setOrderInfo] = useState<OrderInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const walletBlocked = isEasypaisa && !isWalletPackageEligible(orderInfo?.packageId, orderInfo?.productType);
   const [userId, setUserId] = useState<string | null>(null);
   
   // XPay state
@@ -602,7 +604,8 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
                   </div>
                 </div>
 
-                {selectedMethod === 'new' && orderInfo && (
+                {walletBlocked && <p className="text-destructive text-sm">Easypaisa is available only for the first four PUBG UC packages.</p>}
+                {selectedMethod === 'new' && orderInfo && !walletBlocked && (
                   <div className="space-y-4 animate-in slide-in-from-top-1 duration-300">
                     {/* XPay Card Form - Using XPayProvider pattern */}
                     {/* Payment is always processed in PKR for proper settlement */}
@@ -824,6 +827,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
             {orderInfo?.email ? maskEmail(orderInfo.email) : 'user@example.com'}
           </span>
           <button
+            disabled={walletBlocked || isProcessing || !isCardComplete}
             onClick={() => {
               if (xpayFormRef.current && selectedMethod === 'new') {
                 clearVerificationTimers();
@@ -889,6 +893,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
             </span>
             
             <button
+              disabled={walletBlocked || isProcessing || !isCardComplete}
               onClick={() => {
                 if (xpayFormRef.current && selectedMethod === 'new') {
                   clearVerificationTimers();

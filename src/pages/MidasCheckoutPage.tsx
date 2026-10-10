@@ -23,6 +23,8 @@ import {
   SingleUCIcon 
 } from '@/components/checkout/CheckoutIcons';
 import { useNavigate, useLocation, useParams } from 'react-router-dom';
+import { isWalletPackageEligible } from '@/utils/walletPackages';
+import { usePaymentMethodSettings } from '@/hooks/usePaymentMethodSettings';
 
 interface MidasCheckoutPageProps {
   onLogout?: () => void;
@@ -35,6 +37,7 @@ const MidasCheckoutPage: React.FC<MidasCheckoutPageProps> = ({ onLogout }) => {
   
   // Determine if user is in Pakistan based on URL country code
   const isPakistan = countryCode?.toLowerCase() === 'pk';
+  const { isEnabled } = usePaymentMethodSettings();
   
   const [selectedMethod, setSelectedMethod] = useState<string>('card');
   const [showPriceDetails, setShowPriceDetails] = useState<boolean>(false);
@@ -357,7 +360,7 @@ const MidasCheckoutPage: React.FC<MidasCheckoutPageProps> = ({ onLogout }) => {
                 </div>
 
                 {/* EasyPaisa - Only visible for Pakistan users */}
-                {isPakistan && (
+                {isPakistan && isEnabled('easypaisa') && isWalletPackageEligible(packageData.id) && (
                   <div 
                     onClick={() => setSelectedMethod('easypaisa')}
                     className={`relative flex items-center gap-3 p-4 rounded-xl cursor-pointer border-[1.5px] overflow-hidden hover:bg-[#252a3d] ${
@@ -376,7 +379,7 @@ const MidasCheckoutPage: React.FC<MidasCheckoutPageProps> = ({ onLogout }) => {
                 )}
 
                 {/* JazzCash - Only visible for Pakistan users */}
-                {isPakistan && (
+                {isPakistan && isEnabled('jazzcash') && isWalletPackageEligible(packageData.id) && (
                   <div 
                     onClick={() => setSelectedMethod('jazzcash')}
                     className={`relative flex items-center gap-3 p-4 rounded-xl cursor-pointer border-[1.5px] overflow-hidden hover:bg-[#252a3d] ${
@@ -390,7 +393,6 @@ const MidasCheckoutPage: React.FC<MidasCheckoutPageProps> = ({ onLogout }) => {
                     
                     <div className="mt-4 flex items-center gap-3">
                         <JazzCashLogo />
-                        <span className="text-sm font-medium">JazzCash</span>
                     </div>
                   </div>
                 )}
