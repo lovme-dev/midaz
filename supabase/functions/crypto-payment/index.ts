@@ -171,18 +171,18 @@ Deno.serve(async (req) => {
     const userAmount = Number(body.displayAmount) || null;
     const userCurrency = String(body.displayCurrency || "USD").slice(0, 8);
     const { data: order, error: oe } = await supabase.from("orders").insert({
-      user_id: user.id, transaction_id: gatewayOrderId, payment_method: "crypto", status: "pending",
+      user_id: orderUserId, transaction_id: gatewayOrderId, payment_method: "crypto", status: "pending",
       amount: Math.round(pkr), price: userAmount ?? pkr, currency_code: userAmount ? userCurrency : "PKR",
       pkr_amount: pkr, exchange_rate: rates.PKR, product_name: body.productName, product_type: body.productType,
       product_amount: body.productAmount, product_code: body.productCode ?? body.packageId ?? null,
       player_id: body.playerId, username: body.customerName || null,
-      customer_email: user.email, customer_name: body.customerName || null,
+      customer_email: customerEmail, customer_name: body.customerName || null,
       gateway_payment_id: String(p.payment_id), gateway_order_id: gatewayOrderId,
     }).select("id").single();
     if (oe) { console.error(oe); return json({ error: "Failed to create order" }, 500); }
 
     await supabase.from("crypto_payments").insert({
-      order_id: order.id, user_id: user.id, gateway_payment_id: String(p.payment_id), gateway_order_id: gatewayOrderId,
+      order_id: order.id, user_id: orderUserId, gateway_payment_id: String(p.payment_id), gateway_order_id: gatewayOrderId,
       pay_currency: coin, pay_amount: p.pay_amount, pay_address: p.pay_address, payin_extra_id: p.payin_extra_id || null,
       usd_amount: usd, user_amount: userAmount, user_currency: userCurrency, status: p.payment_status || "waiting",
       expires_at: p.expiration_estimate_date || new Date(Date.now() + 20 * 60_000).toISOString(),
