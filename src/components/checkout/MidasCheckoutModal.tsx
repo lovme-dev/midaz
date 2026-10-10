@@ -1809,18 +1809,41 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
 
                       {/* PayFast - Only for Pakistan */}
                       {walletEligible && jazzcashEnabled && (
-                        <Button
-                          variant="outline"
+                        <div
+                          role="button"
                           aria-label="JazzCash"
                           aria-pressed={selectedMethod === 'jazzcash'}
                           onClick={() => setSelectedMethod('jazzcash')}
-                          className="wallet-payment-choice h-auto w-full justify-between rounded-xl p-4 pt-6"
+                          className={`relative rounded-xl p-4 pt-6 transition-all duration-200 border-[1.5px] overflow-hidden cursor-pointer ${
+                            selectedMethod === 'jazzcash'
+                              ? 'bg-[#151a2e] border-[#307bf5]'
+                              : 'bg-[#1c2133] border-transparent hover:bg-[#252a3d]'
+                          }`}
                         >
-                          <span className="mt-4 flex w-full items-center justify-between gap-3">
-                            <JazzCashBrand className="w-28" />
-                            <span className="wallet-payment-price text-sm font-bold">{selectedPackage.price.toLocaleString()} PKR</span>
-                          </span>
-                        </Button>
+                          <div className="absolute top-0 left-0 bg-gradient-to-r from-[#EAA07E] to-[#C07040] text-white text-[11px] font-medium px-2 py-[2px] rounded-br-lg z-10 flex items-center gap-1 shadow-sm">
+                            <span className="font-serif italic font-bold text-[#6D3418] text-[12px] leading-none">V</span>
+                            <span className="text-white/95 tracking-wide text-[11px]">{t('checkout.vipExtraPoints', 'VIP Extra Points')}</span>
+                          </div>
+
+                          <div className="mt-4 flex items-center justify-between w-full">
+                            <div className="flex items-center gap-3">
+                              <div>
+                                <JazzCashBrand className="w-28" />
+                              </div>
+                            </div>
+
+                            <div className="flex flex-col items-end">
+                              <span className="text-[#F0B90B] font-bold text-sm">
+                                {selectedPackage.price.toLocaleString()} PKR
+                              </span>
+                              {selectedPackage.originalPrice && selectedPackage.originalPrice > selectedPackage.price && (
+                                <span className="text-gray-500 text-xs line-through">
+                                  {selectedPackage.originalPrice.toLocaleString()} PKR
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </div>
                       )}
                       {isPakistan && payfastEnabled && (
                         <div className="space-y-0">
