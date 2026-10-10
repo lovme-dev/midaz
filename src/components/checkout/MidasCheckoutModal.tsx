@@ -49,6 +49,7 @@ import {
 import { usePaymentMethodSettings } from "@/hooks/usePaymentMethodSettings";
 import { useUserRole } from "@/hooks/useUserRole";
 import { isWalletPackageEligible } from '@/utils/walletPackages';
+import CryptoPayment, { isCryptoPackageEligible } from '@/components/checkout/CryptoPayment';
 
 interface MidasCheckoutModalProps {
   open: boolean;
@@ -174,13 +175,15 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
   // Selected package state
   const [selectedPackage, setSelectedPackage] = useState<UCPackage | null>(packageData);
   const walletEligible = isPakistan && isWalletPackageEligible(selectedPackage?.id, productType);
+  const cryptoEnabled = isPmEnabled('crypto');
 
   useEffect(() => {
     if ((selectedMethod === 'easypaisa' && (!walletEligible || !easypaisaEnabled)) ||
-        (selectedMethod === 'jazzcash' && (!walletEligible || !jazzcashEnabled))) {
+        (selectedMethod === 'jazzcash' && (!walletEligible || !jazzcashEnabled)) ||
+        (selectedMethod === 'crypto' && (!cryptoEnabled || !isCryptoPackageEligible(selectedPackage?.id, selectedPackage?.price)))) {
       setSelectedMethod('card');
     }
-  }, [selectedMethod, walletEligible, easypaisaEnabled, jazzcashEnabled]);
+  }, [selectedMethod, walletEligible, easypaisaEnabled, jazzcashEnabled, cryptoEnabled, selectedPackage]);
 
   // User Info State
   const [userInfo, setUserInfo] = useState<{id: string, name: string} | null>(null);
@@ -1934,6 +1937,58 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                           </div>
                         )}
                       </div>
+                      )}
+
+                      {/* Crypto Payment - all countries, not on first package */}
+                      {cryptoEnabled && isCryptoPackageEligible(selectedPackage.id, selectedPackage.price) && (
+                        <div className="space-y-0">
+                          <div
+                            role="button"
+                            aria-label="Crypto Payment"
+                            onClick={() => {
+                              if (!isLoggedIn) { openAuthModal(); return; }
+                              if (!userInfo) { setShowPlayerIdModal(true); return; }
+                              setSelectedMethod('crypto');
+                            }}
+                            className={`relative flex items-center justify-between p-4 cursor-pointer border-[1.5px] overflow-hidden hover:bg-[#252a3d] ${
+                              selectedMethod === 'crypto' ? 'bg-[#151a2e] border-[#307bf5] rounded-t-xl border-b-0' : 'bg-[#1c2133] border-[#1c2133] rounded-xl'
+                            }`}
+                          >
+                            <div className="flex items-center gap-3">
+                              <img src="https://nowpayments.io/images/coins/usdttrc20.svg" alt="" className="w-8 h-8" />
+                              <div>
+                                <div className="text-[14px] text-white leading-tight">Crypto Payment</div>
+                                <div className="text-[10px] text-gray-500 mt-0.5">USDT, BTC, ETH and more</div>
+                              </div>
+                            </div>
+                            <div className="flex flex-col items-end">
+                              <span className="text-[#F0B90B] font-bold text-sm">{formatPrice(selectedPackage.price)}</span>
+                              {selectedPackage.originalPrice && selectedPackage.originalPrice > selectedPackage.price && (
+                                <span className="text-gray-500 text-xs line-through">{formatPrice(selectedPackage.originalPrice)}</span>
+                              )}
+                            </div>
+                          </div>
+                          {selectedMethod === 'crypto' && userInfo && (
+                            <div className="bg-[#151a2e] border-[1.5px] border-t-0 border-[#307bf5] rounded-b-xl p-4">
+                              <CryptoPayment
+                                displayPrice={formatPrice(selectedPackage.price)}
+                                payload={{
+                                  pkrAmount: selectedPackage.price,
+                                  packageId: selectedPackage.id,
+                                  productName: getItemName(selectedPackage),
+                                  productType,
+                                  productAmount: getProductAmount(selectedPackage),
+                                  productCode: productCodeValue,
+                                  playerId: userInfo.id,
+                                  customerName: userInfo.name,
+                                  displayAmount: Number(convertPrice(selectedPackage.price).toFixed(2)),
+                                  displayCurrency: currencyCode,
+                                }}
+                                onDone={() => { onOpenChange(false); navigate('/order-center'); }}
+                              />
+                            </div>
+                          )}
+                        </div>
                       )}
 
                       {/* Test Payment - Admin Only */}

@@ -317,6 +317,69 @@ export type Database = {
         }
         Relationships: []
       }
+      crypto_payments: {
+        Row: {
+          actually_paid: number | null
+          created_at: string
+          expires_at: string | null
+          gateway_order_id: string
+          gateway_payment_id: string
+          id: string
+          notes: string | null
+          order_id: string
+          pay_address: string | null
+          pay_amount: number | null
+          pay_currency: string
+          payin_extra_id: string | null
+          status: string
+          updated_at: string
+          usd_amount: number
+          user_amount: number | null
+          user_currency: string | null
+          user_id: string
+        }
+        Insert: {
+          actually_paid?: number | null
+          created_at?: string
+          expires_at?: string | null
+          gateway_order_id: string
+          gateway_payment_id: string
+          id?: string
+          notes?: string | null
+          order_id: string
+          pay_address?: string | null
+          pay_amount?: number | null
+          pay_currency: string
+          payin_extra_id?: string | null
+          status?: string
+          updated_at?: string
+          usd_amount: number
+          user_amount?: number | null
+          user_currency?: string | null
+          user_id: string
+        }
+        Update: {
+          actually_paid?: number | null
+          created_at?: string
+          expires_at?: string | null
+          gateway_order_id?: string
+          gateway_payment_id?: string
+          id?: string
+          notes?: string | null
+          order_id?: string
+          pay_address?: string | null
+          pay_amount?: number | null
+          pay_currency?: string
+          payin_extra_id?: string | null
+          status?: string
+          updated_at?: string
+          usd_amount?: number
+          user_amount?: number | null
+          user_currency?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       customer_inquiries: {
         Row: {
           created_at: string
