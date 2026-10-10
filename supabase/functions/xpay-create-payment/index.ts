@@ -2,11 +2,8 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { createHmac } from "https://deno.land/std@0.177.0/node/crypto.ts";
 import { generateDummyEmail, generateDummyPhone } from "../_shared/orderIdentity.ts";
+import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
-};
 
 interface PaymentRequest {
   amount: number;
@@ -44,9 +41,21 @@ serve(async (req) => {
 
   try {
     const body: PaymentRequest = await req.json();
+    if (body.paymentMethodType && !['card', 'easypaisa'].includes(body.paymentMethodType)) {
+      return new Response(JSON.stringify({ success: false, error: 'Unsupported payment method' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // Which XPay gateway this charge runs through.
     const isEasypaisa = body.paymentMethodType === "easypaisa";
+    if (isEasypaisa && (body.productType !== 'pubg_uc' ||
+      !['3350uc', '6720uc', '10904uc', '14668uc'].includes(body.packageId || '') ||
+      body.currency?.toUpperCase() !== 'PKR' || !Number.isFinite(body.amount) || body.amount <= 0 || body.amount > 15390)) {
+      return new Response(JSON.stringify({ success: false, error: 'Easypaisa is available only for the first four PUBG UC packages (PKR 3420–15390).' }), {
+        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // The two payment methods belong to separate XPay accounts. Never fall back
     // from Easypaisa to the card account, because that account is not wallet-enabled.
@@ -61,6 +70,11 @@ serve(async (req) => {
     );
     const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
     const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+    if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+      return new Response(JSON.stringify({ success: false, error: 'Payment service unavailable' }), {
+        status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     // Server-side kill switch
     try {
@@ -248,7 +262,7 @@ serve(async (req) => {
     }
 
     // Initialize Supabase client to store order
-    const supabase = createClient(SUPABASE_URL!, SUPABASE_SERVICE_ROLE_KEY!);
+    const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
 
     // Get user from auth header if available
     const authHeader = req.headers.get("Authorization");
