@@ -1814,10 +1814,12 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                           aria-label="JazzCash"
                           aria-pressed={selectedMethod === 'jazzcash'}
                           onClick={() => setSelectedMethod('jazzcash')}
-                          className={`h-auto w-full justify-between p-4 ${selectedMethod === 'jazzcash' ? 'border-primary bg-primary/10' : 'bg-card'}`}
+                          className="wallet-payment-choice h-auto w-full justify-between rounded-xl p-4 pt-6"
                         >
-                          <JazzCashBrand className="w-28" />
-                          <span className="font-bold text-primary">{selectedPackage.price.toLocaleString()} PKR</span>
+                          <span className="mt-4 flex w-full items-center justify-between gap-3">
+                            <JazzCashBrand className="w-28" />
+                            <span className="wallet-payment-price text-sm font-bold">{selectedPackage.price.toLocaleString()} PKR</span>
+                          </span>
                         </Button>
                       )}
                       {isPakistan && payfastEnabled && (
