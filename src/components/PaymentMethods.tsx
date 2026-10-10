@@ -1,5 +1,5 @@
 import { useToast } from "@/hooks/use-toast";
-import { easypaisaLogoUrl } from '@/components/checkout/EasypaisaBrand';
+import { easypaisaLogoUrl, jazzcashLogoUrl } from '@/components/checkout/EasypaisaBrand';
 
 const PaymentMethods = () => {
   const { toast } = useToast();
@@ -26,7 +26,7 @@ const PaymentMethods = () => {
     { src: "/lovable-uploads/a267526b-908a-4ca3-b4a2-5a2e84d6028d.png", alt: "Razer Gold" },
     { src: "/lovable-uploads/a3bcbe77-a5ec-47d8-869b-12fd83375b7a.png", alt: "Free Fire Diamonds" },
     { src: easypaisaLogoUrl, alt: "Easypaisa" },
-    { src: "/lovable-uploads/003a6305-518f-450a-b4c1-2a023cd35475.png", alt: "JazzCash" },
+    { src: jazzcashLogoUrl, alt: "JazzCash" },
     { src: "/lovable-uploads/a67bd7cd-6266-45f5-920d-5c4e2e13b41b.png", alt: "Razer Gold" },
     { src: "/lovable-uploads/2fec7e58-ac70-42fe-a8b8-8ad1a9d94ef0.png", alt: "Credit Card" },
   ];

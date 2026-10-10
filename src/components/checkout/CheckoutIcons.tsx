@@ -1,16 +1,12 @@
 import React, { useState } from 'react';
-import { EasypaisaBrand } from './EasypaisaBrand';
+import { EasypaisaBrand, JazzCashBrand } from './EasypaisaBrand';
 
 export const EasyPaisaLogo = () => (
   <EasypaisaBrand className="w-28" />
 );
 
 export const JazzCashLogo = () => (
-  <div className="w-8 h-8 rounded bg-white flex items-center justify-center border border-gray-200">
-    <div className="w-6 h-4 bg-red-600 relative">
-      <div className="absolute right-0 top-0 w-2 h-4 bg-yellow-400"></div>
-    </div>
-  </div>
+  <JazzCashBrand className="w-28" />
 );
 
 export const RazerGoldLogo = () => (

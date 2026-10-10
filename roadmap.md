@@ -1,5 +1,7 @@
 # Roadmap
 
+13. [in progress] Replace Easypaisa/JazzCash logos, remove wallet subtitles, restrict wallets to first four PUBG UC packages, and verify JazzCash support on the wallet account.
+
 1. [done] Remove play button from Mira chatbot character video — autoplay loop.
 2. [done] 222 country store pages prerendered as static HTML (already in place) + UC price content merged into them.
 3. [done] Separate /pubg-uc-price-in-* URLs removed — now redirect + canonical to the country store page; sitemap_uc_price.xml deleted.
