@@ -110,15 +110,17 @@ Deno.serve(async (req) => {
       return json({ ok: true, checked: pend?.length || 0 });
     }
 
-    // Signed-in user required for create/status
+    // Signed-in user optional: guests may pay with a valid email (like card checkout)
+    const GUEST_ID = "00000000-0000-0000-0000-000000000000";
     const auth = req.headers.get("Authorization") || "";
     const { data: u } = await supabase.auth.getUser(auth.replace("Bearer ", ""));
-    const user = u?.user;
-    if (!user) return json({ error: "Please sign in to pay with crypto." }, 401);
+    const user = u?.user || null;
 
     if (action === "status") {
       const { data: cp } = await supabase.from("crypto_payments").select("gateway_payment_id,user_id").eq("gateway_payment_id", String(body.paymentId)).maybeSingle();
-      if (!cp || cp.user_id !== user.id) return json({ error: "Not found" }, 404);
+      if (!cp) return json({ error: "Not found" }, 404);
+      // Signed-in users may only read their own payments; guests prove knowledge of the gateway payment id
+      if (user && cp.user_id !== user.id && cp.user_id !== GUEST_ID) return json({ error: "Not found" }, 404);
       return json(await sync(cp.gateway_payment_id));
     }
 
