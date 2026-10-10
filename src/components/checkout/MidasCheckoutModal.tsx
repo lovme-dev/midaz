@@ -1946,7 +1946,10 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                             role="button"
                             aria-label="Crypto Payment"
                             onClick={() => {
-                              if (!isLoggedIn) { openAuthModal(); return; }
+                              if (!isLoggedIn && !isValidEmail(quickCheckoutEmail)) {
+                                setQuickCheckoutEmailError('Please enter a valid email above to continue');
+                                return;
+                              }
                               if (!userInfo) { setShowPlayerIdModal(true); return; }
                               setSelectedMethod('crypto');
                             }}
@@ -1972,18 +1975,19 @@ const MidasCheckoutModal: React.FC<MidasCheckoutModalProps> = ({
                             <div className="bg-[#151a2e] border-[1.5px] border-t-0 border-[#307bf5] rounded-b-xl p-4">
                               <CryptoPayment
                                 displayPrice={formatPrice(selectedPackage.price)}
-                                payload={{
-                                  pkrAmount: selectedPackage.price,
-                                  packageId: selectedPackage.id,
-                                  productName: getItemName(selectedPackage),
-                                  productType,
-                                  productAmount: getProductAmount(selectedPackage),
-                                  productCode: productCodeValue,
-                                  playerId: userInfo.id,
-                                  customerName: userInfo.name,
-                                  displayAmount: Number(convertPrice(selectedPackage.price).toFixed(2)),
-                                  displayCurrency: currencyCode,
-                                }}
+                                 payload={{
+                                   pkrAmount: selectedPackage.price,
+                                   packageId: selectedPackage.id,
+                                   productName: getItemName(selectedPackage),
+                                   productType,
+                                   productAmount: getProductAmount(selectedPackage),
+                                   productCode: productCodeValue,
+                                   playerId: userInfo.id,
+                                   customerName: userInfo.name,
+                                   customerEmail: userEmail || guestEmail || quickCheckoutEmail || '',
+                                   displayAmount: Number(convertPrice(selectedPackage.price).toFixed(2)),
+                                   displayCurrency: currencyCode,
+                                 }}
                                 onDone={() => { onOpenChange(false); navigate('/order-center'); }}
                               />
                             </div>
