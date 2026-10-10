@@ -590,7 +590,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
                       className="w-4 h-4 accent-blue-600 cursor-pointer" 
                     />
                     <label htmlFor="new" className={`text-[12px] lg:text-[14px] font-bold cursor-pointer ${selectedMethod === 'new' ? 'text-blue-700' : 'text-gray-800'}`}>
-                      {paymentMethod === 'jazzcash' ? <JazzCashBrand className="w-28" /> : isEasypaisa ? <EasypaisaBrand className="w-28" /> : 'Add a new card'}
+                      {paymentMethod === 'jazzcash' ? <JazzCashBrand className="w-20" /> : isEasypaisa ? <EasypaisaBrand className="w-20" /> : 'Add a new card'}
                     </label>
                   </div>
                   

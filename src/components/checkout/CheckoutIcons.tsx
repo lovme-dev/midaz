@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { EasypaisaBrand, JazzCashBrand } from './EasypaisaBrand';
 
 export const EasyPaisaLogo = () => (
-  <EasypaisaBrand className="w-28" />
+  <EasypaisaBrand className="w-20" />
 );
 
 export const JazzCashLogo = () => (
-  <JazzCashBrand className="w-28" />
+  <JazzCashBrand className="w-20" />
 );
 
 export const RazerGoldLogo = () => (
