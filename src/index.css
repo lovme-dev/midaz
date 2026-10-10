@@ -18,6 +18,29 @@
 
 :root {
   --payment-logo-surface: 0 0% 100%;
+  --wallet-choice-surface: 227 29% 15%;
+  --wallet-choice-hover: 225 24% 19%;
+  --wallet-choice-selected: 228 37% 13%;
+  --wallet-choice-border: 217 91% 57%;
+  --wallet-choice-price: 46 89% 49%;
+}
+
+.wallet-payment-choice {
+  background-color: hsl(var(--wallet-choice-surface));
+  border: 1.5px solid transparent;
+}
+
+.wallet-payment-choice:hover {
+  background-color: hsl(var(--wallet-choice-hover));
+}
+
+.wallet-payment-choice[aria-pressed="true"] {
+  background-color: hsl(var(--wallet-choice-selected));
+  border-color: hsl(var(--wallet-choice-border));
+}
+
+.wallet-payment-price {
+  color: hsl(var(--wallet-choice-price));
 }
 
 .easypaisa-brand {
