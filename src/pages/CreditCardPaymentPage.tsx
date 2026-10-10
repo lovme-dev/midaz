@@ -20,7 +20,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import XPayProvider from '@/components/checkout/XPayProvider';
 import XPayCardForm, { XPayCardFormRef } from '@/components/checkout/XPayCardForm';
-import { EasypaisaBrand } from '@/components/checkout/EasypaisaBrand';
+import { EasypaisaBrand, JazzCashBrand } from '@/components/checkout/EasypaisaBrand';
 import { isWalletPackageEligible } from '@/utils/walletPackages';
 
 interface SavedCard {
@@ -90,11 +90,12 @@ const convertToPKR = (amount: number | string, fromCurrency: string): number => 
 
 interface CreditCardPaymentPageProps {
   /** Which XPay gateway this page should render: card (default) or Easypaisa wallet */
-  paymentMethod?: 'card' | 'easypaisa';
+  paymentMethod?: 'card' | 'easypaisa' | 'jazzcash';
 }
 
 const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMethod = 'card' }) => {
-  const isEasypaisa = paymentMethod === 'easypaisa';
+  const isEasypaisa = paymentMethod !== 'card';
+  const walletName = paymentMethod === 'jazzcash' ? 'JazzCash' : 'Easypaisa';
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const [currentStep, setCurrentStep] = useState<1 | 2 | 3 | 4>(1);
@@ -568,7 +569,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
             {/* CARD INFO CARD */}
             <section className="bg-white rounded-md shadow-sm overflow-hidden mt-3 lg:mt-0">
               <div className="px-4 lg:px-6 py-3 lg:py-4 border-b border-gray-50 bg-gray-50/20">
-                <h2 className="text-[12px] lg:text-[14px] font-bold text-gray-800 tracking-tight uppercase">{isEasypaisa ? 'EASYPAISA INFO' : 'CARD INFO'}</h2>
+                <h2 className="text-[12px] lg:text-[14px] font-bold text-gray-800 tracking-tight uppercase">{isEasypaisa ? `${walletName.toUpperCase()} INFO` : 'CARD INFO'}</h2>
               </div>
 
               {/* Saved Card Option - HIDDEN (Cards are no longer saved/shown) */}
@@ -589,7 +590,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
                       className="w-4 h-4 accent-blue-600 cursor-pointer" 
                     />
                     <label htmlFor="new" className={`text-[12px] lg:text-[14px] font-bold cursor-pointer ${selectedMethod === 'new' ? 'text-blue-700' : 'text-gray-800'}`}>
-                      {isEasypaisa ? <EasypaisaBrand className="w-28" /> : 'Add a new card'}
+                      {paymentMethod === 'jazzcash' ? <JazzCashBrand className="w-28" /> : isEasypaisa ? <EasypaisaBrand className="w-28" /> : 'Add a new card'}
                     </label>
                   </div>
                   
@@ -604,7 +605,7 @@ const CreditCardPaymentPage: React.FC<CreditCardPaymentPageProps> = ({ paymentMe
                   </div>
                 </div>
 
-                {walletBlocked && <p className="text-destructive text-sm">Easypaisa is available only for the first four PUBG UC packages.</p>}
+                {walletBlocked && <p className="text-destructive text-sm">{walletName} is available only for the first four PUBG UC packages.</p>}
                 {selectedMethod === 'new' && orderInfo && !walletBlocked && (
                   <div className="space-y-4 animate-in slide-in-from-top-1 duration-300">
                     {/* XPay Card Form - Using XPayProvider pattern */}

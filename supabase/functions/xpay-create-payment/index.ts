@@ -20,7 +20,7 @@ interface PaymentRequest {
   productCode?: string;         // Shop pack code (Elite Pass / Prime etc.)
   playerId?: string;
   packageId?: string;
-  paymentMethodType?: "card" | "easypaisa";
+  paymentMethodType?: "card" | "easypaisa" | "jazzcash";
   successUrl: string;
   cancelUrl: string;
 }
@@ -41,18 +41,19 @@ serve(async (req) => {
 
   try {
     const body: PaymentRequest = await req.json();
-    if (body.paymentMethodType && !['card', 'easypaisa'].includes(body.paymentMethodType)) {
+    if (body.paymentMethodType && !['card', 'easypaisa', 'jazzcash'].includes(body.paymentMethodType)) {
       return new Response(JSON.stringify({ success: false, error: 'Unsupported payment method' }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
 
     // Which XPay gateway this charge runs through.
-    const isEasypaisa = body.paymentMethodType === "easypaisa";
+    const isEasypaisa = body.paymentMethodType === "easypaisa" || body.paymentMethodType === "jazzcash";
+    const walletName = body.paymentMethodType === "jazzcash" ? "JazzCash" : "Easypaisa";
     if (isEasypaisa && (body.productType !== 'pubg_uc' ||
       !['3350uc', '6720uc', '10904uc', '14668uc'].includes(body.packageId || '') ||
       body.currency?.toUpperCase() !== 'PKR' || !Number.isFinite(body.amount) || body.amount <= 0 || body.amount > 15390)) {
-      return new Response(JSON.stringify({ success: false, error: 'Easypaisa is available only for the first four PUBG UC packages (PKR 3420–15390).' }), {
+      return new Response(JSON.stringify({ success: false, error: `${walletName} is available only for the first four PUBG UC packages (PKR 3420–15390).` }), {
         status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
     }
@@ -83,7 +84,7 @@ serve(async (req) => {
         const { data: pm } = await admin
           .from("payment_method_settings")
           .select("enabled")
-          .in("method_key", isEasypaisa ? ["easypaisa"] : ["xpay", "stripe_card"])
+          .in("method_key", isEasypaisa ? [body.paymentMethodType || "easypaisa"] : ["xpay", "stripe_card"])
           .eq("enabled", true)
           .limit(1);
         if (!pm || pm.length === 0) {
@@ -91,7 +92,7 @@ serve(async (req) => {
             JSON.stringify({
               success: false,
               error: isEasypaisa
-                ? "Easypaisa payments are currently disabled by the admin."
+                ? `${walletName} payments are currently disabled by the admin.`
                 : "Card payments are currently disabled by the admin.",
             }),
             { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -288,7 +289,7 @@ serve(async (req) => {
       .insert({
         user_id: userId || "00000000-0000-0000-0000-000000000000",
         transaction_id: body.orderId,
-        payment_method: isEasypaisa ? "xpay_easypaisa" : "xpay_card",
+        payment_method: isEasypaisa ? `xpay_${body.paymentMethodType}` : "xpay_card",
         status: "pending",
         amount: Math.round(amountInPKR),     // NOT NULL integer column
         price: userOriginalAmount,           // Original user amount (e.g., 50 RUB)
