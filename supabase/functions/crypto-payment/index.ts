@@ -110,15 +110,17 @@ Deno.serve(async (req) => {
       return json({ ok: true, checked: pend?.length || 0 });
     }
 
-    // Signed-in user required for create/status
+    // Signed-in user optional: guests may pay with a valid email (like card checkout)
+    const GUEST_ID = "00000000-0000-0000-0000-000000000000";
     const auth = req.headers.get("Authorization") || "";
     const { data: u } = await supabase.auth.getUser(auth.replace("Bearer ", ""));
-    const user = u?.user;
-    if (!user) return json({ error: "Please sign in to pay with crypto." }, 401);
+    const user = u?.user || null;
 
     if (action === "status") {
       const { data: cp } = await supabase.from("crypto_payments").select("gateway_payment_id,user_id").eq("gateway_payment_id", String(body.paymentId)).maybeSingle();
-      if (!cp || cp.user_id !== user.id) return json({ error: "Not found" }, 404);
+      if (!cp) return json({ error: "Not found" }, 404);
+      // Signed-in users may only read their own payments; guests prove knowledge of the gateway payment id
+      if (user && cp.user_id !== user.id && cp.user_id !== GUEST_ID) return json({ error: "Not found" }, 404);
       return json(await sync(cp.gateway_payment_id));
     }
 
@@ -134,6 +136,12 @@ Deno.serve(async (req) => {
     if (BLOCKED_PACKAGES.has(String(body.packageId)) || !Number.isFinite(pkr) || pkr < MIN_PKR)
       return json({ error: "This package is too small for crypto payment. Please choose a bigger package." }, 400);
     if (!body.playerId || !body.productName) return json({ error: "Missing order details" }, 400);
+
+    // Guests must provide a valid email; signed-in users fall back to their account email
+    const customerEmail = String(user?.email || body.customerEmail || "").trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail))
+      return json({ error: "A valid email is required to pay with crypto." }, 400);
+    const orderUserId = user?.id || GUEST_ID;
 
     const rates = await usdRates();
     const usd = Math.round((pkr / rates.PKR) * 100) / 100;
@@ -163,18 +171,18 @@ Deno.serve(async (req) => {
     const userAmount = Number(body.displayAmount) || null;
     const userCurrency = String(body.displayCurrency || "USD").slice(0, 8);
     const { data: order, error: oe } = await supabase.from("orders").insert({
-      user_id: user.id, transaction_id: gatewayOrderId, payment_method: "crypto", status: "pending",
+      user_id: orderUserId, transaction_id: gatewayOrderId, payment_method: "crypto", status: "pending",
       amount: Math.round(pkr), price: userAmount ?? pkr, currency_code: userAmount ? userCurrency : "PKR",
       pkr_amount: pkr, exchange_rate: rates.PKR, product_name: body.productName, product_type: body.productType,
       product_amount: body.productAmount, product_code: body.productCode ?? body.packageId ?? null,
       player_id: body.playerId, username: body.customerName || null,
-      customer_email: user.email, customer_name: body.customerName || null,
+      customer_email: customerEmail, customer_name: body.customerName || null,
       gateway_payment_id: String(p.payment_id), gateway_order_id: gatewayOrderId,
     }).select("id").single();
     if (oe) { console.error(oe); return json({ error: "Failed to create order" }, 500); }
 
     await supabase.from("crypto_payments").insert({
-      order_id: order.id, user_id: user.id, gateway_payment_id: String(p.payment_id), gateway_order_id: gatewayOrderId,
+      order_id: order.id, user_id: orderUserId, gateway_payment_id: String(p.payment_id), gateway_order_id: gatewayOrderId,
       pay_currency: coin, pay_amount: p.pay_amount, pay_address: p.pay_address, payin_extra_id: p.payin_extra_id || null,
       usd_amount: usd, user_amount: userAmount, user_currency: userCurrency, status: p.payment_status || "waiting",
       expires_at: p.expiration_estimate_date || new Date(Date.now() + 20 * 60_000).toISOString(),
