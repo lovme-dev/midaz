@@ -61,27 +61,42 @@ async function sync(paymentId: string) {
   if (String(p.order_id) !== cp.gateway_order_id) notes = "Order ID mismatch — admin review";
   else if (String(p.pay_currency).toLowerCase() !== cp.pay_currency) notes = "Coin mismatch — admin review";
 
-  await supabase.from("crypto_payments").update({ status, actually_paid: p.actually_paid ?? null, notes }).eq("id", cp.id);
+  const paidAmt = Number(p.actually_paid || 0);
+  const isPartial = status === "partially_paid" || (["failed", "expired"].includes(status) && paidAmt > 0);
+  const partialSince = isPartial ? (cp.partial_since || new Date().toISOString()) : cp.partial_since;
+  await supabase.from("crypto_payments").update({ status, actually_paid: p.actually_paid ?? null, notes, partial_since: partialSince }).eq("id", cp.id);
+
+  const notify = async (order: any, reason: string) => {
+    try {
+      await supabase.functions.invoke("notify-admin-new-order", {
+        body: { event_type: "order_cancelled", order_details: { order_id: order.id, package_name: order.product_name, price: order.price, player_id: order.player_id, currency_code: order.currency_code, reason } },
+      });
+    } catch (e) { console.error("notify failed", e); }
+  };
+  const loadOrder = async () => (await supabase.from("orders").select("id,status,product_name,price,player_id,currency_code").eq("id", cp.order_id).maybeSingle()).data;
 
   const finished = status === "finished" && !notes;
-  const failed = ["failed", "expired", "refunded"].includes(status);
-  if (cp.status !== status && (finished || failed)) {
-    // Only move forward from pending; never re-apply.
-    const { data: order } = await supabase.from("orders").select("id,status,product_name,price,player_id,currency_code").eq("id", cp.order_id).maybeSingle();
+  const partialExpired = isPartial && !notes && Date.now() - new Date(partialSince!).getTime() >= 3600_000;
+  const failed = ["failed", "expired", "refunded"].includes(status) && !isPartial;
+
+  if (finished || partialExpired) {
+    // Idempotent: only a still-pending order moves forward (the .eq guard blocks duplicate webhooks).
+    const order = await loadOrder();
     if (order && order.status === "pending") {
-      // Same business flow as other gateways: successful charge -> cancelled -> refund_review.
-      const newStatus = finished ? "cancelled" : "failed";
-      await supabase.from("orders").update({ status: newStatus }).eq("id", order.id).eq("status", "pending");
-      if (finished) {
-        try {
-          await supabase.functions.invoke("notify-admin-new-order", {
-            body: { event_type: "order_cancelled", order_details: { order_id: order.id, package_name: order.product_name, price: order.price, player_id: order.player_id, currency_code: order.currency_code } },
-          });
-        } catch (e) { console.error("notify failed", e); }
+      const reason = finished ? null
+        : `Partial crypto payment: received ${paidAmt} of ${p.pay_amount} ${String(p.pay_currency).toUpperCase()} (gateway ${paymentId}). Not paid in full within 1 hour — refund/credit by admin.`;
+      const { data: moved } = await supabase.from("orders")
+        .update({ status: "cancelled", ...(reason ? { refund_reason: reason } : {}) })
+        .eq("id", order.id).eq("status", "pending").select("id");
+      if (moved?.length) {
+        if (reason) await supabase.from("crypto_payments").update({ notes: "Partial — sent to admin refund review" }).eq("id", cp.id);
+        await notify(order, reason || "paid");
       }
     }
+  } else if (failed && cp.status !== status) {
+    await supabase.from("orders").update({ status: "failed" }).eq("id", cp.order_id).eq("status", "pending");
   }
-  return { status, actually_paid: p.actually_paid, pay_amount: p.pay_amount, notes };
+  return { status: isPartial ? "partially_paid" : status, actually_paid: p.actually_paid, pay_amount: p.pay_amount, notes, partial_since: partialSince };
 }
 
 Deno.serve(async (req) => {
@@ -105,7 +120,8 @@ Deno.serve(async (req) => {
 
     if (action === "sweep") {
       const { data: pend } = await supabase.from("crypto_payments").select("gateway_payment_id")
-        .in("status", ["waiting", "confirming", "confirmed", "sending", "partially_paid"]).limit(50);
+        .in("status", ["waiting", "confirming", "confirmed", "sending", "partially_paid", "expired", "failed"])
+        .is("notes", null).gte("created_at", new Date(Date.now() - 3 * 86400_000).toISOString()).limit(50);
       for (const r of pend || []) { try { await sync(r.gateway_payment_id); } catch (e) { console.error(e); } }
       return json({ ok: true, checked: pend?.length || 0 });
     }
