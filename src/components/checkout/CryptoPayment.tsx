@@ -125,7 +125,11 @@ const CryptoPayment = ({ payload, displayPrice, onDone }: Props) => {
         <Field label="Address" value={pay.address} raw={pay.address} onCopy={copy} />
         {pay.memo && <Field label="Memo / Tag (required)" value={pay.memo} raw={pay.memo} onCopy={copy} />}
         {pay.status === 'partially_paid' && paid != null && (
-          <p className="text-amber-400 text-xs">Received {paid} {pay.coin.toUpperCase()}. Please send the remaining {(pay.amount - paid).toFixed(8)} to the same address.</p>
+          <div className="text-amber-400 text-xs space-y-1 border border-amber-500/40 rounded p-2">
+            <div>Received: <b>{paid} {pay.coin.toUpperCase()}</b></div>
+            <div>Remaining: <b>{Math.max(0, pay.amount - paid).toFixed(8)} {pay.coin.toUpperCase()}</b></div>
+            <div>Send the remaining amount to the same address within 1 hour. Otherwise your received amount is safe and will go to refund review by our team.</div>
+          </div>
         )}
         <p className="text-xs text-gray-400">The QR contains only the address. Type the exact amount yourself in your wallet app.</p>
       </div>

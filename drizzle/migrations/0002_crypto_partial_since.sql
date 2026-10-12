@@ -1,0 +1,1 @@
+ALTER TABLE public.crypto_payments ADD COLUMN IF NOT EXISTS partial_since timestamptz;

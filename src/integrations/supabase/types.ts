@@ -327,6 +327,7 @@ export type Database = {
           id: string
           notes: string | null
           order_id: string
+          partial_since: string | null
           pay_address: string | null
           pay_amount: number | null
           pay_currency: string
@@ -347,6 +348,7 @@ export type Database = {
           id?: string
           notes?: string | null
           order_id: string
+          partial_since?: string | null
           pay_address?: string | null
           pay_amount?: number | null
           pay_currency: string
@@ -367,6 +369,7 @@ export type Database = {
           id?: string
           notes?: string | null
           order_id?: string
+          partial_since?: string | null
           pay_address?: string | null
           pay_amount?: number | null
           pay_currency?: string
