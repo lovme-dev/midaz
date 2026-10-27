@@ -135,7 +135,9 @@ serve(async (req) => {
       const guard = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
       const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
       const email = String(body.customerEmail).trim().toLowerCase();
-      const pid = String((body as any).playerId?.id ?? (body as any).playerId ?? "").trim();
+      let rawPid: any = (body as any).playerId;
+      if (typeof rawPid === "string" && rawPid.trim().startsWith("{")) { try { rawPid = JSON.parse(rawPid); } catch (_) {} }
+      const pid = String(rawPid?.id ?? rawPid ?? "").trim();
       const filters = [`customer_email.eq.${email}`];
       if (/^\d{5,15}$/.test(pid)) filters.push(`player_id->>id.eq.${pid}`);
       const { count } = await guard
