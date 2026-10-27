@@ -129,6 +129,32 @@ serve(async (req) => {
       });
     }
 
+    // Anti card-testing: block repeated declined attempts from the same email
+    // or player ID within a short window (bots cycling stolen cards).
+    {
+      const guard = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
+      const since = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+      const email = String(body.customerEmail).trim().toLowerCase();
+      let rawPid: any = (body as any).playerId;
+      if (typeof rawPid === "string" && rawPid.trim().startsWith("{")) { try { rawPid = JSON.parse(rawPid); } catch (_) {} }
+      const pid = String(rawPid?.id ?? rawPid ?? "").trim();
+      const filters = [`customer_email.eq.${email}`];
+      if (/^\d{5,15}$/.test(pid)) filters.push(`player_id->>id.eq.${pid}`);
+      const { count } = await guard
+        .from("orders")
+        .select("id", { count: "exact", head: true })
+        .eq("status", "failed")
+        .gte("created_at", since)
+        .or(filters.join(","));
+      if ((count ?? 0) >= 3) {
+        console.warn("Blocked repeated failed attempts", { email, pid, count });
+        return new Response(JSON.stringify({
+          success: false,
+          error: "Too many failed payment attempts. Please try again after 1 hour or use another payment method.",
+        }), { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+      }
+    }
+
     // XPay API base URL (LIVE production)
     const XPAY_API_BASE = "https://xstak-pay.xstak.com";
 
