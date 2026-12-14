@@ -741,6 +741,10 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
       </div>
       
       {/* Banner Section - Desktop Only - thinner strip, full image visible */}
+      {/* Reserve banner space while banner data loads to avoid layout shift */}
+      {!isMobile && !desktopBanner && !bannersLoaded && (
+        <div className="w-full bg-midasbuy-darkBlue max-h-[291px]" style={{ aspectRatio: '1920 / 280' }} aria-hidden="true" />
+      )}
       {!isMobile && desktopBanner && (
         <div className="relative w-full overflow-hidden bg-midasbuy-darkBlue">
           <img 
@@ -822,7 +826,7 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
           <div className="relative w-full">
             {/* Mobile Banner - show if uploaded from admin, full image visible with capped height */}
             {mobileBanner && (
-              <div className={`w-full overflow-hidden relative bg-midasbuy-darkBlue ${gameBrand === 'BGMI' ? 'max-h-[135px]' : 'max-h-[187px]'}`}>
+              <div className={`w-full overflow-hidden relative bg-midasbuy-darkBlue flex items-center ${gameBrand === 'BGMI' ? 'h-[135px]' : 'h-[187px]'}`}>
                 <img 
                   src={mobileBanner}
                   alt={gameBrand === 'BGMI' ? "BGMI Banner" : "PUBG Mobile Banner"}
@@ -850,7 +854,7 @@ const Index = ({ onLogout, overrideCountry, linkQuery, gameBrand = 'PUBG', disab
             )}
             
             {/* Banner placeholder space - maintains layout when no banner */}
-            {!mobileBanner && bannersLoaded && (
+            {!mobileBanner && (
               <div className={`w-full bg-gradient-to-b from-midasbuy-darkBlue to-midasbuy-darkBlue/80 ${gameBrand === 'BGMI' ? 'h-[100px]' : 'h-[187px]'}`} />
             )}
             
