@@ -4,11 +4,12 @@ import { useAuth } from '@/hooks/useAuth';
 
 export function useUserRole() {
   const { user, loading: authLoading } = useAuth();
+  const userId = user?.id ?? null;
   const [isAdmin, setIsAdmin] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const checkRole = useCallback(async () => {
-    if (!user) {
+    if (!userId) {
       setIsAdmin(false);
       setLoading(false);
       return;
@@ -19,7 +20,7 @@ export function useUserRole() {
       const { data, error } = await supabase
         .from('user_roles')
         .select('role')
-        .eq('user_id', user.id)
+        .eq('user_id', userId)
         .eq('role', 'admin')
         .maybeSingle();
       if (error) {
@@ -35,18 +36,14 @@ export function useUserRole() {
     } finally {
       setLoading(false);
     }
-  }, [user]);
+  }, [userId]);
 
+  // Depend on the user id only: token refreshes on tab focus create a new user
+  // object and must not flash a loading screen that remounts the admin panel.
   useEffect(() => {
-    // Wait for auth to finish loading before checking role
-    if (authLoading) {
-      setLoading(true);
-      return;
-    }
-
-    setLoading(true);
+    if (authLoading) return;
     checkRole();
-  }, [user, authLoading, checkRole]);
+  }, [userId, authLoading, checkRole]);
 
   // Refresh function to manually re-check role
   const refreshRole = useCallback(() => {

@@ -7,7 +7,7 @@ const corsHeaders = {
 
 const REGISTRY_URL = 'https://woblhnyiwpsieakcdvvd.supabase.co/functions/v1/redeem-registry';
 const SITE = 'midazbuy.com';
-const ALLOWED_STATUSES = ['pending', 'approved', 'already_used', 'invalid', 'rejected'];
+const ALLOWED_STATUSES = ['pending', 'approved', 'already_used', 'invalid', 'invalid_format', 'rejected'];
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -80,49 +80,42 @@ Deno.serve(async (req) => {
       });
     }
 
-    const sharedSecret = Deno.env.get('REDEEM_REGISTRY_SHARED_SECRET');
-    if (!sharedSecret) {
-      return new Response(JSON.stringify({ error: 'registry_not_configured' }), {
-        status: 500,
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
-
-    const registryResponse = await fetch(REGISTRY_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-site-key': sharedSecret, 'x-site-id': SITE },
-      body: JSON.stringify({
-        action: 'update_status',
-        redeem_code: redeemCode,
-        status,
-        site: SITE,
-        notes,
-      }),
-    });
-
-    const registryText = await registryResponse.text();
-    if (!registryResponse.ok) {
-      console.error(`Registry update_status failed [${registryResponse.status}]: ${registryText}`);
-      return new Response(
-        JSON.stringify({ error: 'registry_error', status: registryResponse.status, details: registryText }),
-        { status: registryResponse.status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
-      );
-    }
-
-    // Update the local display copy as well
+    // Update this site's copy first so admin actions always work.
     const localUpdate = {
       status,
       reviewed_at: new Date().toISOString(),
       reviewed_by: user.id,
       updated_at: new Date().toISOString(),
     };
-    if (id) {
-      await supabase.from('redeem_codes').update(localUpdate).eq('id', id);
-    } else {
-      await supabase.from('redeem_codes').update(localUpdate).ilike('redeem_code', redeemCode);
+    const { error: localError } = id
+      ? await supabase.from('redeem_codes').update(localUpdate).eq('id', id)
+      : await supabase.from('redeem_codes').update(localUpdate).ilike('redeem_code', redeemCode);
+    if (localError) {
+      return new Response(JSON.stringify({ error: localError.message }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
-    return new Response(JSON.stringify({ success: true, status }), {
+    // Sync to the central registry best-effort; an unreachable registry must not block admins.
+    let registrySynced = false;
+    const sharedSecret = Deno.env.get('REDEEM_REGISTRY_SHARED_SECRET');
+    if (sharedSecret) {
+      try {
+        const r = await fetch(REGISTRY_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-site-key': sharedSecret, 'x-site-id': SITE },
+          body: JSON.stringify({ action: 'update_status', redeem_code: redeemCode, status, site: SITE, notes }),
+          signal: AbortSignal.timeout(5000),
+        });
+        registrySynced = r.ok;
+        if (!r.ok) console.error(`Registry update_status failed [${r.status}]: ${await r.text()}`);
+      } catch (e) {
+        console.error('Registry unreachable (non-fatal):', (e as Error).message);
+      }
+    }
+
+    return new Response(JSON.stringify({ success: true, status, registry_synced: registrySynced }), {
       status: 200,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });

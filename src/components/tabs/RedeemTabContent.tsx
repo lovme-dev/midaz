@@ -140,6 +140,9 @@ const RedeemTabContent = ({ gameBrand = 'PUBG MOBILE', onOpenPlayerIdModal, save
       } else if (status === 'already_used' || status === 'rejected') {
         setErrorMessage("This code is already used. Please try a different code.");
         setSuccessMessage("");
+      } else if (status === 'invalid_format') {
+        setErrorMessage("Invalid redeem code format. Please check the code and try again.");
+        setSuccessMessage("");
       } else if (status === 'invalid' || !isValidLength) {
         setErrorMessage("Redeem Code is Invalid. Please try a Valid code.");
         setSuccessMessage("");

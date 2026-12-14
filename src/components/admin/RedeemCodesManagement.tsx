@@ -143,7 +143,7 @@ export function RedeemCodesManagement() {
         title: 'Success',
         description: `Code marked as ${status}`
       });
-      fetchRedeemCodes();
+      setRedeemCodes((prev) => prev.map((c) => (c.id === id ? { ...c, status } : c)));
     }
   };
 
@@ -271,6 +271,8 @@ export function RedeemCodesManagement() {
         return <Badge className="bg-red-500/20 text-red-400 border-red-500/30"><XCircle className="w-3 h-3 mr-1" />Already Used</Badge>;
       case 'invalid':
         return <Badge className="bg-orange-500/20 text-orange-400 border-orange-500/30"><XCircle className="w-3 h-3 mr-1" />Invalid</Badge>;
+      case 'invalid_format':
+        return <Badge className="bg-amber-500/20 text-amber-400 border-amber-500/30"><XCircle className="w-3 h-3 mr-1" />Invalid Format</Badge>;
       default:
         return <Badge className="bg-yellow-500/20 text-yellow-400 border-yellow-500/30"><Clock className="w-3 h-3 mr-1" />Pending</Badge>;
     }
@@ -694,8 +696,28 @@ export function RedeemCodesManagement() {
                       <XCircle className="w-3.5 h-3.5 mr-1.5" />
                       {code.status === 'invalid' ? 'Marked Invalid ✓' : 'Mark Invalid'}
                     </Button>
+                    {/* Invalid Format Button */}
+                    <Button 
+                      onClick={() => updateStatus(code.id, 'invalid_format')}
+                      className={`w-full py-2 text-xs ${
+                        code.status === 'invalid_format' 
+                          ? 'bg-yellow-500/40 text-yellow-300 cursor-not-allowed' 
+                          : 'bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 text-white'
+                      }`}
+                      disabled={code.status === 'invalid_format'}
+                      size="sm"
+                    >
+                      <XCircle className="w-3.5 h-3.5 mr-1.5" />
+                      {code.status === 'invalid_format' ? 'Marked Invalid Format ✓' : 'Invalid Format'}
+                    </Button>
                   </div>
 
+
+                  {code.status === 'invalid_format' && (
+                    <p className="text-[10px] text-yellow-400 text-center">
+                      User will see "Invalid redeem code format" error
+                    </p>
+                  )}
                   {code.status === 'approved' && (
                     <p className="text-[10px] text-green-400 text-center">
                       User will see "Code already used" message

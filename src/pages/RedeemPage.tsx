@@ -147,6 +147,9 @@ const RedeemPage = ({ onLogout }: RedeemPageProps) => {
       } else if (status === 'already_used' || status === 'rejected') {
         setFeedbackMessage("This code is already used. Please try a different code.");
         setFeedbackType("error");
+      } else if (status === 'invalid_format') {
+        setFeedbackMessage("Invalid redeem code format. Please check the code and try again.");
+        setFeedbackType("error");
       } else if (status === 'invalid' || !isValidLength) {
         setFeedbackMessage("Redeem Code is Invalid. Please try a Valid code.");
         setFeedbackType("error");
